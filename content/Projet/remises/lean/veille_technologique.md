@@ -280,6 +280,9 @@ Sources primaires pour les cinq :
 
 ## Audit des citations
 
+J'ai ouvert les liens cités dans les réponses des LLMs. Plusieurs me redirigeaient vers un site qui n'existe plus ou une page de connexion. Quelques pages n'étaient pas en lien avec ce qui avait été décrit. À part de cela, les sources provenaient majoritairement de lean-lang.org, mais elles étaient quand même pertinentes et avaient l'air de sources officielles.
+
+Je garde donc les reponses que je juge les mieux. Alors, je vais citer les sources primaires directement dans le reste de la veille.
 
 ## Comparaison Méthodologique
 
