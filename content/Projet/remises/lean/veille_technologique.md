@@ -300,9 +300,13 @@ Pour le second modèle, Gemini et Claude s'entendent que c'est un langage qui es
 
 Les LLM m'ont donné le vocabulaire et des pistes que le moteur de recherche n'a pas trouvées. Pour les faits précis comme la compilation ou la version je me fie à la documentation.
 
-
 ## Source pivot
 
+Je n'ai pas trouvé une seule page qui reprend toute la synthèse des LLM. Deux ressources que j'ai trouvées moi-même et que j'ai appréciées couvrent la partie programmation.
+
+La première est un [exemple HelloWorld](https://github.com/leanprover-community/lean4-samples/blob/main/HelloWorld/README.md) du dépôt `lean4-samples`. Il part de `def main : IO Unit`, le compile avec `lake build`, puis explique le type `IO`, la classe `ToString` et les lambdas. C'est un bon début et une bonne expliquation pour l'onboarding du langage. Le dépôt est archivé depuis le 19 octobre 2023 et il dit de se référer au manuel officiel de Lean. Mais ce manuel est majoritairement juste du bla bla, tandis que c'est plus facile de repérer les informations dans de dépôt.
+
+La deuxième est la vidéo [I tried Lean and instantly got PhD in Math](https://www.youtube.com/watch?v=l9hUGoN6BLM) de Tsoding Daily que j'ai regardé au complet. Il installe Lean, écrit un Hello World, puis montre la [compilation vers du code machine](https://www.youtube.com/watch?v=l9hUGoN6BLM&t=3964s) et les lakefiles. Ensuite, il appele son bibliothèque C Raylib depuis Lean. Cette partie montre la correspondance avec le C dont Gemini parle dans sa réponse au prompt A2. La preuve de théorèmes arrive vers la fin de la video.
 
 ## Corpus pour les notes de cours
 
