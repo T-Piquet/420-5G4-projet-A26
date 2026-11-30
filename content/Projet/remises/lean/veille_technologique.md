@@ -286,6 +286,20 @@ Je garde donc les reponses que je juge les mieux. Alors, je vais citer les sourc
 
 ## Comparaison Méthodologique
 
+J'ai refait une partie de la recherche à la main sans LLM.
+
+Dans la documentation officielle, le [manuel de référence lean](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/) explique que le compilateur produit un fichier C par module, puis le compile avec un compilateur C fourni avec Lean (`leanc`). Gemini disait la même chose, mais sa source n'en parlait pas.
+
+Sur GitHub, le dépôt `lean4` contient le dossier [`src/lake`](https://github.com/leanprover/lean4/tree/master/src/lake), avec `Lake.lean` et `LakeMain.lean`. Lake est écrit en Lean comme Claude le disait. La [page des versions](https://github.com/leanprover/lean4/releases) montre 4.36.0 comme version courante. Les LLM ne donnent pas un numéro de version.
+
+Le moteur de recherche a été le moins utile. Sur Bing, la requête « what is lean 4 who maintains it how is it compiled » retourne surtout le *lean manufacturing* et même une boisson. Seul lean-lang.org est pertinent.
+
+Je trouve que l'organization officiel sur github de lean donne le plus de documentation et des informations et des exemples pertinents.
+
+Pour le second modèle, Gemini et Claude s'entendent que c'est un langage qui est aussi un assistant de preuve. Ils s'entendent que la compilation passe par C et l'usage de ce langage se fait majoritairement par des laboratoires d'IA. Gemini nomme beaucoup plus de projets et d'outils. Claude en nomme moins, mais il dit ce qui vient de ses connaissances générales. Mes prompts n'étaient pas les mêmes pour les deux donc cette comparaison reste limitée.
+
+Les LLM m'ont donné le vocabulaire et des pistes que le moteur de recherche n'a pas trouvées. Pour les faits précis comme la compilation ou la version je me fie à la documentation.
+
 
 ## Source pivot
 
