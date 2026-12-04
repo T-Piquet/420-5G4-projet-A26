@@ -310,6 +310,7 @@ Je n'ai pas trouvé une seule page qui reprend toute la synthèse des LLM. Deux 
 - [Dépôt Lean 4](https://github.com/leanprover/lean4)
 - [Exemple HelloWorld de `lean4-samples`](https://github.com/leanprover-community/lean4-samples/blob/main/HelloWorld/README.md) officiel
 - [YT video Lean de Tsoding Daily](https://www.youtube.com/watch?v=l9hUGoN6BLM)
+- [Repo course lean](https://github.com/BaDaaS/lean4-courses/blob/main/README.md)
 
 
 ## Sources pour suivre la technologie
