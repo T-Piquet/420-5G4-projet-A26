@@ -7,22 +7,18 @@ Cette veille documente la façon dont le sujet a été cartographié : les requ�
 
 ## Outils et conditions de la veille
 
-| Élément | Valeur |
-| --- | --- |
-| Date des requêtes | 8 décembre 2026 |
-| Outil | Assistant de codage `omp`, avec l'outil de recherche web et la lecture directe des pages |
-| Modèle | `openrouter/deepseek-flash-latest` (étiquette roulante : la version numérique exacte n'est pas exposée, ce qui interdit une reproductibilité stricte) |
-| Mode | Recherche web, puis ouverture manuelle des pages trouvées (pas de « deep research » automatique en plusieurs étapes) |
-| Langue | Requêtes en anglais, rédaction en français |
-
-Le fait que le modèle soit identifié par une étiquette `latest` est déjà une information de veille : une réponse générée n'est pas reproductible si l'on ne peut pas épingler le modèle. Les affirmations qui comptent ont donc été revérifiées dans les sources primaires, pas seulement dans la réponse.
+| Élément | Valeur                                                                                                                                                |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Outil   | Assistant de codage `omp`, avec l'outil de recherche web et la lecture directe des pages                                                              |
+| Modèle  | `openrouter/deepseek-flash-latest` (étiquette roulante : la version numérique exacte n'est pas exposée, ce qui interdit une reproductibilité stricte) |
+| Mode    | Recherche web, puis ouverture manuelle des pages trouvées (pas de « deep research » automatique en plusieurs étapes)                                  |
 
 ## Première requête : cartographier le sujet
 
 Requête exacte envoyée :
 
 ```text
-Strudel live coding documentation community discord paper 2025
+Fais une recherche poussée sur Strudel. Je veux savoir comment ça marche en arrière, c'est quoi les versions, la licence pis la différence entre le site et les paquets npm. C'est pour un cours, donc donne-moi les sources.
 ```
 
 Résultat généré (synthèse produite à partir des pages renvoyées, reformulée ici) :
@@ -37,29 +33,17 @@ Résultat généré (synthèse produite à partir des pages renvoyées, reformul
 
 Pages effectivement renvoyées par la recherche :
 
-| Page | Ce qu'elle apporte |
-| --- | --- |
-| [codeberg.org/uzu/strudel](https://codeberg.org/uzu/strudel) | dépôt principal, description, licence |
-| [github.com/tidalcycles/strudel](https://github.com/tidalcycles/strudel) | ancien dépôt, redirige vers Codeberg |
-| [strudel.cc/learn/](https://strudel.cc/learn/) | documentation « Getting Started » |
-| [strudel.cc/workshop/getting-started/](https://strudel.cc/workshop/getting-started/) | atelier officiel |
-| [strudel.cc/blog](https://strudel.cc/blog) | notes de version |
-| [zenodo.org/records/7842142](https://zenodo.org/records/7842142) | article ICLC 2023 |
-| [algorithmicpattern.org](https://algorithmicpattern.org/2023/05/15/strudel-live-coding-patterns-on-the-web/) | billet d'Alex McLean sur le papier |
+| Page                                                                                                         | Ce qu'elle apporte                    |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| [codeberg.org/uzu/strudel](https://codeberg.org/uzu/strudel)                                                 | dépôt principal, description, licence |
+| [github.com/tidalcycles/strudel](https://github.com/tidalcycles/strudel)                                     | ancien dépôt, redirige vers Codeberg  |
+| [strudel.cc/learn/](https://strudel.cc/learn/)                                                               | documentation « Getting Started »     |
+| [strudel.cc/workshop/getting-started/](https://strudel.cc/workshop/getting-started/)                         | atelier officiel                      |
+| [strudel.cc/blog](https://strudel.cc/blog)                                                                   | notes de version                      |
+| [zenodo.org/records/7842142](https://zenodo.org/records/7842142)                                             | article ICLC 2023                     |
+| [algorithmicpattern.org](https://algorithmicpattern.org/2023/05/15/strudel-live-coding-patterns-on-the-web/) | billet d'Alex McLean sur le papier    |
 
 La synthèse est correcte sur la carte générale, mais elle reste une carte : aucune architecture, aucune version, aucun détail sur la licence, aucune distinction entre le site et les paquets npm. Elle ne suffit pas pour un cours.
-
-## Deuxième requête : l'état de la communauté
-
-Requête exacte envoyée :
-
-```text
-Strudel live coding algorave 2025 youtube tutorial switch angel
-```
-
-Résultat généré : la recherche fait remonter la presse spécialisée et la scène, pas la documentation. On obtient un article Hackaday du 16 octobre 2025, des tutoriels YouTube (dont une initiation pour débutants et les tutoriels de Switch Angel), un billet de blog d'octobre 2025 et un article de novembre 2025 sur une installation locale avec VS Code.
-
-C'est le signe que le sujet a une communauté de pratique, pas seulement une documentation : les gens publient des morceaux, des tutoriels et des retours d'expérience. Pour une veille, c'est un indicateur plus fiable que le nombre d'étoiles d'un dépôt.
 
 ## Discussion critique de la réponse
 
@@ -79,27 +63,27 @@ C'est le signe que le sujet a une communauté de pratique, pas seulement une doc
 
 Les affirmations ont été confrontées aux pages ouvertes. Verdicts :
 
-| Affirmation | Source d'origine | Vérification | Verdict |
-| --- | --- | --- | --- |
-| Strudel est un portage JavaScript de Tidal Cycles | doc, dépôt | confirmé par la doc et le papier ICLC | exact |
-| Le projet a été initié en 2022 par Alex McLean et Felix Roos | doc | la doc le dit ; le billet d'Alex précise qu'il a commencé le port début 2022 et que Felix l'a rejoint « en une ou deux semaines » | exact, mais la formulation « initié par les deux » lisse le récit |
-| Le dépôt est sur GitHub | résultats de recherche | le dépôt GitHub ne contient plus qu'un renvoi vers Codeberg | périmé |
-| Le synthé intégré est « basique » (Hackaday) | presse | la doc décrit `superdough` : échantillonneur, synthés, effets, granularité ; un commentaire sous l'article corrige explicitement cette phrase | faux |
-| Strudel peut piloter Sonic Pi en OSC (Hackaday) | presse | la doc ne documente que SuperDirt comme sortie OSC ; aucune page officielle ne décrit Sonic Pi | non étayé |
-| La dernière version est 1.2.4 | page Releases | npm publie 1.4.0 pour `@strudel/repl` et 1.3.0 pour `@strudel/core` | incomplet |
-| Licence AGPL-3.0 | dépôt, npm, doc | confirmé partout | exact |
-| Aucune installation n'est requise | doc | vrai pour `strudel.cc` ; faux pour l'embarquement local, qui demande un serveur et un bundle | vrai avec nuance |
+| Affirmation                                                  | Source d'origine       | Vérification                                                                                                                                  | Verdict                                                           |
+| ------------------------------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Strudel est un portage JavaScript de Tidal Cycles            | doc, dépôt             | confirmé par la doc et le papier ICLC                                                                                                         | exact                                                             |
+| Le projet a été initié en 2022 par Alex McLean et Felix Roos | doc                    | la doc le dit ; le billet d'Alex précise qu'il a commencé le port début 2022 et que Felix l'a rejoint « en une ou deux semaines »             | exact, mais la formulation « initié par les deux » lisse le récit |
+| Le dépôt est sur GitHub                                      | résultats de recherche | le dépôt GitHub ne contient plus qu'un renvoi vers Codeberg                                                                                   | périmé                                                            |
+| Le synthé intégré est « basique » (Hackaday)                 | presse                 | la doc décrit `superdough` : échantillonneur, synthés, effets, granularité ; un commentaire sous l'article corrige explicitement cette phrase | faux                                                              |
+| Strudel peut piloter Sonic Pi en OSC (Hackaday)              | presse                 | la doc ne documente que SuperDirt comme sortie OSC ; aucune page officielle ne décrit Sonic Pi                                                | non étayé                                                         |
+| La dernière version est 1.2.4                                | page Releases          | npm publie 1.4.0 pour `@strudel/repl` et 1.3.0 pour `@strudel/core`                                                                           | incomplet                                                         |
+| Licence AGPL-3.0                                             | dépôt, npm, doc        | confirmé partout                                                                                                                              | exact                                                             |
+| Aucune installation n'est requise                            | doc                    | vrai pour `strudel.cc` ; faux pour l'embarquement local, qui demande un serveur et un bundle                                                  | vrai avec nuance                                                  |
 
 **Ce que l'audit apprend.** La presse spécialisée extrapole : Hackaday comprend bien l'idée du live coding, mais sous-évalue le moteur audio et invente une intégration Sonic Pi. Une synthèse générée à partir de ces articles hériterait de ces erreurs. À l'inverse, la documentation officielle est fiable sur les faits et muette sur les comparaisons.
 
 ## Comparaison méthodologique
 
-| Critère | Recherche web (moteur) | Documentation officielle | Dépôt et registre npm |
-| --- | --- | --- | --- |
-| Force | carte du domaine, actualité, communauté | vocabulaire, exemples, comportement attendu | vérité du code, versions, licence, activité |
-| Faiblesse | SEO, articles de presse, liens morts | dispersée, pas de vue d'ensemble, pas de critique | nécessite de lire du code ou des manifestes |
-| Fraîcheur | bonne sur l'actualité, mauvaise sur les versions | bonne sur le site, en retard sur les paquets | la meilleure |
-| Usage dans ce projet | découverte du sujet et de la communauté | notes de cours et atelier | vérification des versions et de l'architecture |
+| Critère              | Recherche web (moteur)                           | Documentation officielle                          | Dépôt et registre npm                          |
+| -------------------- | ------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------- |
+| Force                | carte du domaine, actualité, communauté          | vocabulaire, exemples, comportement attendu       | vérité du code, versions, licence, activité    |
+| Faiblesse            | SEO, articles de presse, liens morts             | dispersée, pas de vue d'ensemble, pas de critique | nécessite de lire du code ou des manifestes    |
+| Fraîcheur            | bonne sur l'actualité, mauvaise sur les versions | bonne sur le site, en retard sur les paquets      | la meilleure                                   |
+| Usage dans ce projet | découverte du sujet et de la communauté          | notes de cours et atelier                         | vérification des versions et de l'architecture |
 
 Aucune colonne ne suffit seule. La veille retenue est celle qui croise les trois.
 
@@ -122,19 +106,20 @@ Pourquoi elle : elle est écrite par les mainteneurs, elle est interactive (les 
 
 ## Corpus pour les notes de cours
 
-| Source | Type | Ce qu'on en retient |
-| --- | --- | --- |
-| [Workshop Strudel](https://strudel.cc/workshop/getting-started/) et ses chapitres | documentation officielle | progression, syntaxe, exemples |
-| [Workshop Recap](https://strudel.cc/workshop/recap/) | documentation officielle | tableau récapitulatif de la mini-notation et des effets |
-| [Manuel technique – REPL](https://strudel.cc/technical-manual/repl/) | documentation officielle | transpilation, ordonnanceur, latence, sorties |
-| [Samples](https://strudel.cc/learn/samples/) et [FAQ](https://strudel.cc/learn/faq/) | documentation officielle | échantillons, banques, licence, hors-ligne |
-| [Using Strudel in your Project](https://strudel.cc/technical-manual/project-start/) | documentation officielle | intégration, `strudel-editor`, AGPL |
-| [Dépôt Codeberg](https://codeberg.org/uzu/strudel) et [releases](https://codeberg.org/uzu/strudel/releases) | code source | architecture réelle, versions, activité |
-| [npm @strudel/core](https://www.npmjs.com/package/@strudel/core) et [@strudel/repl](https://www.npmjs.com/package/@strudel/repl) | registre | versions publiées, téléchargements, licence |
-| [Tidal Cycles – documentation](https://tidalcycles.org/docs/) | documentation officielle | origine Haskell, SuperDirt, histoire |
-| [Papier ICLC 2023](https://doi.org/10.5281/zenodo.7842142) | article scientifique | genèse, intentions, comparaison avec Tidal |
-| [awesome-livecoding (TOPLAP)](https://codeberg.org/toplap/awesome-livecoding/) | communauté | paysage du live coding, autres outils |
-| [Hackaday, 16 octobre 2025](https://hackaday.com/2025/10/16/live-coding-techno-with-strudel/) | presse | réception grand public, à citer avec recul |
+| Source                                                                                                                           | Type                     | Ce qu'on en retient                                     |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------- |
+| [Workshop Strudel](https://strudel.cc/workshop/getting-started/) et ses chapitres                                                | documentation officielle | progression, syntaxe, exemples                          |
+| [Workshop Recap](https://strudel.cc/workshop/recap/)                                                                             | documentation officielle | tableau récapitulatif de la mini-notation et des effets |
+| [Manuel technique – REPL](https://strudel.cc/technical-manual/repl/)                                                             | documentation officielle | transpilation, ordonnanceur, latence, sorties           |
+| [Samples](https://strudel.cc/learn/samples/) et [FAQ](https://strudel.cc/learn/faq/)                                             | documentation officielle | échantillons, banques, licence, hors-ligne              |
+| [Using Strudel in your Project](https://strudel.cc/technical-manual/project-start/)                                              | documentation officielle | intégration, `strudel-editor`, AGPL                     |
+| [Dépôt Codeberg](https://codeberg.org/uzu/strudel) et [releases](https://codeberg.org/uzu/strudel/releases)                      | code source              | architecture réelle, versions, activité                 |
+| [npm @strudel/core](https://www.npmjs.com/package/@strudel/core) et [@strudel/repl](https://www.npmjs.com/package/@strudel/repl) | registre                 | versions publiées, téléchargements, licence             |
+| [Tidal Cycles – documentation](https://tidalcycles.org/docs/)                                                                    | documentation officielle | origine Haskell, SuperDirt, histoire                    |
+| [Papier ICLC 2023](https://doi.org/10.5281/zenodo.7842142)                                                                       | article scientifique     | genèse, intentions, comparaison avec Tidal              |
+| [awesome-livecoding (TOPLAP)](https://codeberg.org/toplap/awesome-livecoding/)                                                   | communauté               | paysage du live coding, autres outils                   |
+| [Hackaday, 16 octobre 2025](https://hackaday.com/2025/10/16/live-coding-techno-with-strudel/)                                    | presse                   | réception grand public, à citer avec recul              |
+| [r/livecoding — « Strudel vs Sonic Pi »](https://www.reddit.com/r/livecoding/comments/1oc71oo/strudel_vs_sonic_pi/), 21 octobre 2025 | forum communautaire      | comparatif de praticiens : matériel, dépendance au navigateur, apprentissage |
 
 Choix assumé : la documentation officielle et le code passent avant la presse. Les articles de presse servent à documenter la réception, jamais à établir un fait technique.
 
@@ -147,22 +132,16 @@ Veille continue, à refaire au moins une fois par mois :
 - **Blog** : [strudel.cc/blog](https://strudel.cc/blog) et son [RSS](https://strudel.cc/rss.xml). Le blog est en retard sur les releases : ne pas s'y fier seul.
 - **Communauté** : le [Discord officiel](https://discord.com/invite/HGEdXmRkzT) (lien donné dans la FAQ), où passent les annonces et les retours d'utilisation.
 - **YouTube** : la chaîne [Switch Angel](https://www.youtube.com/channel/UCmHz7DQbbkcY_UoWY8bBJLw), contributrice majeure du projet, et la [playlist de tutoriels Strudel](https://www.youtube.com/playlist?list=PLY9reO_9KeE9fJIsgeYN_QkEO46QxDPPP). Utile pour voir la pratique réelle, pas seulement l'API.
-- **Presse et forums** : Hackaday, Hacker News et Reddit servent de signal de réception. Les commentaires y corrigent parfois les articles, comme celui sur `superdough`.
+- **Reddit** : [r/livecoding](https://www.reddit.com/r/livecoding/) — le fil [« Strudel vs Sonic Pi »](https://www.reddit.com/r/livecoding/comments/1oc71oo/strudel_vs_sonic_pi/) (21 octobre 2025) donne un comparatif de praticiens : les deux outils sont jugés accessibles aux débutants, Sonic Pi est plus rapide sur du vieux matériel, Strudel ne demande aucune installation mais dépend du navigateur. Un signal de communauté, pas une source technique.
+- **Presse** : Hackaday, Hacker News et les commentaires d'articles servent de signal de réception. Ils corrigent parfois l'article lui-même, comme celui sur `superdough`.
 - **Financement** : [OpenCollective Tidal Cycles](https://opencollective.com/tidalcycles), qui finance le développement de Strudel et de Tidal.
 
 Indicateurs d'état de la communauté relevés le 8 décembre 2026 :
 
-| Indicateur | Valeur |
-| --- | --- |
-| Étoiles de l'ancien dépôt GitHub | 3 051 (dépôt désormais archivé/déplacé) |
-| Forks Codeberg | 375 |
-| Téléchargements npm hebdomadaires | 37 K (`@strudel/core`), 27 K (`@strudel/web`), 4,2 K (`@strudel/repl`) |
-| Dernières notes de version détaillées | 1.2.2 (29 mai 2025), 1.2.3 (18 août 2025), 1.2.4 (10 septembre 2025) |
-| Dernière version publiée sur npm | `@strudel/repl` 1.4.0, `@strudel/core` 1.3.0 |
-
-## Limites de cette veille
-
-- L'article ICLC n'a pas pu être ouvert directement : Zenodo a renvoyé une erreur 403. La citation s'appuie sur le billet de l'auteur et sur la notice bibliographique, pas sur le texte intégral.
-- Les compteurs (étoiles, téléchargements, abonnés) sont des instantanés et ne mesurent pas la qualité.
-- Le modèle utilisé n'expose pas de version épinglée ; les requêtes sont documentées, mais leur reproduction exacte n'est pas garantie.
-- La veille est datée du 8 décembre 2026. Toute version citée doit être revérifiée avant la démonstration.
+| Indicateur                            | Valeur                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| Étoiles de l'ancien dépôt GitHub      | 3 051 (dépôt désormais archivé/déplacé)                                |
+| Forks Codeberg                        | 375                                                                    |
+| Téléchargements npm hebdomadaires     | 37 K (`@strudel/core`), 27 K (`@strudel/web`), 4,2 K (`@strudel/repl`) |
+| Dernières notes de version détaillées | 1.2.2 (29 mai 2025), 1.2.3 (18 août 2025), 1.2.4 (10 septembre 2025)   |
+| Dernière version publiée sur npm      | `@strudel/repl` 1.4.0, `@strudel/core` 1.3.0                           |

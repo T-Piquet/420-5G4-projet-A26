@@ -1,0 +1,237 @@
+<style>
+  .labo-batterie { margin: 1.5rem 0; }
+  .labo-batterie__pad { position: relative; max-width: 660px; }
+  .labo-batterie__pad img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .labo-batterie__hit {
+    position: absolute; width: min(52px, 9.5%); aspect-ratio: 1;
+    transform: translate(-50%, -50%); padding: 0; cursor: pointer;
+    border-radius: 50%; border: 2px dashed rgba(255, 255, 255, .35);
+    background: transparent;
+  }
+  .labo-batterie__hit:hover, .labo-batterie__hit:focus-visible {
+    border-color: #ff4fd8; background: rgba(255, 79, 216, .25);
+  }
+  .labo-batterie__help { font-size: .95rem; margin: .6rem 0; }
+  .labo-batterie__controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
+  .labo-batterie__controls button {
+    font: inherit; padding: .35rem .8rem; border-radius: 6px; cursor: pointer;
+    border: 1px solid currentColor; background: transparent; color: inherit;
+  }
+  .labo-batterie__controls button[disabled] { opacity: .45; cursor: default; }
+  .labo-batterie__controls button[aria-pressed="true"] { background: #ff4fd8; border-color: #ff4fd8; color: #101014; }
+  .labo-batterie__controls [data-role="status"] { font-size: .9rem; opacity: .75; }
+  .labo-batterie__controls label { display: flex; align-items: center; gap: .4rem; font-size: .95rem; }
+  .labo-batterie__controls input[type="number"] {
+    width: 5.5rem; font: inherit; padding: .3rem .5rem; border-radius: 6px;
+    border: 1px solid currentColor; background: transparent; color: inherit;
+  }
+  .labo-batterie__code {
+    display: block; white-space: pre; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem;
+    background: #101014; color: #e8e8ef; padding: .75rem 1rem;
+    border-radius: 8px; margin: 0 0 .75rem;
+  }
+  .labo-batterie__code[hidden] { display: none; }
+  .labo-batterie__repl { height: 320px; background: #101014; border-radius: 8px; overflow: hidden; }
+  .labo-batterie__repl > div { height: 100%; }
+  .labo-batterie__repl .cm-editor { height: 100%; }
+</style>
+
+<div id="labo-batterie" class="labo-batterie">
+  <div class="labo-batterie__pad">
+    <img src="{{ "images/drums_labo.png" | relURL }}" alt="Batterie acoustique avec les zones cliquables : grosse caisse, caisse claire, charleys, toms et cymbales.">
+    <button type="button" class="labo-batterie__hit" data-key="bd" style="left:36.2%;top:92.8%" title="Grosse caisse (bd)" aria-label="Grosse caisse, bd"></button>
+    <button type="button" class="labo-batterie__hit" data-key="sd" style="left:69.3%;top:71%" title="Caisse claire (sd) — Maj : rim" aria-label="Caisse claire, sd. Maj : rim"></button>
+    <button type="button" class="labo-batterie__hit" data-key="hh" style="left:80.1%;top:35.5%" title="Charley fermé (hh) — Maj : oh" aria-label="Charley fermé, hh. Maj : charley ouvert, oh"></button>
+    <button type="button" class="labo-batterie__hit" data-key="rd" style="left:9%;top:25.6%" title="Cymbale ride (rd) — Maj : cr" aria-label="Cymbale ride, rd. Maj : crash, cr"></button>
+    <button type="button" class="labo-batterie__hit" data-key="lt" style="left:22.8%;top:38.2%" title="Tom bas (lt)" aria-label="Tom bas, lt"></button>
+    <button type="button" class="labo-batterie__hit" data-key="mt" style="left:46.7%;top:24.7%" title="Tom médian (mt)" aria-label="Tom médian, mt"></button>
+    <button type="button" class="labo-batterie__hit" data-key="ht" style="left:55.5%;top:24.7%" title="Tom haut (ht)" aria-label="Tom haut, ht"></button>
+  </div>
+
+  <p class="labo-batterie__help">
+    <strong>Clic</strong> : son principal. <strong>Maj + clic</strong> : variante quand elle existe
+    (<code>sd</code> → <code>rim</code>, <code>hh</code> → <code>oh</code>, <code>rd</code> → <code>cr</code>).
+    <strong>Espace</strong> insère un silence (<code>~</code>). Sur tablette, active le bouton <em>Maj</em> avant de cliquer.
+  </p>
+
+  <div class="labo-batterie__controls">
+    <button type="button" data-role="play">▶ Écouter</button>
+    <button type="button" data-role="stop">■ Arrêter</button>
+    <button type="button" data-role="space" title="Insère un silence (~) dans le cycle">Espace</button>
+    <button type="button" data-role="undo" disabled>↶ Retirer</button>
+    <button type="button" data-role="clear">Effacer</button>
+    <label>BPM <input type="number" data-role="bpm" min="30" max="240" step="1" value="120" inputmode="numeric"></label>
+    <button type="button" data-role="shift" aria-pressed="false">Maj : variantes</button>
+    <span data-role="status">Chargement du REPL…</span>
+  </div>
+
+  <code class="labo-batterie__code" data-role="code">setcpm(30)
+silence</code>
+
+  <div class="labo-batterie__repl">
+    <strudel-editor>
+      <!--
+setcpm(30)
+silence
+-->
+    </strudel-editor>
+  </div>
+</div>
+
+<script src="https://unpkg.com/@strudel/repl@1.4.0/dist/index.js"></script>
+<script>
+  (function () {
+    var root = document.getElementById('labo-batterie');
+    if (!root) return;
+
+    var seq = [];
+    var shiftMode = false;
+    var playing = false;
+    var bpm = 120;
+    var altFor = { sd: 'rim', hh: 'oh', rd: 'cr' };
+    var replEl = root.querySelector('strudel-editor');
+    function codeEl() {
+      return root.querySelector('[data-role="code"]');
+    }
+    var statusEl = root.querySelector('[data-role="status"]');
+    var undoBtn = root.querySelector('[data-role="undo"]');
+    var shiftBtn = root.querySelector('[data-role="shift"]');
+
+    function cpm() {
+      return Math.round((bpm / 4) * 100) / 100;
+    }
+
+    function pattern() {
+      return 'setcpm(' + cpm() + ')\n' + (seq.length
+        ? 's("' + seq.join(' ') + '")'
+        : 'silence');
+    }
+
+    function getEditor() {
+      return replEl && replEl.editor ? replEl.editor : null;
+    }
+
+    function render() {
+      var ce = codeEl();
+      if (ce) ce.textContent = pattern();
+      var sounds = seq.filter(function (t) { return t !== '~'; }).length;
+      statusEl.textContent = (seq.length
+        ? seq.length + ' élément' + (seq.length > 1 ? 's' : '') + ' dont ' +
+          sounds + ' son' + (sounds > 1 ? 's' : '')
+        : 'Séquence vide') + ' · ' + bpm + ' BPM';
+      undoBtn.disabled = seq.length === 0;
+    }
+
+    function sync() {
+      render();
+      var ed = getEditor();
+      if (ed) {
+        ed.setCode(pattern());
+        if (playing) ed.evaluate();
+      }
+    }
+
+    function add(key, useAlt) {
+      seq.push(useAlt && altFor[key] ? altFor[key] : key);
+      sync();
+    }
+
+    Array.prototype.forEach.call(root.querySelectorAll('.labo-batterie__hit'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        add(btn.getAttribute('data-key'), e.shiftKey || shiftMode);
+      });
+    });
+
+    root.querySelector('[data-role="play"]').addEventListener('click', function () {
+      var ed = getEditor();
+      if (!ed) {
+        statusEl.textContent = 'Le REPL est encore en chargement…';
+        return;
+      }
+      ed.setCode(pattern());
+      ed.evaluate();
+      playing = true;
+      statusEl.textContent = seq.length
+        ? 'Lecture à ' + bpm + ' BPM — clique sur la batterie pour modifier en direct'
+        : 'Ajoute des sons avant d’écouter';
+    });
+
+    root.querySelector('[data-role="stop"]').addEventListener('click', function () {
+      var ed = getEditor();
+      if (ed) ed.stop();
+      playing = false;
+      render();
+    });
+
+    root.querySelector('[data-role="space"]').addEventListener('click', function () {
+      seq.push('~');
+      sync();
+    });
+
+    var bpmInput = root.querySelector('[data-role="bpm"]');
+    var bpmTimer = null;
+
+    function applyBpm() {
+      var v = parseInt(bpmInput.value, 10);
+      if (isFinite(v)) bpm = Math.min(240, Math.max(30, v));
+      sync();
+    }
+
+    bpmInput.addEventListener('input', function () {
+      clearTimeout(bpmTimer);
+      bpmTimer = setTimeout(applyBpm, 350);
+    });
+
+    bpmInput.addEventListener('change', function () {
+      clearTimeout(bpmTimer);
+      var v = parseInt(bpmInput.value, 10);
+      if (isFinite(v)) bpm = Math.min(240, Math.max(30, v));
+      bpmInput.value = bpm;
+      sync();
+    });
+
+    undoBtn.addEventListener('click', function () {
+      if (!seq.length) return;
+      seq.pop();
+      if (!seq.length) {
+        playing = false;
+        var edStop = getEditor();
+        if (edStop) edStop.stop();
+      }
+      sync();
+    });
+
+    root.querySelector('[data-role="clear"]').addEventListener('click', function () {
+      seq = [];
+      playing = false;
+      var ed = getEditor();
+      if (ed) {
+        ed.stop();
+        ed.setCode(pattern());
+      }
+      render();
+    });
+
+    shiftBtn.addEventListener('click', function () {
+      shiftMode = !shiftMode;
+      shiftBtn.setAttribute('aria-pressed', shiftMode ? 'true' : 'false');
+    });
+
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      var ed = getEditor();
+      if (ed) {
+        clearInterval(timer);
+        var ce = codeEl();
+        if (ce) ce.hidden = true;
+        ed.setCode(pattern());
+        render();
+      } else if (tries > 100) {
+        clearInterval(timer);
+        statusEl.textContent = 'REPL non chargé (connexion ?). Le code reste visible ci-dessus.';
+      }
+    }, 200);
+  })();
+</script>
