@@ -24,5 +24,5 @@ Ce sujet permet de couvrir trois choses en même temps : un langage de programma
 | Partie               | Page                                   | État                                      |
 | -------------------- | -------------------------------------- | ----------------------------------------- |
 | Veille technologique | [Veille technologique](veille_techno/) | Terminée                                  |
-| Notes de cours       | [Notes de cours](notes_de_cours/)      | Plan et corpus arrêtés, rédaction à venir |
+| Notes de cours       | [Notes de cours](notes_de_cours/)      | Rédigées (à réviser) |
 | Laboratoire pratique | [Atelier](atelier/)                    | Mise en route, exercices et corrigé       |
