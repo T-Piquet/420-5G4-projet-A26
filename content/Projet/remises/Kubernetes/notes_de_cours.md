@@ -7,7 +7,7 @@ weight = 2
 > - Comprendre pourquoi Docker et Docker Compose ne sont plus suffisant plus quand une application conteneurisée doit passer à l'échelle de production sur plusieurs serveurs.
 > - Identifier ce qui compose un cluster Kubernetes (*Control Plane* et *Worker Nodes*) en plus de  leurs flux de communication autour de l'*API Server*.
 > - Comprendre la déclaration YAML et le fonctionnement de la boucle de réconciliation (soit les reconciliation loop).
-> - Savoir reconnaitre et écrire les objets de base de Kubernetes : `Pod`, `ReplicaSet`, `Deployment`, `Service`, `Ingress` / `Gateway API`, `ConfigMap` et `Secret`.
+> - Être introduit aux différents type d'objets possible de déclaré avec Kubernetes `Pod`, `ReplicaSet`, `Deployment` etc...
 > - Savoir dans quel cas utiliser Kubernetes est pertinent et quand c'est mieux de rester sur une solution plus simple.
 
 Dans nos cours précédents, on a appris à isoler une application et ses dépendances dans un conteneur avec Docker. Sur notre machine en local c'est très pratique, mais dès qu'on arrive en entreprise avec une application utilisée par des milliers de personnes, une question se pose très vite : comment est ce qu'on gère des dizaines de conteneurs répartis sur plusieurs serveurs en même temps, sans coupure et sans devoir tout surveiller à la main ?
@@ -197,3 +197,14 @@ En permanence, le contrôleur compare le champ `spec` (l'état désiré enregist
 
 > [!info] Exemple concret lors d'une panne
 > Mettons que notre fichier YAML demande `replicas: 3` et qu'on a une copie sur chacun de nos 3 serveurs. Si le serveur 2 s'éteint d'un coup à cause d'une panne matérielle, son `kubelet` arrête de donner signe de vie. L'**état réel** descend alors à 2 copies actives alors que l'**état désiré** dans `etcd` est toujours à 3. Le contrôleur voit tout de suite que `2 != 3` et crée un nouveau *Pod*, que le `kube-scheduler` place tout seul sur le serveur 1 ou 3 sans que personne ait besoin d'intervenir.
+
+---
+
+
+## 4. Références
+
+Ces notes de cours reprennent une des sources choisies dans la [veille technologique](/Projet/remises/Kubernetes/veille_techno) :
+
+1. **Documentation officielle de Kubernetes** ([Concepts](https://kubernetes.io/docs/concepts/) et [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)) : source pivot utilisée pour détailler le fonctionnement du *Control Plane*, des *Worker Nodes* (`kubelet`, `kube-proxy`, `etcd`), la boucle de réconciliation et les objets fondamentaux.
+
+
