@@ -1,6 +1,6 @@
 +++
 title = "Corrigé"
-weight = 8
+weight = 7
 +++
 
 ## Partie 1
@@ -13,4 +13,3 @@ weight = 8
 
 ## Partie 5
 
-## Partie 6

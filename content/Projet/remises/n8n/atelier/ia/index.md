@@ -1,10 +1,10 @@
 +++
-title = "Partie 4 : Ajouter l'IA"
-weight = 4
+title = "Partie 3 : Ajouter l'IA"
+weight = 3
 +++
 
-## 4.1 Noter l'article : prompt et Structured Output Parser
+## 3.1 Noter l'article : prompt et Structured Output Parser
 
-## 4.2 Rédiger le résumé
+## 3.2 Rédiger le résumé
 
-## 4.3 Filtrer avec le nœud IF
+## 3.3 Filtrer avec le nœud IF
