@@ -7,7 +7,7 @@ weight = 2
 > - Comprendre pourquoi Docker et Docker Compose ne sont plus suffisant plus quand une application conteneurisée doit passer à l'échelle de production sur plusieurs serveurs.
 > - Identifier ce qui compose un cluster Kubernetes (*Control Plane* et *Worker Nodes*) en plus de  leurs flux de communication autour de l'*API Server*.
 > - Comprendre la déclaration YAML et le fonctionnement de la boucle de réconciliation (soit les reconciliation loop).
-> - Être introduit aux différents type d'objets possible de déclaré avec Kubernetes `Pod`, `ReplicaSet`, `Deployment` etc...
+> - Savoir reconnaitre et écrire les objets de base de Kubernetes : `Pod`, `ReplicaSet`, `Deployment`, `Service`, `Ingress` / `Gateway API`, `ConfigMap` et `Secret`.
 > - Savoir dans quel cas utiliser Kubernetes est pertinent et quand c'est mieux de rester sur une solution plus simple.
 
 Dans nos cours précédents, on a appris à isoler une application et ses dépendances dans un conteneur avec Docker. Sur notre machine en local c'est très pratique, mais dès qu'on arrive en entreprise avec une application utilisée par des milliers de personnes, une question se pose très vite : comment est ce qu'on gère des dizaines de conteneurs répartis sur plusieurs serveurs en même temps, sans coupure et sans devoir tout surveiller à la main ?
@@ -113,7 +113,7 @@ Les *Worker Nodes* donnent la puissance de calcul pour faire tourner nos applica
 - **Kubelet** : c'est l'agent installé sur chaque serveur de travail. Il parle avec l'API Server pour savoir quels sont les *Pods* qui doivent tourner sur sa machine, demande au moteur de conteneurs de les lancer et vérifie régulièrement s'ils répondent toujours bien.
 - **Kube-proxy** : c'est l'agent qui est responsable du réseau présent sur chaque noeud. Il écoute l'API Server et met à jour les règles réseau pour acheminer le trafic d'un service vers les bons conteneurs actifs, même s'ils sont sur un autre serveur.
 - **Container Runtime** : le moteur qui télécharge les images et lance les conteneurs. Aujourd'hui, Kubernetes ne passe plus par le gros deamon Docker complet, mais communique via l'interface **CRI** (*Container Runtime Interface*) avec des moteurs plus légers comme **`containerd`**.
-- **Plugins réseau (CNI)** : Kubernetes demande à ce que chaque *Pod* ait sa propre IP interne et puisse parler aux *Pods* des autres serveurs. C'est géré par un plugin réseau CNI ( ex : **Cilium**).
+- **Plugins réseau (CNI)** : Kubernetes demande à ce que chaque *Pod* ait sa propre ip interne et puisse parler aux *Pods* des autres serveurs. C'est géré par un plugin réseau CNI ( ex : **Cilium**).
 
 ---
 
@@ -200,11 +200,91 @@ En permanence, le contrôleur compare le champ `spec` (l'état désiré enregist
 
 ---
 
+## 4. Les objets fondamentaux
 
-## 4. Références
+On a pas forcément besoin de connaitre des dizaines d'objets compliqués pour utiliser Kubernetes au quotidien. Cinq ou six objets couvrent l'essentiel. On va reprendre notre petit exemple `catalogue-web`.
 
-Ces notes de cours reprennent une des sources choisies dans la [veille technologique](/Projet/remises/Kubernetes/veille_techno) :
+### 4.1 Pod
 
-1. **Documentation officielle de Kubernetes** ([Concepts](https://kubernetes.io/docs/concepts/) et [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)) : source pivot utilisée pour détailler le fonctionnement du *Control Plane*, des *Worker Nodes* (`kubelet`, `kube-proxy`, `etcd`), la boucle de réconciliation et les objets fondamentaux.
+Dans Kubernetes, on ne déploie jamais un conteneur tout seul, la plus petite unité qu'on peut créer c'est un **Pod**. On peut imaginer le Pod comme une petite enveloppe qui contient généralement **un seul conteneur principal**.
 
+Les conteneurs placés dans un même Pod tournent toujours sur le même *Worker Node* et partagent deux éléments :
+1. **Le même réseau** : le Pod reçoit une seule adresse ip. Ses conteneurs peuvent alors se parler directement avec `localhost`.
+2. **Le même stockage** : ils peuvent monter et partager un même dossier/volume pour s'échanger des fichiers.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: catalogue-pod
+  labels:
+    app: catalogue-web
+spec:
+  containers:
+    - name: serveur-http
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+```
+
+Un point essentiel qui faut retenir, c'est qu'un Pod est **éphémère et jetable**. Quand un Pod crash ou change de machine, il n'est pas réparé sur place, il est détruit et remplacé par un nouveau Pod neuf avec **une nouvelle adresse ip**.
+
+### 4.2 ReplicaSet et Deployment
+
+Pour garder plusieurs copies d'un Pod en vie, il existe le **ReplicaSet**. Son rôle est de surveiller les Pods ayant un certain label (comme `app: catalogue-web`) et de s'assurer qu'il y en a toujours le bon nombre qui tournent. S'il en manque un, il en refait un nouveau.
+
+En pratique par contre, on écrit presque toujours un **Deployment** plutôt qu'un `ReplicaSet` directement. Le `Deployment` est un objet juste au-dessus qui gère les `ReplicaSets` pour nous en plus d'ajouter la fonctionnalité des **mises à jour sans coupure** (*Rolling Updates*) et la possibilité de revenir en arrière (*Rollbacks*).
+
+Quand on met a jour l'image de `nginx:1.26` à `nginx:1.27` dans un `Deployment`, il fait un deuxième `ReplicaSet` pour la nouvelle version. Il allume un nouveau Pod, attend qu'il soit prêt, puis éteint un ancien Pod, et fait ça un par un jusqu'à la fin de la mise à jour. Si jamais la nouvelle version crash au démarrage, la mise à jour s'arrête tout seul avant d'avoir coupé les anciens Pods. Donc le site reste en ligne et on peut revenir en arrière facilement avec `kubectl rollout undo`.
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue-deployment
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: catalogue-web
+  template:
+    metadata:
+      labels:
+        app: catalogue-web
+    spec:
+      containers:
+        - name: serveur-http
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+```
+
+### 4.3 Service
+
+Comme les Pods changent d'adresse ip à chaque redémarrage ou mise à jour, les autres services ne peuvent pas utiliser l'ip d'un Pod directement pour lui parler. C'est l'objet **Service** qui met fin à ce problème en plaçant une sorte de routeur devant un groupe de Pods.
+
+Grâce à son `selector` basé sur les labels, le `Service` trouve automatiquement tous les Pods qui correspondent. Il leur fournit **une adresse ip virtuelle fixe** en plus d'**un nom DNS interne permanent** (par ex: `catalogue-svc`), puis distribue le trafic entre les différentes copies. Il existe trois grands types de `Service` :
+
+| Type de Service | Fonctionnement | Cas d'utilisation |
+| :--- | :--- | :--- |
+| `ClusterIP` *(par défaut)* | Donne une ip virtuelle accessible **uniquement à l'intérieur** du cluster. | Faire communiquer nos services entre eux (ex: l'api qui parle à sa bdd). |
+| `NodePort` | Ouvre un port statique sur l'ip de **chaque serveur** du cluster vers le `ClusterIP`. | utile pour tester en local, en atelier ou hors cloud. |
+| `LoadBalancer` | Demande au fournisseur cloud (AWS, GCP, Azure etc..) de créer un **load balancer externe** avec une ip publique. | Exposer directement un service sur Internet. |
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: catalogue-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+```
 
