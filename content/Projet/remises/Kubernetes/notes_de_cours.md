@@ -288,3 +288,112 @@ spec:
       targetPort: 80
 ```
 
+### 4.4 Gateway API
+
+Un `Service` de type `LoadBalancer` fonctionne au niveau TCP/UDP,  il ne comprend pas le protocole HTTP, ni les noms de domaine, ni les chemins d'URL (`/api` ou `/catalogue`). En plus, payer un *load balancer* cloud public séparé pour chacun de nos 20 microservices couterait beaucoup trop cher.
+
+Aujourd'hui, Kubernetes pousse le **Gateway API**. Il sépare bien les rôles. L'équipe qui gère l'infrastructure configure l'entrée réseau et le HTTPS dans un objet `Gateway`, pendant que les développeurs y connectent leur routes `HTTPRoute` vers leur service pour qu'ils n'interfèrent pas avec la configuration réseau de l'équipe qui gère l'infrastructure.
+
+> [!info] Trafic externe mais aussi interne
+> Comme on l'avait remarqué dans notre veille technologique en allant lire la documentation officiel, la **Gateway API** ne gère pas juste le trafic qui vient d'Internet vers le cluster (*nord-sud*). Elle sert aussi à gérer et sécuriser le routage interne entre les services à l'intérieur du cluster (*est-ouest*), sans avoir besoin d'annotations propres à un outil précis.
+
+{{< tabs >}}
+{{% tab title="Gateway API (HTTPRoute - moderne)" %}}
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalogue-route
+spec:
+  parentRefs:
+    - name: passerelle-principale
+  hostnames:
+    - "boutique.exemple.ca"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /catalogue
+      backendRefs:
+        - name: catalogue-svc
+          port: 80
+```
+{{% /tab %}}
+
+
+{{< /tabs >}}
+
+### 4.5 ConfigMap et Secret
+
+En règle générale, il faut toujours éviter de mettre ses mots de passes ou clé directement dans l'image Docker. Par contre, il faut facilement les introduires afin que le déploiement ou la configuration générale se fasse le plus facilement possible. Kubernetes propose deux objets pour gérer ça proprement :
+
+- **ConfigMap** : garde les paramètres **non sensibles** sous forme de clés-valeurs ou de fichiers de configuration ( par ex: `APP_ENV=production`, `ITEMS_PAR_PAGE=24`, fichier `nginx.conf`).
+- **Secret** : conçu pour isoler les données **sensibles** (mots de passe de base de données, clés d'API...).
+
+On peut ensuite injecter ces deux objets dans un Pod soit comme variables d'environnement, soit comme fichiers montés dans un dossier.
+
+{{< tabs >}}
+{{% tab title="ConfigMap" %}}
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogue-config
+data:
+  APP_ENV: "production"
+  ITEMS_PAR_PAGE: "24"
+```
+{{% /tab %}}
+
+{{% tab title="Secret" %}}
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: catalogue-db-secret
+type: Opaque
+stringData:
+  DB_USER: "catalogue_app"
+  DB_PASSWORD: "howslMovingCastleMeilleurGhibli!!!!!"
+```
+{{% /tab %}}
+{{< /tabs >}}
+
+> [!info] Attention avec les Secrets
+> Par défaut, un `Secret` Kubernetes n'est pas chiffré, ses valeurs dans `data` sont simplement **encodées en Base64**, ce que n'importe qui ayant accès en lecture à l'objet ou à `etcd` peut décoder instantanément . En production, il faut donc activer le chiffrement au repo d'`etcd`, restreindre les droits avec `RBAC` et éviter de pousser un `secret.yaml` en clair sur Git.
+
+---
+
+## 5. Cas d'utilisation et limites
+
+### 5.1 Exemples concrets en production
+
+Kubernetes devient vraiment pertinent quand la taille d'un projet ou le besoin de rester en ligne 24/7 justifient d'avoir un cluster :
+
+- **Architectures microservices** : quand une grosse application est séparée en plusieurs petits services indépendants (authentification, panier, paiement, catalogue) codés parfois dans différents langages par plusieurs équipes, Kubernetes met tout sur la même base avec un DNS interne commun et l'isolation des ressources grâce aux *Namespaces*.
+- **Déploiement continu (CI/CD)** : comme que toute la configuration est en YAML, Kubernetes marche super bien avec des tests automatisés (GitHub Actions, GitLab CI...). Dès qu'un changement passe les tests, la nouvelle image est poussée de manière progressive en production par *Rolling Update* sans coupure.
+- **Auto-scaling horizontal** : pour les sites qui ont de gros pics de visiteurs (boutique en ligne au Black Friday, vente de billets), le *Horizontal Pod Autoscaler* (`HPA`) regarde l'utilisation du CPU ou le nombre de requêtes et ajuste tout seul le nombre de Pods (par exemple en passant de 2 à 20 copies), avant de redescendre quand ca redevient calme.
+
+### 5.2 Quand ne pas utiliser Kubernetes ?
+
+Même si Kubernetes est très à la mode, vouloir l'installer partout sans réfléchir est souvent un piège de **overengineering** :
+
+- **Petits projets et applications simples** : pour un simple petit site internet ou un petit outil interne, une simple VM Linux avec Docker Compose (et de bonnes sauvegardes) reste beaucoup plus simple et rapide à gérer.
+- **Équipes réduites** : s'occuper d'un cluster demande pas mal de connaissances. dans une petite équipe de 2 ou 3 dev, on finit vite par perdre trop de temps sur l'infratruscture au lieu d'avancer sur le code.
+- **Coût et lourdeur au quotidien** : Juste en faisant tourner le *Control Plane* et les agents sur deux ou trois machines, le cluster peut manger déjà plusieurs giga de RAM et coute plus cher chaque mois sur le cloud avant même de lancer notre premier conteneur qui contient réellement une application.
+
+| Quand adopter Kubernetes | Quand rester sur un serveur simple / Docker Compose |
+| :--- | :--- |
+| Architecture composée de nombreux petits services | petit projet avec 2 ou 3 conteneurs |
+| Aucune coupure tolérée | Petite maintenance occasionnelle acceptable |
+| Trafic très variable ayant besoin d'auto-scaling (`HPA`) | Trafic stable qui rentre largement sur une seule machine |
+| Équipe qui a de l'expérience DevOps | Petite équipe qui veut garder 100 % de son temps pour le code |
+
+---
+
+## 6. Références
+
+Ces notes de cours reprennent les trois sources primaires choisies et vérifiées dans le corpus de notre [veille technologique](/Projet/remises/Kubernetes/veille_techno) :
+
+1. **Documentation officielle de Kubernetes** ([Concepts](https://kubernetes.io/docs/concepts/) et [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)) : source pivot utilisée pour détailler le fonctionnement du *Control Plane*, des *Worker Nodes* (`kubelet`, `kube-proxy`, `etcd`), la boucle de réconciliation et les objets fondamentaux.
+2. **Documentation officielle de la Gateway API** ([gateway-api.sigs.k8s.io](https://gateway-api.sigs.k8s.io/)) et le [blog officiel de Kubernetes](https://kubernetes.io/blog/) : consultés pour présenterles objets modernes `Gateway` et `HTTPRoute`.
