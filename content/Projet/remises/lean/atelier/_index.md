@@ -17,7 +17,7 @@ Dans cet atelier, vous résolvez 4 problèmes de [Project Euler](https://project
 - [Visual Studio Code](https://code.visualstudio.com/) avec l'extension *Dev Containers*.
 - Git.
 
-Sans Docker, il est possible d'installer Lean avec `elan` (voir les notes de cours), mais les instructions ci-dessous supposent le conteneur.
+Sans Docker, il est possible d'installer Lean avec `elan` (voir [Installer Lean avec elan](../notes_de_cours/programmation-fonctionnelle/#installer-lean-avec-elan)), mais les instructions ci-dessous supposent le conteneur.
 
 ### Récupérer le projet
 
@@ -62,7 +62,7 @@ Laissez les lignes `module`, `public section` et `@[expose]` telles quelles.
 
 ### Les fonctions C du projet
 
-Le fichier `Pe.lean` expose des fonctions C (section FFI des notes de cours). Pour les utiliser, ajoutez `public import Pe` en haut de `Solution.lean` sous la ligne `module`.
+Le fichier `Pe.lean` expose des fonctions C (voir [Lean et C](../notes_de_cours/interop-c/)). Pour les utiliser, ajoutez `public import Pe` en haut de `Solution.lean` sous la ligne `module`.
 
 - `Pe.isPrime n` retourne `true` si `n` est un nombre premier
 - `Pe.reverseNum n` retourne `n` avec ses chiffres inversés (`169` devient `961`)
@@ -85,7 +85,7 @@ Les preuves utilisent quelques symboles nouvelles. Rien de complique.
 - `a ∣ b` : a **divise** b (le reste de `b / a` est 0). (C'est  `∣`, pas `|`)
 - `Nat.Prime p` : p est un nombre premier
 
-Pour les tactiques, voir la section Tactics des notes de cours. Les plus utilisées ici sont `decide`, `native_decide`, `norm_num` et `simp`.
+Pour les tactiques, voir [Preuves et tactiques](../notes_de_cours/preuves/#tactiques). Les plus utilisées ici sont `decide`, `native_decide`, `norm_num` et `simp`.
 
 ## Les ateliers
 
