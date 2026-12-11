@@ -44,6 +44,7 @@ Pour ce projet, on utilisera l'extension Lean 4 avec un peu de commandes.
 
 Un fichier Lean porte l'extension `.lean`. L'extension VSCode donne un nouveau panneau qui sert a visualizer les resultats et le statut du code en temps reel. Le panneau montre le resultat de la ligne ou se trouve le curseur. Ce panneau est la principale source d'information durant le developpement.
 
+Il se pourra que le container n'installe pas l'extension Lean, alors installez l'extension Lean directement: https://marketplace.visualstudio.com/items?itemName=leanprover.lean4.
 
 ![Éditeur VSCode avec le fichier demo.lean à gauche et le panneau Lean InfoView à droite qui affiche le résultat 4 pour #eval 2 + 2](infoview.png)
 
