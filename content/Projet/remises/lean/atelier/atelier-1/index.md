@@ -5,7 +5,7 @@ math = true
 +++
 
 {{% notice style="note" title="Énoncé Project Euler problème 1" %}}
-Si l'on énumère tous les nombres naturels inférieurs à $10$ qui sont des multiples de $3$ ou de $5$, on obtient $3, 5, 6$ et $9$. La somme de ces multiples est $23$.
+Si on énumère tous les nombres naturels inférieurs à $10$ qui sont des multiples de $3$ ou de $5$, on obtient $3, 5, 6$ et $9$. La somme de ces multiples est $23$.
 
 Trouvez la somme de tous les multiples de $3$ ou de $5$ inférieurs à $1000$.
 
