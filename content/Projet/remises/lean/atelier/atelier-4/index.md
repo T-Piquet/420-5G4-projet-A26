@@ -62,7 +62,7 @@ theorem exemples : EstCarrePremierReversible 169 ∧ EstCarrePremierReversible 9
   sorry
 ```
 
-`reponse_correcte` reste à `sorry`. La preuve complète demande de montrer qu'aucun carré premier réversible n'a été oublié sous la borne. C'est trop long et complique.
+`reponse_correcte` reste à `sorry`. La preuve complète demande de montrer qu'aucun carré premier réversible n'a été oublié sous la borne. C'est trop long et compliqué.
 
 {{% expand title="Corrigé de l'atelier 4" %}}
 `Solution.lean` :
