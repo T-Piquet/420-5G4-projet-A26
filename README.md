@@ -30,6 +30,9 @@ Faites vos modifications dans la partie `content` du site.
 Dans un terminal du dev container, vous pouvez taper la commande suivante :
 `$ hugo serve`
 
+Ou bien taper cette commande pour que ca s'update en live apres chaque 700ms : 
+`$ hugo serve --bind 0.0.0.0 --poll 700ms`
+
 Vous aurez un serveur web de test disponible à l'adresse http://127.0.0.1:1313/420-5G4/
 
 > [!TIP]
