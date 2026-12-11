@@ -55,6 +55,15 @@ Prouvez:
 
 1. `exemples` : 169 et 961 respectent la définition. Pour chaque `∃`, donnez la valeur (13 ou 31) et `norm_num [inverse, Nat.ofDigits]` fait les calculs.
 
+Le théorème `exemples` n'est pas dans `Proof.lean`. Ajoutez-le avant `reponse_correcte` :
+
+```lean
+theorem exemples : EstCarrePremierReversible 169 ∧ EstCarrePremierReversible 961 := by
+  sorry
+```
+
+`reponse_correcte` reste à `sorry`. La preuve complète demande de montrer qu'aucun carré premier réversible n'a été oublié sous la borne. C'est trop long et complique.
+
 {{% expand title="Corrigé de l'atelier 4" %}}
 `Solution.lean` :
 
