@@ -39,6 +39,19 @@ Hydra est un live coding video synth, qui roule directement sur un navigateur. C
 Le synthèse modulaire analogique est une vidéo synthèse, inventer par Dan Sandin.
 Il prend des signals des vidéos, les mélanges et les modifies ensemble similaire au *Moog synthesizer* (création des sons de formes, connecté par des cordons de brassage.). En utilisant des cordons de brassage, il connect les modules séparés pour produire à temps réel une vidéo avec des effets de complexité. Mais en Hydra, la connection entre les fonction en JavaScript se fait avec des points et des appels.
 
+## Comment ça fonctionne ?
+
+### Custom GLSL
+
+En arrière-plan, Hydra s'appuie sur _GLSL_ , un langage conçu pour programmer directement la carte graphique via _WebGL_. Chaque fonction JavaScript appelée dans Hydra représente en réalité un petit morceau de fragment shader appartenant à l'une de ces quatre familles :
+
+* `src` : génération ou importation d'une source visuelle.
+* `coord` : transformation géométrique  des coordonnées.
+* `combine` : fusion ou mélange de couleurs entre deux signaux.
+* `combineCoord` : modulation des coordnnées d'un signal par un autre.
+
+Au moment de l'exécution, Hydra fusionne toues les fonctions chaînées selon leur catégorie afin de produire un seul programme glsl exécuté pixel par pixel sur le GPU. Vous pouvez inspecter le code glsl exact de chaque fonction dans le fichier [glsl-functions.js](https://github.com/hydra-synth/hydra-synth/blob/main/src/glsl/glsl-functions.js) du code source de Hydra.
+
 ## Sources
 
 - https://hydra.ojack.xyz/hydra-docs/#/
