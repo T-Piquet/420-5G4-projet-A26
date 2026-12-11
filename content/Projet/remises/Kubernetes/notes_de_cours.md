@@ -393,7 +393,7 @@ Même si Kubernetes est très à la mode, vouloir l'installer partout sans réfl
 
 ## 6. Références
 
-Ces notes de cours reprennent les trois sources primaires choisies et vérifiées dans le corpus de notre [veille technologique](/Projet/remises/Kubernetes/veille_techno) :
+Ces notes de cours reprennent deux sources primaires choisies et vérifiées dans le corpus de notre [veille technologique](/Projet/remises/Kubernetes/veille_techno) :
 
 1. **Documentation officielle de Kubernetes** ([Concepts](https://kubernetes.io/docs/concepts/) et [Kubernetes Components](https://kubernetes.io/docs/concepts/overview/components/)) : source pivot utilisée pour détailler le fonctionnement du *Control Plane*, des *Worker Nodes* (`kubelet`, `kube-proxy`, `etcd`), la boucle de réconciliation et les objets fondamentaux.
 2. **Documentation officielle de la Gateway API** ([gateway-api.sigs.k8s.io](https://gateway-api.sigs.k8s.io/)) et le [blog officiel de Kubernetes](https://kubernetes.io/blog/) : consultés pour présenterles objets modernes `Gateway` et `HTTPRoute`.
