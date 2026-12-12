@@ -819,3 +819,17 @@ On se protège avec :
 > __Ce n'est pas un choix exclusif.__ Une architecture courante place un serveur GraphQL __devant__ des services REST existants. Les résolveurs appellent ces services (voir « Agrégation de sources » à la section [4.3](#43-résolveurs)). Le client profite de la flexibilité de GraphQL sans réécrire le backend.
 
 ---
+
+## 7. Sources
+
+* **GraphQL Foundation — Redesign de GraphQL.org (sept. 2025) :** [https://graphql.org/blog/2025-09-08-announcing-graphqldotorg/](https://graphql.org/blog/2025-09-08-announcing-graphqldotorg/)
+* **Spécification GraphQL officielle :** [https://spec.graphql.org/](https://spec.graphql.org/)
+* **Annonce de la spécification GraphQL — septembre 2026 (nov. 2026) :** [https://graphql.org/blog/2026-11-13-september-2026-graphql-spec/](https://graphql.org/blog/2026-11-13-september-2026-graphql-spec/)
+* **Spécification *GraphQL over HTTP* :** [https://http-spec.graphql.org/](https://http-spec.graphql.org/)
+* **Annonce de la spécification *GraphQL over HTTP* (nov. 2026) :** [https://graphql.org/blog/2026-11-12-announcing-the-graphql-over-http-spec/](https://graphql.org/blog/2026-11-12-announcing-the-graphql-over-http-spec/)
+* **Documentation officielle — Sécurité GraphQL (mise à jour nov. 2026) :** [https://graphql.org/learn/security/](https://graphql.org/learn/security/)
+* **Répertoire officiel des fournisseurs et outils GraphQL :** [https://graphql.org/resources/vendors/](https://graphql.org/resources/vendors/)
+* **Apollo Blog — Analyse du *Gartner Hype Cycle for APIs 2026* (juill. 2026) :** [https://www.apollographql.com/blog/what-we-think-the-2026-gartner-hype-cycle-gets-right-about-graphql](https://www.apollographql.com/blog/what-we-think-the-2026-gartner-hype-cycle-gets-right-about-graphql)
+* **Guide de synthèse GraphQL 2026 (juill. 2026) :** [https://medium.com/@basukori8463/graphql-in-2026-the-complete-zero-to-hero-guide-5aed7ead1c4c](https://medium.com/@basukori8463/graphql-in-2026-the-complete-zero-to-hero-guide-5aed7ead1c4c)
+* **Bonnes pratiques de sécurité API GraphQL (2026) :** [https://ammune.ai/blog/graphql-api-security-best-practices](https://ammune.ai/blog/graphql-api-security-best-practices)
+* **Github de dataloader :** [https://github.com/graphql/dataloader](https://github.com/graphql/dataloader)
