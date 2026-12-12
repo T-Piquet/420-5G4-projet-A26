@@ -3,46 +3,53 @@ title = "Notes de cours - GraphQL"
 weight = 2
 +++
 
-## 1. Introduciton
+## 1. Introduction
 
-__GraphQL__ est l'une des technologies les plus utilisé dans les applications web récentes. C'est à la fois :
+__GraphQL__ est l'une des technologies backend les plus utilisées dans les grandes applications web modernes. GraphQL est à la fois :
 
-* un __langage de requête__ open source pour les API ;
-* un __environnement d'exécution__ côté backend, qui répond à ces requêtes avec les données existantes.
+* un __langage de requête__ open source pour les API;
+* un __environnement d'exécution__ du backend, qui répond à des requêtes avec les données existantes.
 
-Il est aujourd'hui utilisé par plusieurs entreprises qui mènent l'industrie, comme __Meta, AWS, GitHub et PayPal__, pour n'en nommer que quelques-unes.
+Il est utilisé par plusieurs grandes entreprises telles que __Meta, AWS, Github et PayPal__.
 
 ### 1.1 Origines
 
-GraphQL a été créé en 2012 par __Meta (Facebook)__ pour répondres aux problèmes que les applicaitons mobiles rencontrais:
+GraphQL a été créé par __Meta (à l'époque Facebook)__ en 2012 pour répondre aux problèmes que leur application mobile rencontrait:
 
-* des __réseaux lents__ ;
-* des __écrans complexes__ ;
-* des __données relationnelles riches__.
+* __réseaux lents__;
+* __écrans complexes__;
+* __données relationnelles riches__.
 
-Après 3 ans d'existance Meta le publie en open source. Depuis 2018, le language et ses spécifications sont gouverné par la __GraphQL Foundation__ (hébergé aau sein de la Linux Foundation). À ce jour la fondation font encore des mises à jour régulière des spécifications du langage et des son transport HTTP avec la denière mise à jour lors de l'écriture de ce cours étant en septembre 2026.
+En 2015, Meta publie son langage en open source. 3 ans après, GraphQL et ses spécifications sont gouvernés par la __GraphQL Foundation__ une sous fondation de la __Linux Foundation__. À ce jour, la fondation fait encore des mises à jour avec la dernière mise à jour lors de l'écriture de ce cours étant en septembre 2026.
 
 ### 1.2 Problématiques résolues
 
 #### Over-fetching 
 
-Avec une API classique (REST), une demande te retourne souvent l'intégralité d'une ressource (par exemple 25 champs pour un seul utilisateur) alors que l'interface n'a besoin que 2 de ces champs. Cela augmente inutilement la bande passante et le temps d'analyse du JSON.
+Une API REST retourne souvent toute une ressource (par exemple 25 champs pour un seul utilisateur), alors que le frontend avait seulement besoin du nom et de la photo de profil. L'API REST augmente la bande passante et le temps d'analyse du JSON inutilement.
 
 #### Under-fetching 
 
-À L'inverse du over-fetching, des fois nous voulons afficher une vue complète d'une ressource ce qui prend plusieurs appels en cascade:
+Contrairement au `over-fetching`, des fois on veut afficher plus qu'une seule ressource, ce qui prend plusieurs appels d'API avec REST.
 
-1. `GET /users/42`
-2. puis `GET /users/42/posts`
-3. puis `GET /posts/9/comments`
+Imaginons que nous voulons afficher un article avec quelques données de l'utilisateur, les données de l'article et les commentaires de cet article :
+
+1. `GET /users/42/` : aller chercher les données de l'utilisateur
+2. ensuite `GET /users/42/posts/` : aller chercher les données des `posts` de l'utilisateur
+3. finalement `GET /posts/9/comments/` : aller chercher les commentaires de l'article
+
+>[!info]
+>Pour tout ce cours nous allons utiliser un exemple simple d'application de publication d'articles
 
 #### Évolution sans multiplication des versions 
 
-Dans une API classique, une modification importante entraîne souvent la création d'une nouvelle version (`/api/v1/...`, `/api/v2/...`, etc.). GraphQL repose plutôt sur un __graphe évolutif__ : on ajoute de nouveaux champs et on rend progressivement obsolètes les anciens (voir la section [2.4](#24-évolution-du-schéma)).
+Quand on utilise REST, une mise à jour majeure entraîne souvent la création d'une nouvelle version de l'api (`api/v1/...`, `/api/v2/...`, ...). GraphQL utilise un système de __graph évolutif__. Le graph évolutif consiste à ajouter des nouveaux champs et à rendre les anciens champs obsolètes (voir la section [2.4](#24-évolution-du-schéma)).
 
 #### Un seul appel, exactement les champs voulus
 
-Avec GraphQL, le client décrit précisément ce dont il a besoin, et le serveur répond avec cette forme exacte :
+Avec GraphQL, on décrit exactement ce qu'on a besoin, et l'API répond avec cette forme :
+
+Dans un fichier .graphql :
 
 ```graphql
 query {
@@ -57,6 +64,7 @@ query {
   }
 }
 ```
+L'API retourne : 
 
 ```json
 {
@@ -75,7 +83,7 @@ query {
 ```
 
 > [!info]
-> Cet exemple est illustratif : le type `Commentaire` n'est pas défini dans le schéma de ce cours.
+> Cet exemple est illustratif : le type `Commentaire` ne sera pas défini dans le schéma de ce cours, contrairement à utilisateur et articles.
 
 ### 1.3 Architecture générale et transport HTTP
 
@@ -83,17 +91,17 @@ Une API GraphQL repose sur __3 piliers__ :
 
 1. __Un point d'entrée unique__ qui reçoit les opérations formulées par le client.
 2. __Un contrat fortement typé__ (le schéma) qui définit précisément les données exposées et les opérations possibles.
-3. __Un moteur d'exécution__ qui valide la requête contre le schéma, puis appelle les fonctions de résolution (*resolvers*) correspondantes.
+3. __Un moteur d'exécution__ qui compare et valide la requête avec le schéma, puis appelle les fonctions de résolution (_resolvers_) correspondantes.
 
 ### 1.4 Transport HTTP
 
-Selon la spécification *GraphQL over HTTP*, le client envoie généralement ses opérations avec une requête HTTP `POST` dont le corps JSON contient :
+La spécification officielle _GraphQL over HTTP_, le client est recommandé d'envoyer les opérations avec une requête HTTP `POST` dont le corps du JSON contient:
 
 | Champ | Rôle | Obligatoire |
-|-------|------|:-----------:|
-| `query` | Le texte de l'opération | Oui |
-| `variables` | Les valeurs des paramètres de l'opération | Non |
-| `operationName` | Le nom de l'opération à exécuter si le document en contient plusieurs | Non |
+|-------|------|-----------|
+| `query` | L'opération | Oui |
+| `variables` | Les valeurs des paramètres contenues dans l'opération | Non, si l'opération n'a pas de paramètres |
+| `operationName` | Le nom de l'opération à exécuter | Non, si le document contient seulement une opération (recommandé quand même) |
 
 ```json
 {
@@ -103,17 +111,17 @@ Selon la spécification *GraphQL over HTTP*, le client envoie généralement ses
 }
 ```
 
-Les réponses utilisent le type MIME `application/graphql-response+json` ou `application/json`. Le corps de la réponse contient la clé `data` (les résultats) et, au besoin, la clé `errors`.
+Les réponses utilisent le type de média (type MIME) `application/graphql-response+json` ou `application/json`, Le corps de la réponse contient la clé `data` soit les résultats et en cas d'erreurs, la clé `errors`.
 
 --- 
 
 ## 2. Modélisation et langage de définition de schéma (SDL)
 
-Le __SDL__ (*Schema Definition Language*) permet de décrire le contrat de l'API indépendamment du langage de programmation utilisé par le serveur.
+Le __SDL__ (_Schema Definition Language_) permet de décrire le contrat de l'API peu importe le langage de programmation utilisé par le backend. Le contrat est écrit dans un ou plusieurs fichier(s) `.graphql`.
 
 ### 2.1 Types scalaires
 
-GraphQL définit __5 types scalaires__ intégrés :
+GraphQL définit __5 types scalaires__ de base :
 
 | Type | Description |
 |------|-------------|
@@ -123,11 +131,11 @@ GraphQL définit __5 types scalaires__ intégrés :
 | `Boolean` | `true` ou `false` |
 | `ID` | Identifiant unique, sérialisé comme une chaîne |
 
-Des scalaires personnalisés peuvent être ajoutés par le serveur (ex. `DateTime`, `Email`, ...).
+Des scalaires personnalisés peuvent être ajoutés par le backend (ex. `DateTime`, `Email`, ...).
 
 ### 2.2 Types objets
 
-Un type objet regroupe des champs. C'est la brique de base du schéma :
+Un type objet est comme un objet dans la `POO`. On définit l'objet avec un nom et des champs typés. C'est la base du schéma GraphQL :
 
 ```graphql
 type Utilisateur {
@@ -141,21 +149,18 @@ type Utilisateur {
 
 #### Nullabilité et listes
 
-Par défaut, tout champ peut être `null`. Le `!` signifie qu'un champ est __non nullable__.
+Par défaut, tous les champs peuvent être `null`. Le `!` après le typage signifie qu'un champ est __non nullable__
 
-| Déclaration | La liste peut être `null` ? | Un élément peut être `null` ? |
-|-------------|:---:|:---:|
-| `[Article]` | Oui | Oui |
-| `[Article!]` | Oui | Non |
-| `[Article]!` | Non | Oui |
-| `[Article!]!` | Non | Non |
-
-> [!info]
-> Dans le cas `[Article!]!`, la liste n'est jamais `null` (elle peut toutefois être vide : `[]`) et aucun élément à l'intérieur ne peut être `null`.
+| Déclaration | La liste peut être `null` ? | Un élément peut être `null` ? | Exemple de valeurs acceptées | Valeurs refusées |
+|-------------|:---:|:---:|-------------------------------|------------------|
+| `[Article]` | Oui | Oui | `null`, `[]`, `[a, null]` | (aucune) |
+| `[Article!]` | Oui | Non | `null`, `[]`, `[a, b]` | `[a, null]` |
+| `[Article]!` | Non | Oui | `[]`, `[a, null]` | `null` |
+| `[Article!]!` | Non | Non | `[]`, `[a, b]` | `null`, `[a, null]` |
 
 ### 2.3 Énumérations, interfaces et unions
 
-* Énumération (`enum`) : restreint une valeur à une liste finie de choix: 
+* Énumération (`enum`) : permet à une valeur d'être uniquement parmi la liste: 
 ```graphql
 enum Role{
     ETUDIANT
@@ -176,7 +181,7 @@ type Article implements Contenu{
     corps: String!
 }
 ```
-* Union (`union`): exprime qu'un champ peut retourner l'un ou l'autre de plusieurs types objets sans exiger de champs communs:
+* Union (`union`): exprime qu'un champ peut retourner soit un type objet soit l'autre sans exiger de champs communs:
 ```graphql
 union ResultatRecherche = Utilisateur | Article
 ```
@@ -186,7 +191,7 @@ union ResultatRecherche = Utilisateur | Article
 
 ### 2.4 Types d'entrée
 
-Les paramètres complexes d'une requête ou d'une mutation utilisent le mot-clé `input` (et non `type`, car un type objet peut contenir des arguments ou des cycles incompatibles avec une entrée JSON) :
+Lors d'un envoi de données au serveur (par exemple une création d'article), on les regroupe dans un `input` :
 
 ```graphql
 input CreationArticleInput{
@@ -196,22 +201,41 @@ input CreationArticleInput{
 }
 ```
 
-> [!tip]
-> La directive `@oneOf` permet de définir un type d'entrée polymorphe où __exactement un__ des champs doit être fourni (par exemple rechercher un utilisateur soit par `id`, soit par `courriel`, mais pas les deux) :
->
-> ```graphql
-> input CritereUtilisateur @oneOf {
->   id: ID
->   courriel: String
-> }
-> ```
->
-> Les champs d'un type `@oneOf` doivent être nullables.
+C'est comme un formulaire, il fait une liste des champs que le client doit remplir.
 
+>[!info]
+> __Pourquoi on utilise pas `type`?__
+> Un type peut contenir des éléments qui ne fonctionnent pas avec JSON : 
+>
+> * des champs qui ont leurs propres __arguments__;
+> * des __cycles__ (ex.: un utilisateur a des articles, chaque article a un auteur, qui est un utilisateur, etc. Une boucle infinie).
+
+#### @oneOf
+
+La directive `@oneOf` permet de remplir un seul champ parmi plusieurs déclarés. On utilise surtout ça pour les recherches, quand on peut chercher un objet par plusieurs champs :
+
+```graphql
+input CritereUtilisateur @oneOf {
+  id: ID
+  courriel: String
+}
+```
+
+Ici on cherche l'utilisateur soit par son `id`, soit par son `courriel`, mais pas les deux en même temps.
+
+| Valeur envoyée                     | Résultat             |
+| ---------------------------------- | -------------------- |
+| `{ id: "42" }`                     | Accepté              |
+| `{ courriel: "a@b.ca" }`           | Accepté              |
+| `{ id: "42", courriel: "a@b.ca" }` | Refusé (deux champs) |
+| `{}`                               | Refusé (aucun champ) |
+
+> [!warning]
+> Les champs d'un input `@oneOf` doivent être **nullables** (sans `!`), puisqu'un seul des deux sera rempli et l'autre sera null.
 
 ### 2.5 Évolution du schéma
 
-Pour faire évoluer le schéma sans casser les clients existants, on marque les anciens champs avec `@deprecated` :
+Lorsqu'on veut faire évoluer un schéma avec un champ qui ne sera plus utilisé, pour ne pas casser les applications qui utilisent l'API, on marque les anciens champs avec `@deprecated` :
 
 ```graphql
 type Utilisateur {
@@ -220,13 +244,13 @@ type Utilisateur {
 }
 ```
 
-Les clients existants continuent de fonctionner, et les outils (ex. l'éditeur de requêtes) avertissent les développeurs qu'un champ est obsolète.
+Les applications qui utilisent l'API fonctionnent encore et les outils (ex. éditeur de requêtes) avertissent les développeurs que le champ utilisé est rendu obsolète.
 
 --- 
 
 ## 3. Opérations clientes et écriture de requêtes
 
-Le client communique avec l'API en envoyant des __opérations__. GraphQL en distingue trois types, chacune correspondant à un type racine du schéma: 
+Le client communique avec l'API en envoyant des __opérations__. GraphQL distingue trois types d'opérations, chacune correspond à un type racine du schéma : 
 
 | Opération | Rôle | Type racine |
 |-----------|------|-------------|
@@ -236,7 +260,9 @@ Le client communique avec l'API en envoyant des __opérations__. GraphQL en dist
 
 ### 3.1 Anatomie d'une requête
 
-Une requête décrit __exactement la structure JSON attendue en retour__ : la réponse a la même forme que la requête.
+Une requête décrit la structure JSON qu'on attend en retour, la réponse prend la même forme que la requête.
+
+La requête : 
 
 ```graphql
 query ObtenirUtilisateur {
@@ -244,6 +270,22 @@ query ObtenirUtilisateur {
     nom
     articles {
       titre
+    }
+  }
+}
+```
+
+La réponse :
+
+```json
+{
+  "data": {
+    "utilisateur": {
+      "nom": "Alice Tremblay",
+      "articles": [
+        { "titre": "Découvrir GraphQL" },
+        { "titre": "Les bases du SDL" }
+      ]
     }
   }
 }
@@ -268,7 +310,7 @@ query ObtenirUtilisateur {
 
 ### 3.2 Variables
 
-Plutôt que d'écrire les valeurs directement dans le texte de la requête, on les déclare comme __variables__ :
+Plutôt qu'écrire les valeurs directement dans la requête, on les déclare comme __variables__ pour pouvoir réutiliser la requête :
 
 ```graphql
 query ObtenirTableauDeBord($idProf: ID!, $limite: Int = 5) {
@@ -282,7 +324,7 @@ query ObtenirTableauDeBord($idProf: ID!, $limite: Int = 5) {
 }
 ```
 
-Les valeurs sont envoyées séparément, dans le champ `variables` du corps JSON (voir la section [1.4](#14-transport-http)) :
+Les valeurs des variables sont envoyées séparément, dans le champ `variables` du corps JSON (voir la section [1.4](#14-transport-http)) :
 
 ```json
 {
@@ -291,16 +333,17 @@ Les valeurs sont envoyées séparément, dans le champ `variables` du corps JSON
 }
 ```
 
-Les variables :
+Les variables : 
 
-- évitent la __concaténation de chaînes__ côté client ;
-- préviennent les __injections__ ;
-- facilitent la __mise en cache__ (le texte de la requête reste identique d'un appel à l'autre) ;
-- ont un __type__ obligatoire (`$idProf: ID!`) et peuvent avoir une __valeur par défaut__ (`$limite: Int = 5`).
+* évitent la __concaténation de chaînes__ dans le frontend;
+* préviennent les __injections__;
+* facilitent la __mise en cache__ (le texte de la requête reste identique peu importe l'appel);
+* ont un __type__ obligatoire (`$idProf: ID!`) et peuvent avoir une __valeur par défaut__ (`$limite: Int = 5`).
+
 
 ### 3.3 Alias
 
-Les __alias__ (ex. `enseignant:`) renomment un champ dans la réponse. Ils permettent d'interroger le __même champ plusieurs fois avec des arguments différents__ dans une seule requête :
+Les __alias__ renomment un champ dans la réponse JSON (ex: `enseignant:`). Ils permettent d'utiliser le même champ plusieurs fois avec des arguments différents dans une seule requête : 
 
 ```graphql
 query {
@@ -323,15 +366,15 @@ query {
 ```
 
 > [!warning]
-> Sans alias, ces deux sélections de `utilisateur` entreraient en conflit, car elles produiraient la même clé dans la réponse.
+> Sans alias, ces deux utilisations de `utilisateur` entreraient en conflit, car elles produiraient la même clé dans la réponse.
 
 ### 3.4 Fragments
 
-Les fragments permettent de __réutiliser des sélections de champs__ et d'interroger des __types spécifiques__ au sein d'une interface ou d'une union.
+Les fragments permettent de réutiliser des sélections de champs et d'interroger des __types spécifiques__ dans une interface ou dans une union.
 
 #### Fragments nommés
 
-Un fragment nommé est déclaré une fois, puis réutilisé avec l'opérateur de décomposition (`...`) :
+Un fragment avec un nom est déclaré une fois et pour le réutiliser on l'appelle avec l'opérateur `...` :
 
 ```graphql
 fragment InfosBaseUtilisateur on Utilisateur {
@@ -342,7 +385,7 @@ fragment InfosBaseUtilisateur on Utilisateur {
 
 #### Fragments en ligne
 
-Un fragment en ligne (`... on Type`) applique une sélection seulement si l'objet retourné est du type indiqué. C'est indispensable pour les champs qui retournent une __union__ ou une __interface__ (comme `ResultatRecherche`, voir la section [2.3](#23-énumérations-interfaces-et-unions)) :
+Un fragment en ligne (`... on Type`) applique une sélection seulement si l'objet retourné est du type indiqué. C'est obligatoire pour les champs qui retournent une __union__ ou une __interface__ (comme `ResultatRecherche`, voir la section [2.3](#23-énumérations-interfaces-et-unions)) :
 
 ```graphql
 query Recherche($terme: String!) {
@@ -362,9 +405,10 @@ query Recherche($terme: String!) {
 > [!tip]
 > Le méta-champ `__typename` retourne le nom du type de chaque objet. Le client s'en sert pour savoir s'il a reçu un `Utilisateur` ou un `Article`.
 
+
 ### 3.5 Directives `@include` et `@skip`
 
-Deux directives intégrées permettent d'inclure ou d'exclure un champ selon une variable booléenne :
+Deux directives permettent d'inclure ou d'exclure un champ selon un boolean :
 
 ```graphql
 query Profil($id: ID!, $avecArticles: Boolean!) {
@@ -377,12 +421,12 @@ query Profil($id: ID!, $avecArticles: Boolean!) {
 }
 ```
 
-- `@include(if: true)` : le champ est inclus seulement si la condition est vraie.
-- `@skip(if: true)` : le champ est ignoré si la condition est vraie.
+* `@include(if: true)` : le champ est inclus seulement si la condition est vraie.
+* `@skip(if: true)` : le champ est ignoré si la condition est vraie.
 
 ### 3.6 Mutations
 
-Une mutation __modifie les données__ dans le backend :
+Une mutation __modifie les données__ du backend :
 
 ```graphql
 mutation PublierArticle($input: CreationArticleInput!) {
@@ -406,14 +450,15 @@ mutation PublierArticle($input: CreationArticleInput!) {
 }
 ```
 
-Deux points à retenir :
-
-- __Exécution séquentielle.__ Les champs racines d'une `Query` peuvent être résolus en parallèle, alors que ceux d'une `Mutation` sont exécutés __l'un après l'autre__, dans l'ordre, afin d'éviter les conflits d'état.
-- __Retour de l'entité modifiée.__ Une mutation retourne généralement l'objet créé ou modifié. Le client peut ainsi mettre à jour son cache immédiatement, sans refaire de requête.
+>[!info]
+> Deux points importants :
+>
+> * Les champs racines d'une `Query` peuvent être résolus en parallèle, alors que ceux d'une `Mutation` sont exécutés en file, soit un après l'autre, dans l'ordre d'écriture de la demande. Cela permet d'éviter les conflits d'état.
+> * Une mutation retourne généralement l'objet affecté que ce soit par la création ou la modification. Le client peut aussi mettre à jour son cache immédiatement, sans refaire de demande à l'API.
 
 ### 3.7 Abonnements
 
-Les abonnements permettent au serveur de __pousser des événements__ vers le client (notifications, suivi en direct) :
+Les abonnements permettent au backend d'__envoyer des événements__ vers le client comme des notifications ou des suivis en direct : 
 
 ```graphql
 subscription SurveillerArticles {
@@ -427,16 +472,19 @@ subscription SurveillerArticles {
 }
 ```
 
-Contrairement à une requête ou à une mutation, qui produisent __une seule réponse__, un abonnement produit __une réponse à chaque événement__, tant que la connexion reste ouverte.
+>[!warning]
+> Une opération `subscription` ne doit contenir qu'un seul champ racine.
 
-Cela repose sur une __connexion persistante__, par exemple __WebSockets__ ou __Server-Sent Events__ (SSE).
+Les requêtes et les mutations produisent __une seule réponse__, par contre, un abonnement produit __une réponse à chaque événement__, tant qu'on ne ferme pas la connexion.
+
+Cela repose sur un service de connexion persistante, tel que __WebSockets__ ou __Server-Sent Events__ (SSE).
 
 > [!info]
-> Le choix du protocole de transport n'est pas défini par la spécification GraphQL elle-même : il dépend de l'implémentation du serveur et du client. Une opération `subscription` ne doit contenir qu'un seul champ racine.
+> Le choix du protocole de transport n'est pas défini par la spécification GraphQL elle-même : il dépend de l'implémentation du serveur et du client.
 
 ### 3.8 Introspection
 
-GraphQL intègre des __méta-champs__ qui permettent à un client ou à un outil (comme GraphiQL) d'interroger __le schéma lui-même__ :
+GraphQL intègre des __méta-champs__ qui permettent au client ou à un outil (comme GraphiQL) d'interroger le schéma pour avoir des informations sur ce dernier :
 
 | Méta-champ | Rôle |
 |------------|------|
@@ -459,10 +507,10 @@ GraphQL intègre des __méta-champs__ qui permettent à un client ou à un outil
 }
 ```
 
-C'est ce qui rend possibles l'__autocomplétion__ et la __documentation auto-générée__ en développement.
+Cela rend possibles l'__autocomplétion__ et la __documentation générée__ en développement.
 
-> [!warning]
-> L'introspection est souvent désactivée en production, car elle révèle toute la structure de l'API à qui l'interroge.
+>[!warning]
+> Avant de mettre l'application en production, vérifier s'il est nécessaire de garder l'introspection, car la garder activée peut permettre aux clients de voir toute la structure de l'API, ce qui peut être une source de vulnérabilité.
 
 ---
 
@@ -470,7 +518,7 @@ C'est ce qui rend possibles l'__autocomplétion__ et la __documentation auto-gé
 
 ### 4.1 Approches de conception
 
-Il existe deux grandes approches afin de construire un serveur GraphQL :
+Il existe deux grandes approches pour construire un serveur GraphQL :
 
 | | __Schema-first__ | __Code-first__ |
 |---|---|---|
@@ -479,23 +527,23 @@ Il existe deux grandes approches afin de construire un serveur GraphQL :
 | Résolveurs | Associés ensuite à chaque champ | Définis avec les types |
 | Avantage | Favorise la discussion autour du __contrat d'API__ avant l'implémentation | Une seule source de vérité, sans duplication entre le schéma et le code |
 
-- __Schema-first :__ l'équipe de développement rédige d'abord le schéma (voir la section [2](#2-modélisation-et-langage-de-définition-de-schéma-sdl)), puis associe des fonctions de résolution à chaque champ. Cette approche est recommandée dans la documentation officielle de GraphQL.
-- __Code-first :__ le schéma est dérivé du code. Plusieurs bibliothèques fonctionnent ainsi (par exemple NestJS ou Pothos en TypeScript, et Strawberry en Python).
+* __Schema-first__ : les développeurs écrivent le schéma en premier (voir la section [2](#2-modélisation-et-langage-de-définition-de-schéma-sdl)) et font des fonctions de résolution à chaque champ en deuxième. Cette approche est celle recommandée dans la documentation officielle de GraphQL.
+* __Code-first__ : le schéma est dérivé du code. Il existe plusieurs bibliothèques qui fonctionnent comme ça (ex. NestJS, Pothos ou Strawberry).
 
 ### 4.2 Cycle de vie d'une requête
 
-Lorsqu'un sergeur reçoit une requête, il exécute __trois étapes__ : 
+Quand un serveur reçoit une demande, il exécute __3 étapes__ :
 
-1. __Analyse syntaxique (_Parsing_)__ : transformation du texte en arbre syntaxique abstrait (AST). Une erreur de syntaxe est détectée ici.
-2. __Validation__ : vérification que la requête respecte le schéma (les champs existent, les types, les arguments et les fragments sont corrects).
-3. __Exécution__ : parcours de l'arbre et appel des résolveurs.
+1. il transforme le texte en arbre syntaxique abstrait (AST). C'est ici que les erreurs syntaxiques sont détectées;
+2. il vérifie que la demande respecte le schéma (les champs existent, les types, les arguments et les fragments sont corrects);
+3. il parcourt l'arbre et appelle des résolveurs.
 
 > [!info]
 > Si l'analyse ou la validation échoue, __aucun résolveur n'est appelé__ : le serveur retourne directement des erreurs. C'est pourquoi le typage fort du schéma protège le backend contre les requêtes invalides.
 
 ### 4.3 Résolveurs
 
-Un __résolveur__ est la fonction qui retourne la valeur d'un champ. Chaque résolveur reçoit __quatre paramètres standards__ :
+Un __résolveur__ est une fonction qui retourne la valeur d'un champ. Chaque résolveur reçoit __quatre paramètres standards__ :
 
 | Paramètre | Contenu |
 |-----------|---------|
@@ -521,15 +569,15 @@ const resolvers = {
 ```
 
 > [!tip]
-> Un résolveur peut retourner une valeur directe ou une __promesse__ (`async`). Le moteur d'exécution attend le résultat avant de passer au niveau suivant.
+> Un résolveur peut retourner une valeur directe ou une __promesse__ (`async`).
 
 #### Résolveurs par défaut
 
-On n'écrit pas un résolveur pour chaque champ. Si aucun résolveur n'est défini, le moteur lit simplement la __propriété du même nom__ sur l'objet `parent`. Dans l'exemple ci-dessus, `Utilisateur.nom` et `Article.titre` n'ont pas besoin de résolveur : seuls les champs qui demandent de la logique ou un accès à une autre source de données en ont un.
+L'écriture d'un résolveur n'est pas nécessaire pour chaque champ. Si aucun résolveur n'est défini, le moteur lit la __propriété du même nom__ sur l'objet `parent`. Dans l'exemple ci-dessus, `Utilisateur.nom` et `Article.titre` n'ont pas besoin de résolveur. Seulement les champs qui demandent une certaine logique ou un accès à une autre source de données ont un résolveur défini.
 
 #### Agrégation de sources
 
-Un avantage majeur des résolveurs est l'__agrégation__ : chaque champ peut provenir d'une source différente. Par exemple, `utilisateur` peut venir d'une base MySQL, alors que `articles` interroge une API REST interne, de façon __transparente pour le client__.
+Un avantage majeur des résolveurs est l'__agrégation__. Chaque champ peut provenir d'une source différente. Par exemple, `utilisateur` peut venir d'une base MySQL, alors que `articles` vient d'une API REST interne.
 
 ### 4.4 Exécution pas à pas
 
@@ -554,17 +602,17 @@ Le moteur parcourt l'arbre de haut en bas :
 
 ### 4.5 Le problème N+1 et DataLoader
 
-Le fonctionnement par champ a un piège. Imaginons une requête qui retourne __N utilisateurs__ avec leurs articles : le résolveur `Utilisateur.articles` est appelé __une fois par utilisateur__, ce qui donne :
+Le fonctionnement de GraphQL a un piège. Imaginons qu'on a une requête qui retourne __N utilisateurs__ avec chacun leurs articles. Le résolveur `Utilisateur.articles` est appelé __une fois par utilisateur__, ce qui donne :
 
-- __1__ requête pour obtenir la liste des utilisateurs ;
-- __N__ requêtes pour obtenir les articles de chacun.
+- __1__ requête pour obtenir la liste des utilisateurs;
+- __N__ requêtes pour obtenir les articles de chaque utilisateur.
 
-C'est le __problème N+1__. Il peut faire exploser le nombre d'accès à la base de données.
+C'est cela qu'on appelle le __problème N+1__. Il peut faire exploser le nombre d'accès à la base de données.
 
 > [!info]
 > Cet exemple est illustratif : notre schéma n'a pas de champ retournant une liste d'utilisateurs.
 
-La solution classique est le __batching__ : regrouper les appels faits pendant le même cycle d'exécution en un seul. L'outil le plus courant est __DataLoader__ :
+La solution la plus utilisée est le __batching__. Il consiste à regrouper les demandes faites pendant le même cycle d'exécution en une seule demande. L'outil classique pour faire du batching est le __DataLoader__ :
 
 ```javascript
 const DataLoader = require('dataloader');
@@ -585,13 +633,13 @@ const resolvers = {
 ```
 
 > [!warning]
-> Il faut créer les chargeurs __à chaque requête__ (dans le `context`), et non une seule fois pour tout le serveur. Sinon, le cache interne pourrait servir des données d'un utilisateur à un autre.
+> Il faut créer les loaders __à chaque requête__ dans le `context` et pas juste une fois pour tout le serveur. Sinon, le cache interne pourrait servir des données d'un utilisateur à un autre.
 
 ### 4.6 Erreurs et nullabilité
 
-Si un résolveur échoue, GraphQL __ne fait pas échouer toute la réponse__ : l'erreur est ajoutée au tableau `errors`, et le champ concerné vaut `null`.
+Si notre résolveur échoue, GraphQL __ne fait pas échouer toute la réponse__. L'erreur produite est ajoutée au tableau `errors` et le champ qui produit l'erreur devient `null`.
 
-Le `!` du schéma (voir la section [2.2](#22-types-objets)) a alors un effet important : un champ __non nullable__ ne peut pas valoir `null`, alors l'erreur __remonte__ jusqu'au premier parent nullable, qui devient `null` à sa place.
+Si jamais notre champ est défini comme __non nullable__ dans notre schéma avec le `!` (voir la section [2.2](#22-types-objets)), l'erreur __remonte__ jusqu'au premier parent nullable qui devient `null` à sa place.
 
 Par exemple, si le résolveur de `courriel: String!` échoue :
 
@@ -607,7 +655,7 @@ Par exemple, si le résolveur de `courriel: String!` échoue :
 }
 ```
 
-Ici, `utilisateur` est nullable : c'est lui qui devient `null`, et non seulement `courriel`.
+Ici, `utilisateur` peut être `null`. C'est lui qui devient `null` et pas juste `courriel`.
 
 ---
 
@@ -615,14 +663,14 @@ Ici, `utilisateur` est nullable : c'est lui qui devient `null`, et non seulement
 
 ### 5.1 Appels directs
 
-Une requête GraphQL n'est qu'une __requête HTTP classique__ (voir la section [1.4](#14-transport-http)). On peut donc l'exécuter sans aucune bibliothèque spécialisée, avec `fetch` :
+Une requête GraphQL est une __requête HTTP classique__ (voir la section [1.4](#14-transport-http)). On peut donc l'exécuter sans bibliothèque spécialisée, avec `fetch` :
 
 ```javascript
 const response = await fetch('/graphql', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({
-    quey: 'query($id: ID!) {utilisateur(id: $id) {nom}}',
+    query: 'query($id: ID!) {utilisateur(id: $id) {nom}}',
     variables: {id: 'u-102'},
   }),
 });
@@ -638,11 +686,11 @@ Il faut gérer __deux niveaux d'erreurs__ :
 | __GraphQL__ | Le tableau `errors` est présent dans le JSON | Un résolveur a échoué (voir la section [4.6](#46-erreurs-et-nullabilité)) |
 
 > [!warning]
-> Selon le serveur et le type de réponse, une erreur GraphQL peut arriver avec un code HTTP `200`. Il ne suffit donc pas de vérifier `response.ok` : il faut aussi regarder `errors`. De plus, `data` et `errors` peuvent être présents __en même temps__ (résultat partiel).
+> Selon le serveur et le type de réponse, une erreur GraphQL peut arriver avec un code HTTP `200`. Il ne suffit donc pas de vérifier `response.ok`. Il faut aussi regarder `errors`. De plus, `data` et `errors` peuvent être présents __en même temps__ (résultat partiel).
 
 ### 5.2 Clients spécialisés
 
-Pour une vraie application, on utilise généralement un __client GraphQL__. Il s'occupe de la partie répétitive et ajoute des fonctionnalités que `fetch` n'offre pas :
+Pour une vraie application complète, on utilise généralement un __client GraphQL__. Il s'occupe de la partie redondante et ajoute certaines fonctionnalités que `fetch` n'offre pas :
 
 - l'envoi des requêtes et la gestion des états (__chargement__, __erreur__, __succès__) ;
 - un __cache côté client__ ;
@@ -651,14 +699,14 @@ Pour une vraie application, on utilise généralement un __client GraphQL__. Il 
 
 | Client | Particularités |
 |--------|----------------|
-| __Apollo Client__ | Très répandu, cache normalisé, riche écosystème |
+| __Apollo Client__ | Très répandu, cache normalisé, écosystème riche |
 | __urql__ | Plus léger et modulaire, extensible par des échangeurs (*exchanges*) |
 | __Relay__ | Développé par Meta, très performant, impose des conventions strictes sur le schéma et les requêtes |
 | __graphql-request__ | Client minimal : simplifie l'appel HTTP sans cache |
 
 #### Le cache normalisé
 
-Un cache __normalisé__ ne stocke pas les réponses telles quelles. Il les découpe en objets, chacun identifié par une clé construite avec son `__typename` et son `id` (par exemple `Utilisateur:42`). Si deux requêtes différentes retournent le même utilisateur, il n'existe qu'__une seule copie__ en cache.
+Un cache __normalisé__ ne garde pas les réponses comme elles arrivent. Il les découpe en objets, chacun identifié par une clé construite selon le `__typename` et son `id` (par exemple `Utilisateur:42`). Si deux requêtes retournent le même objet, il sauvegarde qu'une seule copie en cache.
 
 C'est ce qui explique deux conseils vus plus tôt :
 
@@ -666,7 +714,7 @@ C'est ce qui explique deux conseils vus plus tôt :
 - faire retourner à une mutation l'objet modifié (voir la section [3.6](#36-mutations)) : le client met alors à jour l'objet en cache, et __toute l'interface qui l'affiche se rafraîchit__ sans nouvelle requête.
 
 > [!info]
-> Les clients ajoutent généralement `__typename` automatiquement aux requêtes. L'`id` doit toutefois être demandé explicitement.
+> Les clients ajoutent généralement `__typename` automatiquement aux requêtes. L'`id`, par contre, doit être demandé explicitement.
 
 ### 5.3 `fetch` ou client spécialisé ?
 
@@ -677,59 +725,7 @@ C'est ce qui explique deux conseils vus plus tôt :
 | États de chargement et d'erreur | À gérer manuellement | Fournis |
 | Adapté à | Un script, un test, une petite application | Une application avec beaucoup d'écrans et de données partagées |
 
-### 5.4 Génération de code
-
-Des outils comme __GraphQL Code Generator__ lisent le __schéma du serveur__ et les __requêtes du front-end__, puis génèrent automatiquement des __descriptions de types__ correspondantes. En JavaScript, ces types ne sont jamais exécutés : ils servent à l'__éditeur__ (VS Code, par exemple) pour offrir l'__autocomplétion__ et signaler des erreurs. On les utilise grâce aux commentaires __JSDoc__. Ces types sont surtout utilisé pour le TypeScript.
-
-Une configuration minimale, dans un fichier `codegen.js` à la racine du projet :
-
-```javascript
-/__ @type {import('@graphql-codegen/cli').CodegenConfig} */
-const config = {
-  schema: 'http://localhost:4000/graphql',
-  documents: ['src/__/*.graphql'],
-  generates: {
-    './src/gql/types.ts': {
-      plugins: ['typescript', 'typescript-operations'],
-    },
-  },
-};
-
-module.exports = config;
-```
-
-> [!info]
-> Le fichier généré (`types.ts`) ne contient que des descriptions de types : le code de l'application reste __100 % JavaScript__. Il suffit de ne pas l'importer au moment de l'exécution, seulement dans des commentaires JSDoc.
-
-Pour une requête `ObtenirUtilisateur` qui demande uniquement `nom`, le type généré contient __exactement les champs demandés__, et rien de plus. On s'en sert ainsi :
-
-```javascript
-// @ts-check
-
-/__
- * @typedef {import('./gql/types').ObtenirUtilisateurQuery} ObtenirUtilisateurQuery
- */
-
-/__ @param {ObtenirUtilisateurQuery} data */
-function afficherNom(data) {
-  // L'éditeur propose "nom" et avertit si on écrit un champ qui n'existe pas
-  console.log(data.utilisateur?.nom);
-}
-```
-
-> [!tip]
-> Le commentaire `// @ts-check` en haut d'un fichier `.js` demande à VS Code de vérifier les types, même sans TypeScript. Le nom exact des types générés (ici `ObtenirUtilisateurQuery`) dépend de la configuration.
-
-Les avantages :
-
-- les types restent __synchronisés avec le schéma__ : si un champ change, l'éditeur signale les erreurs ;
-- plus besoin de décrire les structures de données à la main ;
-- la nullabilité du schéma (`!`) se retrouve dans les types, ce qui rappelle d'utiliser `?.` quand un champ peut être `null`.
-
-> [!info]
-> Pour valider les requêtes __sans types__, il existe aussi des règles ESLint dédiées à GraphQL (par exemple `@graphql-eslint/eslint-plugin`) qui vérifient les requêtes écrites dans le code contre le schéma.
-
-### 5.5 Outils de test et de débogage
+### 5.4 Outils de test et de débogage
 
 | Outil | Usage |
 |-------|-------|
@@ -744,40 +740,82 @@ Ces outils permettent de :
 - __inspecter les en-têtes__ envoyés et reçus (authentification, type de contenu).
 
 > [!info]
-> Si l'introspection est désactivée en production, ces outils ne pourront plus charger le schéma automatiquement. On les utilise alors surtout en développement.
+> Ces outils sont surtout utilisés pour le développement, car si l'introspection est désactivée en production, ces outils ne pourront plus charger le schéma automatiquement.
 
 ---
 
-## 6. Comparaison avec REST et chois d'architecture
+## 6. Comparaison avec REST et choix d'architecture
 
-### 6.1 Comparaison technique avec REST
+GraphQL ne remplace pas REST dans tous les cas. Ces deux types d'API ont des approches qui répondent à des besoins différents. Cette section aide à choisir lequel utiliser.
 
-### 6.2 Mise en cache
+* __REST__ organise l'API autour de __ressources__. Chaque ressource est accessible par son propre URL et le serveur décide de la forme de la réponse.
+* __GraphQL__ organise l'API autour d'un __graphe de données__. Le client décrit son besoin et le serveur répond avec la forme demandée.
 
-### 6.3 Critères de décision
+### 6.1 Comparaison générale
 
-### 6.4 Architectures distribuées
+| Critère | API REST | API GraphQL |
+|---------|----------|-------------|
+| __Points d'accès__ | Multiples URL (`/users`, `/posts/:id`) | Point d'entrée unique (`/graphql`) |
+| __Structure des données__ | Fixée par le serveur | Définie par le client dans la requête |
+| __Over-fetching / under-fetching__ | Fréquents (voir la section [1.3](#13-problèmes-résolus)) | Évités : le client demande les champs exacts |
+| __Gestion des erreurs__ | Codes HTTP (`404`, `400`, `500`) | Souvent HTTP `200` avec un tableau `errors` et des données partielles |
+| __Mise en cache__ | Cache HTTP natif par URL (`ETag`, CDN) | Plus complexe en HTTP ; repose sur le cache client normalisé ou les *persisted queries* |
+| __Documentation / contrat__ | Externe (OpenAPI / Swagger) | Intégré nativement via le schéma SDL |
+| __Évolution__ | Souvent par versions (`/v1`, `/v2`) | Évolution continue du schéma (`@deprecated`) |
+| __Temps réel__ | Solutions à part (WebSockets, SSE) | Intégré au langage (`subscription`) |
+| __Transfert de fichiers__ | Natif et simple (`multipart/form-data`) | Moins adapté (souvent délégué à un point d'accès REST dédié) |
+| __Complexité côté serveur__ | Plus simple à mettre en place | Plus de concepts (schéma, résolveurs, N+1) |
+
+### 6.2 Points d'attention
+
+#### Gestion des erreurs
+
+Avec REST, le __code HTTP__ indique le résultat. Avec GraphQL, une requête peut réussir __en partie__. Le serveur retourne les données disponibles en plus d'un tableau `errors` (voir les sections [4.6](#46-erreurs-et-nullabilité) et [5.1](#51-appel-direct-avec-fetch)).
+
+> [!info]
+> Le code HTTP dépend du type de réponse. Avec `application/json`, c'est souvent `200` même en cas d'erreur GraphQL. Avec `application/graphql-response+json`, les erreurs de requête (syntaxe, validation) utilisent des codes HTTP `4xx` plus significatifs.
+
+#### Mise en cache
+
+Avec REST, les caches HTTP et les CDN se basent sur l'__URL__ et sur la méthode `GET` pour identifier et mémoriser chaque réponse. Avec GraphQL, on utilise souvent __une seule URL__ avec des requêtes `POST`. Cela empêche les caches HTTP traditionnels de distinguer les requêtes et de les mettre en cache par défaut.
+
+Plusieurs solutions existent :
+
+- le __cache normalisé côté client__ (voir la section [5.2](#52-clients-spécialisés));
+- les __persisted queries__ : le client envoie un __identifiant__ (un hash) plutôt que le texte complet de la requête, ce qui permet d'utiliser `GET` avec une URL stable que les CDN savent mettre en cache;
+- un cache côté serveur, au niveau des résolveurs.
+
+#### Transfert de fichiers
+
+La spécification officielle GraphQL __ne définit pas__ le téléversement de fichiers. Il existe des solutions communautaires, mais on préfère :
+
+- un __point d'accès REST dédié__ au téléversement;
+- ou une mutation qui retourne une __URL pré-signée__ vers un service de stockage, où le client envoie ensuite le fichier directement.
+
+#### Coût des requêtes et sécurité
+
+GraphQL se base sur une approche où le client choisit la forme de la requête, il peut en écrire une __très coûteuse__, par exemple en imbriquant des champs sur plusieurs niveaux. Avec REST, le coût de chaque URL est plus prévisible.
+
+On se protège avec :
+
+- une __limite de profondeur__ des requêtes;
+- une __analyse du coût__ (*query complexity*);
+- des __persisted queries__ autorisées seulement (liste blanche);
+- la __désactivation de l'introspection__ en production (voir la section [3.8](#38-introspection)).
+
+> [!warning]
+> La limitation du débit (*rate limiting*) par URL, courante en REST, ne fonctionne pas telle quelle avec GraphQL. Toutes les requêtes passent par la même URL et leur coût varie énormément. On va alors limiter selon le __coût calculé__ de chaque requête.
+
+### 6.3 Quand choisir quoi ?
+
+| Privilégier __GraphQL__ | Privilégier __REST__ |
+|-------------------------|----------------------|
+| Applications __mobiles__ ou __tableaux de bord riches__ | Services __CRUD simples__ |
+| Besoins de données __très variables__ selon les écrans | __API publiques__ standards, où le cache HTTP / CDN est prioritaire |
+| __Agrégation__ de multiples microservices ou sources de données | __Téléversement / téléchargement__ de fichiers binaires |
+| Plusieurs clients différents (web, mobile, partenaires) avec des besoins distincts | Équipe qui connaît bien REST, avec peu de besoins de flexibilité |
+
+> [!tip]
+> __Ce n'est pas un choix exclusif.__ Une architecture courante place un serveur GraphQL __devant__ des services REST existants. Les résolveurs appellent ces services (voir « Agrégation de sources » à la section [4.3](#43-résolveurs)). Le client profite de la flexibilité de GraphQL sans réécrire le backend.
 
 ---
-
-## 7. Performance et optimisation
-
-### 7.1 Problème N+1
-
-### 7.2 Patron DataLoader
-
-### 7.3 Pagination
-
-### 7.4 Livraison incrémentale
-
----
-
-## 8. Sécurité des API GraphQL
-
-### 8.1 Vulnérabilités liées à la flexibilité des requêtes
-
-### 8.2 Limitation et contrôle de la charge
-
-### 8.3 Authentification et autorisation
-
-### 8.4 Durcissement en production
