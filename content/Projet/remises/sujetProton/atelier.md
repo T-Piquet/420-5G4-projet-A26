@@ -38,16 +38,18 @@ flatpak install flathub com.usebottles.bottles -y
 flatpak override --user com.usebottles.bottles --filesystem=home
 ```
 
-4. Installer aussi **ProtonUp-Qt** si vous souhaitez télécharger facilement la dernière version de **GE-Proton** pour Bottles :
+4. Télécharger et installer la dernière version de **GE-Proton** directement dans le dossier des runners de Bottles :
 
 ```bash
-flatpak install flathub net.davidotek.pupgui2 -y
+mkdir -p ~/.var/app/com.usebottles.bottles/data/bottles/runners
+URL=$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest | grep browser_download_url | grep '\.tar\.gz' | cut -d '"' -f 4)
+curl -L -o /tmp/ge-proton.tar.gz "$URL"
+tar -xzf /tmp/ge-proton.tar.gz -C ~/.var/app/com.usebottles.bottles/data/bottles/runners/
+rm /tmp/ge-proton.tar.gz
 ```
 
-5. Ouvrir **ProtonUp-Qt**, choisir **Bottles** comme cible et installer une version récente de **GE-Proton**.
-
 > [!info]
-> Si vous ne voulez pas installer ProtonUp-Qt, vous pouvez aussi utiliser **Soda** directement dans Bottles. C'est le runner par défaut de Bottles et il est déjà basé sur Proton.
+> Vous pouvez aussi installer **GE-Proton** avec une interface graphique grâce à **ProtonUp-Qt** (`flatpak install flathub net.davidotek.pupgui2 -y`), ou utiliser **Soda**, le runner par défaut de Bottles qui est déjà basé sur Proton.
 
 ## Étape 2 : Créer une bouteille et lancer une application Windows
 
@@ -99,7 +101,14 @@ ls -la ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/
 ```
 
 2. Retrouver le fichier `test_proton.txt` enregistré dans Notepad++ à partir du terminal Linux.
-3. Comparer la taille du dossier de Notepad++ et la taille de votre bouteille :
+3. Inspecter les fichiers `user.reg` et `system.reg` de la bouteille pour observer comment Wine et Proton simulent la base de registre Windows :
+
+```bash
+head -n 25 ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/user.reg
+grep -i "ProductName" ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/system.reg
+```
+
+4. Comparer la taille du dossier de Notepad++ et la taille de votre bouteille :
 
 ```bash
 du -sh ~/atelier-proton/notepadpp
@@ -108,17 +117,29 @@ du -sh ~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton
 
 **Questions :**
 - Dans quel chemin exact sur Linux se retrouve votre fichier `C:\test_proton.txt` ?
+- À quoi servent les fichiers `user.reg` et `system.reg` dans la bouteille, et quelle version de Windows est simulée dans `system.reg` ?
 - Que remarquez-vous en comparant la taille de `notepadpp` et celle de la bouteille `AtelierProton` ? Pourquoi existe-t-il une si grande différence ?
 
-### Exercice 2 : Observer les composants de Proton dans Bottles
+### Exercice 2 : Observer les composants de Proton et tester `PROTON_LOG=1`
 
 1. Dans Bottles, ouvrir la bouteille `AtelierProton` puis aller dans **Paramètres**.
 2. Repérer les composants vus dans les notes de cours : **DXVK**, **VKD3D**, **Synchronisation** et **Variables d'environnement**.
-3. Ouvrir la section **Variables d'environnement** et ajouter une variable nommée `DXVK_HUD` avec la valeur `fps`.
-4. Essayer ensuite de désactiver temporairement **DXVK** et relancer `notepad++.exe`.
+3. Ouvrir la section **Variables d'environnement** et ajouter la variable `PROTON_LOG` avec la valeur `1` (avec un runner **GE-Proton**).
+4. Relancer `notepad++.exe`, fermer ensuite l'application, puis observer dans le terminal le fichier de journal généré dans votre dossier personnel :
+
+```bash
+ls -lh ~/steam-*.log
+head -n 30 ~/steam-*.log
+```
+
+> [!info]
+> La variable `PROTON_LOG=1` est propre aux runners basés sur Proton (comme **GE-Proton**). Si vous utilisez le runner **Soda**, vous pouvez plutôt observer les logs Wine directement dans le terminal en lançant Bottles avec `flatpak run com.usebottles.bottles`.
+
+5. Essayer ensuite de désactiver temporairement **DXVK** et relancer `notepad++.exe`.
 
 **Questions :**
 - À quoi servent les options **DXVK**, **VKD3D** et la synchronisation **Esync** ou **Fsync** visibles dans Bottles ?
+- À quoi sert la variable `PROTON_LOG=1` et quel type d'informations retrouve-t-on dans le fichier de log généré ?
 - Pourquoi Notepad++ continue-t-il de fonctionner normalement même lorsque **DXVK** est désactivé ?
 
 ### Exercice 3 : Tableau de comparaison
@@ -152,11 +173,13 @@ Mesurer le temps de démarrage approximatif, l'espace disque utilisé et la mém
 ### Corrigé de l'exercice 1
 
 - Le fichier `C:\test_proton.txt` se trouve dans `~/.var/app/com.usebottles.bottles/data/bottles/bottles/AtelierProton/drive_c/test_proton.txt`. En effet, le lecteur `C:` de Windows est simplement un lien vers le dossier `drive_c` à l'intérieur de la bouteille.
+- Les fichiers `user.reg` et `system.reg` sont des fichiers texte qui remplacent la base de registre Windows (`HKEY_CURRENT_USER` pour les paramètres utilisateur et `HKEY_LOCAL_MACHINE` pour la configuration système) dans le préfixe. La commande `grep` sur `ProductName` dans `system.reg` permet de voir la version de Windows simulée par le préfixe, généralement **Microsoft Windows 10**.
 - On remarque que le dossier `notepadpp` pèse seulement environ 10 à 15 Mo alors que la bouteille `AtelierProton` dépasse souvent 300 à 500 Mo. Cette différence s'explique par le fait que Bottles et Proton créent un faux environnement Windows complet avec les DLL Wine, les dossiers système et les fichiers de registre dans chaque bouteille.
 
 ### Corrigé de l'exercice 2
 
 - **DXVK** traduit les appels graphiques Direct3D 8 à 11 vers Vulkan et **VKD3D** s'occupe de Direct3D 12 vers Vulkan. La synchronisation **Esync** ou **Fsync** évite de ralentir le CPU en contournant `wineserver` dans les programmes qui utilisent plusieurs threads.
+- La variable `PROTON_LOG=1` active l'écriture d'un journal d'exécution complet dans le dossier personnel (`~/steam-*.log`). On y retrouve notamment la version de Proton utilisée, la configuration du préfixe, les variables d'environnement actives, les DLL chargées et les messages d'erreur éventuels, ce qui facilite grandement le débogage lorsqu'une application plante.
 - Notepad++ fonctionne toujours sans **DXVK**, car c'est une application bureautique simple qui n'utilise pas de rendu 3D Direct3D. Wine seul suffit donc pour afficher sa fenêtre sous Linux.
 
 ### Corrigé de l'exercice 3
