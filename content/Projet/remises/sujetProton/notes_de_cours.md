@@ -4,7 +4,12 @@ weight = 2
 +++
 
 ## 1. Introduction : qu'est-ce que Proton ?
-Proton est projet développé par Valve. Il permet d'exécuter des applications .exe windows pour linux. Par exemple, les joueurs steam l'utilisent et la majorité des jeux fonctionnent mise à part ceux qui ont un anti cheat non compatible avec le kernel linux comme Valorant ou Fc 27. Aussi, on peut l'utiliser pour des applications comme NotePad++ ou encore le lanceur Epic games. 
+
+**Proton** est un projet open source développé par Valve en collaboration avec CodeWeavers depuis 2018. Il permet d'exécuter des applications et des jeux Windows (`.exe`) directement sur Linux, sans devoir installer Windows en double amorçage ni passer par une machine virtuelle. Intégré au client Steam grâce à la fonctionnalité **Steam Play**, Proton est aussi au cœur du fonctionnement du **Steam Deck** sous SteamOS.
+
+Par exemple, les joueurs sur Steam l'utilisent au quotidien et la grande majorité des jeux Windows fonctionnent sur Linux, mis à part certains titres qui utilisent un logiciel anti-triche conçu uniquement pour le noyau Windows comme *Valorant* ou *EA Sports FC 27*. De plus, Proton ne sert pas uniquement aux jeux vidéo : on peut aussi l'utiliser pour exécuter des logiciels Windows comme **Notepad++** ou encore des lanceurs tiers comme **Epic Games**.
+
+Dans ces notes de cours, nous allons voir comment Proton fonctionne sous le capot : son architecture générale, le rôle de Wine et des préfixes, la traduction graphique vers Vulkan, la synchronisation des threads ainsi que ses principaux cas d'utilisation et ses limites.
 
 ## 2. Architecture globale de Proton
 
