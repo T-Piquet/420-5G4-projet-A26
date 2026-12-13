@@ -127,3 +127,118 @@ Fonctions à faire :
 - def get_user(name: str) -> str:
 - def get_all_users() -> list:
 - def get_all_books() -> list:
+
+## Corriger
+
+{{% expand title="**add_user**"%}}
+```
+@mcp.tool()
+def add_user(name: str) -> str:
+    result = get_user(name)
+    if(result == "None"):
+        utilisateur.insert_one({"nom": name, "emprunt": []})
+        return "Utilisateur ajouter avec succes"
+    else:
+        return f"L'utilisateur {name} existe deja"
+```
+{{% /expand %}}
+
+{{% expand title="**borrow_book**"%}}
+```
+@mcp.tool()
+def borrow_book(user_name: str, book: str) -> str:
+    result = get_book(book)
+    if(result == "None"):
+        return "Le livre n'a pas ete trouver"
+    result = json.loads(result)
+    if(result["dispo"]):
+        utilisateur.update_one({"nom": user_name}, {"$push": {"emprunt": book}})
+        livre.update_one({"nom": book}, {"$set": {"dispo": False}})
+        return f"{book} ajouter a {user_name}"
+    else:
+        return "Le livre n'a pas ete ajoute"
+```
+{{% /expand %}}
+
+{{% expand title="**return_book**"%}}
+```
+@mcp.tool()
+def return_book(name: str, book: str) -> str:
+    result = get_book(book)
+    if(result == "None"):
+        return "Le livre n'a pas ete trouver"
+    else:
+        utilisateur.update_one({"nom": name, "emprunt": book}, {"$pull": {"emprunt": book}})
+        livre.update_one({"nom": book}, {"$set": {"dispo": True}})
+        return f"{book} retourne par {name}
+```
+{{% /expand %}}
+
+{{% expand title="**delete_user**"%}}
+```
+@mcp.tool()
+def delete_user(name: str) -> str:
+    result = get_user(name)
+    result = json.loads(result)
+    if(result == "None"):
+        return f"L'utilisateur {name} n'a pas ete trouver"
+    elif(len(result["emprunt"]) > 0):
+        return "Vous devez retournez tous les livres avant de supprimez l'utilisateur"
+    else:
+        utilisateur.find_one_and_delete({"nom": name})
+        return f"L'utilisateur {name} a ete supprimer avec succes"
+```
+{{% /expand %}}
+
+{{% expand title="**delete_book**"%}}
+```
+@mcp.tool()
+def delete_book(book: str) -> str:
+    result = get_book(book)
+    if(result == "None"):
+        return f"Le livre {book} n'a pas ete trouver"
+    else:
+        livre.find_one_and_delete({"nom": book})
+        return f"Le livre {book} a ete supprimer avec succes"
+```
+{{% /expand %}}
+
+{{% expand title="**get_book**"%}}
+```
+@mcp.tool()
+def get_book(name: str) -> str:
+    result = livre.find_one({"nom": name}, {"_id": 0})
+    if(result is None):
+        return "None"
+    else:
+        return json.dumps(result, ensure_ascii = False)
+```
+{{% /expand %}}
+
+{{% expand title="**get_user**"%}}
+```
+@mcp.tool()
+def get_user(name: str) -> str:
+    result = utilisateur.find_one({"nom": name}, {"_id": 0})
+    if(result is None):
+        return "None"
+    else:
+        return json.dumps(result, ensure_ascii = False)
+```
+{{% /expand %}}
+
+{{% expand title="**get_all_users**"%}}
+```
+@mcp.tool()
+def get_all_users() -> list:
+    return list(utilisateur.find({}, {"_id": 0}))
+```
+{{% /expand %}}
+
+{{% expand title="**get_all_books**"%}}
+```
+@mcp.tool()
+def get_all_books() -> list:
+    return list(livre.find({}, {"_id": 0}))
+```
+{{% /expand %}}
