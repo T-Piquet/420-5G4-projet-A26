@@ -105,12 +105,25 @@ Ajoutez ceci en haut du fichier, juste après le premier ( { ) :
 Maintenant vous allez compléter les fonctions manquantes.
 
 Fonctions à faire :
-- add_user
-- borrow_book
-- return_book
-- delete_user
-- delete_book
-- get_book
-- get_user
-- get_all_books
-- get_all_users
+- def add_user(name: str) -> str:
+  - Vous devez vérifier si l'utilisateur existe déjà.
+
+- def borrow_book(user_name: str, book: str) -> str:
+  - Vous devez vérifier si le livre existe
+  - Vous devez vérifier si le livre est disponible
+  - L'utilisateur peut emprunter plusieurs livre
+
+- def return_book(name: str, book: str) -> str:
+  - Vous devez vérifier si le livre existe
+
+- def delete_user(name: str) -> str:
+  - Vous devez vérifier si l'utilisateur existe
+  - Vous devez vérifier si l'utilisateur n'a pas de livre emprunter, si oui, vous ne devez pas le supprimer
+
+- def delete_book(book: str) -> str:
+  - Vous devez vérifier si le livre existe déjà
+
+- def get_book(name: str) -> str:
+- def get_user(name: str) -> str:
+- def get_all_users() -> list:
+- def get_all_books() -> list:
