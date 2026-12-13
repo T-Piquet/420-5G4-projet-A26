@@ -23,7 +23,7 @@ Dans cet atelier, vouz allez construire une API GraphQL devant une API REST déj
 
 Faites un fork du dépot :
 
-Lien
+[Lien GitHub](https://github.com/ZachLEws/cours_graphql)
 
 Ensuite, clonez votre fork :
 
