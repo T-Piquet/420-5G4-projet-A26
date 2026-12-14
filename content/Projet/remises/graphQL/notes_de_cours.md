@@ -14,13 +14,13 @@ Il est utilisé par plusieurs grandes entreprises telles que __Meta, AWS, Github
 
 ### 1.1 Origines
 
-GraphQL a été créé par __Meta (à l'époque Facebook)__ en 2012 pour répondre aux problèmes que leur application mobile rencontrait:
+GraphQL a été créé par __Meta (à l'époque Facebook)__ en 2012 pour répondre aux problèmes que leur application mobile rencontrait :
 
 * __réseaux lents__;
 * __écrans complexes__;
 * __données relationnelles riches__.
 
-En 2015, Meta publie son langage en open source. 3 ans après, GraphQL et ses spécifications sont gouvernés par la __GraphQL Foundation__ une sous fondation de la __Linux Foundation__. À ce jour, la fondation fait encore des mises à jour avec la dernière mise à jour lors de l'écriture de ce cours étant en septembre 2026.
+En 2015, Meta publie son langage en open source. Trois ans après, GraphQL et ses spécifications sont gouvernés par la __GraphQL Foundation__, une sous-fondation de la __Linux Foundation__. À ce jour, la fondation continue de publier des mises à jour; la dernière mise à jour connue lors de la rédaction de ce cours date de septembre 2026.
 
 ### 1.2 Problématiques résolues
 
@@ -30,7 +30,7 @@ Une API REST retourne souvent toute une ressource (par exemple 25 champs pour un
 
 #### Under-fetching 
 
-Contrairement au `over-fetching`, des fois on veut afficher plus qu'une seule ressource, ce qui prend plusieurs appels d'API avec REST.
+Contrairement à l'`over-fetching`, il arrive qu'on veuille afficher plus d'une seule ressource, ce qui nécessite plusieurs appels d'API avec REST.
 
 Imaginons que nous voulons afficher un article avec quelques données de l'utilisateur, les données de l'article et les commentaires de cet article :
 
@@ -43,7 +43,7 @@ Imaginons que nous voulons afficher un article avec quelques données de l'utili
 
 #### Évolution sans multiplication des versions 
 
-Quand on utilise REST, une mise à jour majeure entraîne souvent la création d'une nouvelle version de l'api (`api/v1/...`, `/api/v2/...`, ...). GraphQL utilise un système de __graph évolutif__. Le graph évolutif consiste à ajouter des nouveaux champs et à rendre les anciens champs obsolètes (voir la section [2.4](#24-évolution-du-schéma)).
+Quand on utilise REST, une mise à jour majeure entraîne souvent la création d'une nouvelle version de l'API (`api/v1/...`, `/api/v2/...`, ...). GraphQL utilise un système de __graphe évolutif__. Le graphe évolutif consiste à ajouter de nouveaux champs et à rendre les anciens champs obsolètes (voir la section [2.4](#24-évolution-du-schéma)).
 
 #### Un seul appel, exactement les champs voulus
 
@@ -95,7 +95,7 @@ Une API GraphQL repose sur __3 piliers__ :
 
 ### 1.4 Transport HTTP
 
-La spécification officielle _GraphQL over HTTP_, le client est recommandé d'envoyer les opérations avec une requête HTTP `POST` dont le corps du JSON contient:
+Dans la spécification officielle _GraphQL over HTTP_, le client est recommandé d'envoyer les opérations avec une requête HTTP `POST` dont le corps du JSON contient:
 
 | Champ | Rôle | Obligatoire |
 |-------|------|-----------|
@@ -111,13 +111,13 @@ La spécification officielle _GraphQL over HTTP_, le client est recommandé d'en
 }
 ```
 
-Les réponses utilisent le type de média (type MIME) `application/graphql-response+json` ou `application/json`, Le corps de la réponse contient la clé `data` soit les résultats et en cas d'erreurs, la clé `errors`.
+Les réponses utilisent le type de média (type MIME) `application/graphql-response+json` ou `application/json`, Le corps de la réponse contient la clé `data`, soit les résultats et en cas d'erreurs, la clé `errors`.
 
 --- 
 
 ## 2. Modélisation et langage de définition de schéma (SDL)
 
-Le __SDL__ (_Schema Definition Language_) permet de décrire le contrat de l'API peu importe le langage de programmation utilisé par le backend. Le contrat est écrit dans un ou plusieurs fichier(s) `.graphql`.
+Le __SDL__ (_Schema Definition Language_) permet de décrire le contrat de l'API quel que soit le langage de programmation utilisé par le serveur. Le contrat est écrit dans un ou plusieurs fichiers `.graphql`.
 
 ### 2.1 Types scalaires
 
@@ -168,7 +168,7 @@ enum Role{
     ADMIN
 }
 ```
-* Interface (`interface`): définit un ensemble de champs obligatoires partagés par plusieurs types objets:
+* Interface (`interface`) : définit un ensemble de champs obligatoires partagés par plusieurs types objets :
 ```graphql
 interface Contenu{
     id: ID!
@@ -181,7 +181,7 @@ type Article implements Contenu{
     corps: String!
 }
 ```
-* Union (`union`): exprime qu'un champ peut retourner soit un type objet soit l'autre sans exiger de champs communs:
+* Union (`union`) : exprime qu'un champ peut retourner un type objet ou l'autre sans exiger de champs communs :
 ```graphql
 union ResultatRecherche = Utilisateur | Article
 ```
@@ -204,7 +204,7 @@ input CreationArticleInput{
 C'est comme un formulaire, il fait une liste des champs que le client doit remplir.
 
 >[!info]
-> __Pourquoi on utilise pas `type`?__
+> __Pourquoi n'utilise-t-on pas `type`?__
 > Un type peut contenir des éléments qui ne fonctionnent pas avec JSON : 
 >
 > * des champs qui ont leurs propres __arguments__;
@@ -408,7 +408,7 @@ query Recherche($terme: String!) {
 
 ### 3.5 Directives `@include` et `@skip`
 
-Deux directives permettent d'inclure ou d'exclure un champ selon un boolean :
+Deux directives permettent d'inclure ou d'exclure un champ selon une valeur booléenne :
 
 ```graphql
 query Profil($id: ID!, $avecArticles: Boolean!) {
@@ -527,7 +527,7 @@ Il existe deux grandes approches pour construire un serveur GraphQL :
 | Résolveurs | Associés ensuite à chaque champ | Définis avec les types |
 | Avantage | Favorise la discussion autour du __contrat d'API__ avant l'implémentation | Une seule source de vérité, sans duplication entre le schéma et le code |
 
-* __Schema-first__ : les développeurs écrivent le schéma en premier (voir la section [2](#2-modélisation-et-langage-de-définition-de-schéma-sdl)) et font des fonctions de résolution à chaque champ en deuxième. Cette approche est celle recommandée dans la documentation officielle de GraphQL.
+* __Schema-first__ : les développeurs écrivent le schéma en premier (voir la section [2](#2-modélisation-et-langage-de-définition-de-schéma-sdl)) et définissent ensuite une fonction de résolution pour chaque champ. Cette approche est celle recommandée dans la documentation officielle de GraphQL.
 * __Code-first__ : le schéma est dérivé du code. Il existe plusieurs bibliothèques qui fonctionnent comme ça (ex. NestJS, Pothos ou Strawberry).
 
 ### 4.2 Cycle de vie d'une requête
@@ -757,7 +757,7 @@ GraphQL ne remplace pas REST dans tous les cas. Ces deux types d'API ont des app
 |---------|----------|-------------|
 | __Points d'accès__ | Multiples URL (`/users`, `/posts/:id`) | Point d'entrée unique (`/graphql`) |
 | __Structure des données__ | Fixée par le serveur | Définie par le client dans la requête |
-| __Over-fetching / under-fetching__ | Fréquents (voir la section [1.3](#13-problèmes-résolus)) | Évités : le client demande les champs exacts |
+| __Over-fetching / under-fetching__ | Fréquents (voir la section [1.2](#12-problématiques-résolues)) | Évités : le client demande les champs exacts |
 | __Gestion des erreurs__ | Codes HTTP (`404`, `400`, `500`) | Souvent HTTP `200` avec un tableau `errors` et des données partielles |
 | __Mise en cache__ | Cache HTTP natif par URL (`ETag`, CDN) | Plus complexe en HTTP ; repose sur le cache client normalisé ou les *persisted queries* |
 | __Documentation / contrat__ | Externe (OpenAPI / Swagger) | Intégré nativement via le schéma SDL |
@@ -770,7 +770,7 @@ GraphQL ne remplace pas REST dans tous les cas. Ces deux types d'API ont des app
 
 #### Gestion des erreurs
 
-Avec REST, le __code HTTP__ indique le résultat. Avec GraphQL, une requête peut réussir __en partie__. Le serveur retourne les données disponibles en plus d'un tableau `errors` (voir les sections [4.6](#46-erreurs-et-nullabilité) et [5.1](#51-appel-direct-avec-fetch)).
+Avec REST, le __code HTTP__ indique le résultat. Avec GraphQL, une requête peut réussir __en partie__. Le serveur retourne les données disponibles en plus d'un tableau `errors` (voir les sections [4.6](#46-erreurs-et-nullabilité) et [5.1](#51-appels-directs)).
 
 > [!info]
 > Le code HTTP dépend du type de réponse. Avec `application/json`, c'est souvent `200` même en cas d'erreur GraphQL. Avec `application/graphql-response+json`, les erreurs de requête (syntaxe, validation) utilisent des codes HTTP `4xx` plus significatifs.

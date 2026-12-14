@@ -7,7 +7,7 @@ weight = 3
 
 ## Objectifs
 
-Dans cet atelier, vouz allez construire une API GraphQL devant une API REST déjà fonctionnelle pour simuler une vraie situation. Vouz allez ensuite connecter l'API à l'application REACT et comparer les deux façons d'accéder aux mêmes données, soit GraphQL devant REST et REST seulement.
+Dans cet atelier, vous allez construire une API GraphQL devant une API REST déjà fonctionnelle pour simuler une vraie situation. Vous allez ensuite connecter l'API à l'application React et comparer les deux façons d'accéder aux mêmes données, soit GraphQL devant REST et REST seulement.
 
 À la fin vous devriez pouvoir :
 
@@ -21,7 +21,7 @@ Dans cet atelier, vouz allez construire une API GraphQL devant une API REST déj
 
 ## Étape 1 - Récupérer et démarrer le projet
 
-Faites un fork du dépot :
+Faites un fork du dépôt :
 
 [Lien GitHub](https://github.com/ZachLEws/cours_graphql)
 
@@ -38,7 +38,6 @@ Le projet utilise Dev Containers pour fournir Node.js, React et les autres dépe
 FROM node:22-slim
 WORKDIR /app
 
-# On installe d'abord les dépendances (meilleure utilisation du cache Docker)
 COPY package.json package-lock.json* ./
 COPY backend-rest/package.json backend-rest/
 COPY backend-graphql/package.json backend-graphql/
@@ -59,7 +58,7 @@ Dans VS Code :
 3. Attendez la construction de l'image Docker.
 
 >[!tip]
-> Si une erreur ce produit au lancement ou que vous préfèrer utiliser la version Windows : 
+> Si une erreur se produit au lancement ou que vous préférez utiliser la version Windows :
 >
 > Dans un terminal à la racine du projet :
 >
@@ -67,9 +66,9 @@ Dans VS Code :
 > 2. Attendez la construction de l'image Docker.
 > 3. Pour l'arrêter, faites `CTRL + C` et ensuite entrez `docker compose down`.
 
-La première construction peux prendre quelques minutes.
+La première construction peut prendre quelques minutes.
 
-Avant de continuer, testez le bon fonctionnements des ports utilisés :
+Avant de continuer, testez le bon fonctionnement des ports utilisés :
 
 | Service | Adresse |
 |---|---|
@@ -83,7 +82,7 @@ Reconstruisez seulement après une modification de `package.json`.
 
 ### Comprendre le projet fourni
 
-* `backend-rest/` : contient l'API REST et ses données. Ne modifiez pas ec dossier.
+* `backend-rest/` : contient l'API REST et ses données. Ne modifiez pas ce dossier.
 * `frontend/` : contient l'interface et l'implémentation REST de référence. Ne modifiez pas les composants React.
 * `backend-graphql/package.json` est fourni. Au départ, aucun autre fichier n'est présent dans `backend-graphql/`.
 * Dans `frontend/src/api/`, `index.js` décrit la forme des données attendues par l'interface et `rest.js` montre l'implémentation de référence. Votre travail côté client se fait dans `graphql.js`.
@@ -93,7 +92,7 @@ L'interface possède un bouton **REST / GraphQL** et un panneau de mesures en ba
 ### Problèmes fréquents
 
 * **`Cannot connect to the Docker daemon`** : démarrez Docker Desktop et réessayez.
-* **`port is already allocated`** : fermez le programme qui utilise le port, ou modifiez les ports utilisez dans le `Dockerfile`, `docker-compose.yml` et tout les fichiers qui contiennent la mention du port.
+* **`port is already allocated`** : fermez le programme qui utilise le port ou modifiez les ports utilisés dans le `Dockerfile`, `docker-compose.yml` et tous les fichiers qui contiennent la mention du port.
 * **Les changements ne sont pas détectés sous Windows** : placez le projet dans le système de fichiers WSL (par exemple `~/lab-graphql`) plutôt que dans `C:\`.
 * **Météo ou pays indisponible** : vérifiez la connexion Internet et l'accès à `open-meteo.com` et `restcountries.com`. Ces services peuvent aussi être temporairement indisponibles.
 * **Dépendances manquantes après une modification de `package.json`** : reconstruisez le conteneur avec **Dev Containers: Rebuild and Reopen in Container** ou `docker compose up --build`.
@@ -102,7 +101,7 @@ L'interface possède un bouton **REST / GraphQL** et un panneau de mesures en ba
 
 ## Étape 2 - Observer le contrat REST et celui du frontend
 
-Avant de commencez à programmer :
+Avant de commencer à programmer :
 
 1. Ouvrez `backend-rest/server.js` et repérez les routes de lecture, de création et de recherche.
 2. Essayez quelques routes REST dans un navigateur.
@@ -120,7 +119,7 @@ Les composants React dépendent de ces formes de données. Le but est de remplac
 
 ---
 
-Le ponit d'entrée doit démarrer GraphQL Yoga sur le port `4001` (ou le port que vous avez modifier pour l'API GraphQL), cherger le schéma SDL, les résolveurs et créer un contexte neuf pour chaque requête.
+Le point d'entrée doit démarrer GraphQL Yoga sur le port `4001` (ou le port que vous avez modifié pour l'API GraphQL), charger le schéma SDL, les résolveurs et créer un contexte neuf pour chaque requête.
 
 Créez le fichier `backend-graphql/server.js`. L'installation de Yoga et le démarrage du serveur ne sont pas un objectif de cet atelier. Voici le code :
 
@@ -161,16 +160,16 @@ createServer(yoga).listen(4001, () =>
 );
 ```
 
-Le serveurimporte des fichiers que vous créerez dans les prochaines étapes. Il peut donc afficher des erreurs de démarrage tant que `resolvers.js`, `context.js` et `schema.graphql` ne sont pas créés. Ce code journalise le travail interne du serveur. Le panneau réseau du navigateur voit seulement les requêtes faites par le navigateur.
+Le serveur importe des fichiers que vous créerez dans les prochaines étapes. Il peut donc afficher des erreurs de démarrage tant que `resolvers.js`, `context.js` et `schema.graphql` ne sont pas créés. Ce code journalise le travail interne du serveur. Le panneau réseau du navigateur voit seulement les requêtes faites par le navigateur.
 
 ---
 
 ## Étape 4 - Ajouter les appels aux API externes
 
-Les détails d'Open-MEteo et de REST Countries ne sont pas abordés dans les notes. Créez `backend-graphql/externes.js` avec le code suivant :
+Les détails d'Open-Meteo et de REST Countries ne sont pas abordés dans les notes. Créez `backend-graphql/externes.js` avec le code suivant :
 
 >[!info]
-> Pour utiliser Rest Countries vous devez utiliser une API KEY, sont utilisation n'est pas nécéssaire mais reste interessante.
+> Pour utiliser REST Countries, vous n'avez pas besoin d'une clé API, mais son utilisation peut être intéressante.
 
 ```javascript
 async function json(url, stats) {
@@ -210,7 +209,7 @@ export async function obtenirPays(code, stats) {
 }
 ```
 
-`obtenirMeteo` effectue deux requêtes successives : trouver les coordonnées d'une ville, puis obtenir sa météo. `obtenirPays` récupère les renseignements d'un pays à partir de son code.L'argument `stats` permet de compter les appels externes dans les journaux du serveur.
+`obtenirMeteo` effectue deux requêtes successives : trouver les coordonnées d'une ville, puis obtenir sa météo. `obtenirPays` récupère les renseignements d'un pays à partir de son code. L'argument `stats` permet de compter les appels externes dans les journaux du serveur.
 
 **Vérification :** les fonctions ne sont pas encore appelées. Elles seront utilisées par les résolveurs dans une étape ultérieure. Une ville introuvable ou une réponse HTTP en erreur doit produire une erreur explicite, et non une fausse météo.
 
@@ -222,11 +221,11 @@ Créez `backend-graphql/context.js` et implémentez `creerContexte()`.
 
 Votre contexte doit fournir : 
 
-1. **`stats`** : deux compteurs, un opur les appels REST et l'autre pour les appels externes.
-2. **`rest(chemin, options)`** : une fonciton qui appelle l'API REST sur `http://localhost:4000`, accepte une méthjode HTTP et un corps JSON et retourne le JSON reçu. Une réponse `404` doit être représentée par `null`. Les autres réponses HTTP en erreur doivent produire une erreur.
+1. **`stats`** : deux compteurs, un pour les appels REST et l'autre pour les appels externes.
+2. **`rest(chemin, options)`** : une fonction qui appelle l'API REST sur `http://localhost:4000`, accepte une méthode HTTP et un corps JSON et retourne le JSON reçu. Une réponse `404` doit être représentée par `null`. Les autres réponses HTTP en erreur doivent produire une erreur.
 3. **`loaders`** : les chargeurs DataLoader à ajouter à l'étape 8.
 
-Utilisez `fetch` pour les appels HTTP. Incrémentez le competeur correspondant au moment de chaque appel. Retournez un nouvel objet de contexte et de nouveaux DataLoaders pour **chaque requête GraphQL**. Ne partagez pas leur cache entre des requêtes différentes.
+Utilisez `fetch` pour les appels HTTP. Incrémentez le compteur correspondant au moment de chaque appel. Retournez un nouvel objet de contexte et de nouveaux DataLoaders pour **chaque requête GraphQL**. Ne partagez pas leur cache entre des requêtes différentes.
 
 **Pistes de vérifications** :
 
@@ -238,7 +237,7 @@ Utilisez `fetch` pour les appels HTTP. Incrémentez le competeur correspondant a
 
 ## Étape 6 - Définir le schéma SDL
 
-Dans le fihcier `backend-graphql/schema.graphql`, décrivez le contrat nécessaire à l'interface. Référez-vous aux sections sur les types objets, la nullabilité, les énumérations, les interfaces, les unions, les types d'entrée et `@oneOf` dans les note. **Écrivez le SDL vous-même** : la liste ci-dessous est le cahier des charges, pas le schéma à recopier.
+Dans le fichier `backend-graphql/schema.graphql`, décrivez le contrat nécessaire à l'interface. Référez-vous aux sections sur les types objets, la nullabilité, les énumérations, les interfaces, les unions, les types d'entrée et `@oneOf` dans les notes. **Écrivez le SDL vous-même** : la liste ci-dessous est le cahier des charges, pas le schéma à recopier.
 
 Le schéma doit contenir : 
 
@@ -261,7 +260,7 @@ Vérifiez particulièrement :
 * les arguments et valeurs par défaut utilisés par le frontend;
 * le champ `nomAffichage`, qui doit coexister avec l'ancien champ `nom` marqué comme obsolète.
 
-Une requête avec un champ absent du schéma doit être rejetée par GraphQL avant l'appel des résolveurs. Utilisez GraphiQL et son panneau de documentation pour inspecter votre schéma. (voir (GitHub GraphiQL)[https://github.com/graphql/graphiql])
+Une requête avec un champ absent du schéma doit être rejetée par GraphQL avant l'appel des résolveurs. Utilisez GraphiQL et son panneau de documentation pour inspecter votre schéma (voir [GitHub GraphiQL](https://github.com/graphql/graphiql)).
 
 ---
 
@@ -271,7 +270,7 @@ Créez `backend-graphql/resolvers.js`. Pour chaque résolveur, identifiez les qu
 
 ### Opérations racines
 
-Associez les opérations du schéma aux routes REST suivant :
+Associez les opérations du schéma aux routes REST suivantes :
 
 | Besoin GraphQL | Source REST |
 |---|---|
@@ -388,7 +387,7 @@ Pour les mêmes vues, chargez les données en mode REST puis en mode GraphQL. No
 * les différences entre les données transférées et les données affichées;
 * les effets du batching dans le fil et dans le détail d'un article.
 
-Les mesures varient avec la latence et la disponibilité des API externes. C'est normale qu'ici la latence soit plus grande avec GraphQL pusiqu'on utilise seulement une partie de la technologie disponible. Ce qui est vraiment intéressant sont les données reçu.
+Les mesures varient avec la latence et la disponibilité des API externes. C'est normal qu'ici la latence soit plus grande avec GraphQL puisqu'on utilise seulement une partie de la technologie disponible. Ce qui est vraiment intéressant, ce sont les données reçues.
 
 ## Pour aller plus loin
 

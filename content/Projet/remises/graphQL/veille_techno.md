@@ -5,7 +5,7 @@ weight = 1
 
 ## 1. Prompt de recherche
 
-Pour commencer ma recherche, j'ai demander à un LLM doté d'un accès web de me donner des suggestions.
+Pour commencer ma recherche, j'ai demandé à un LLM doté d'un accès Web de me donner des suggestions.
 
 Voici le prompt utilisé :
 
@@ -62,7 +62,7 @@ Outil utilisé : Gemini Auto sur le Web
 > * **Sélections vides autorisées (`{}`)** : une requête minimale peut désormais être `{}` là où `{ __typename }` était auparavant la plus petite requête valide.
 > * **Directives sur directives (`DIRECTIVE_DEFINITION`)** : possibilité d’appliquer une directive à la définition d’une directive (sans cycle).
 > * **Clarification sémantique sur les fragments** : la spécification nuance l’idée que les fragments servent d’abord à « dédupliquer du texte » (*DRY*), mettant l’accent sur la composition et le raisonnement localisé.
-> * **Validation d’inhabitabilité des types `@oneOf**` : prévention des types d’entrée `@oneOf` impossibles à instancier ou cycliques à l’infini (ex. `InfiniteOneOf`).
+> * **Validation d’inhabitabilité des types `@oneOf`** : prévention des types d’entrée `@oneOf` impossibles à instancier ou cycliques à l’infini (ex. `InfiniteOneOf`).
 >
 >
 > * **Spécification officielle *GraphQL over HTTP* (septembre 2026, annoncée en novembre 2026) :** formalise davantage les conventions de transport HTTP (méthodes, types MIME, codes d’état, contexte d’exécution et sécurité).
@@ -213,7 +213,7 @@ Avec les sources procurées par Gemini, je suis capable d'avoir toutes les infor
 
 ---
 
-## 4. Sources retenu
+## 4. Sources retenues
 
 ### [GraphQL in 2026: The Complete Zero-to-Hero Guide](https://medium.com/@basukori8463/graphql-in-2026-the-complete-zero-to-hero-guide-5aed7ead1c4c)
 
@@ -225,7 +225,7 @@ Article axé sur la sécurité pratique des API GraphQL en 2026. Il met en lumi�
 
 ### [GraphQL Official WebSite](https://graphql.org/)
 
-Portail officiel de la GraphQL Foundation et point d'ancrage principal pour valider les informations. On y retrouve l'apprentissage de base, les annonces officielles (dont celles liées aux spécifications et à l'évolution du portail), les bonnes pratiques de référence ainsi que l'accès aux spécifications officielless.
+Portail officiel de la GraphQL Foundation et point d'ancrage principal pour valider les informations. On y retrouve l'apprentissage de base, les annonces officielles (dont celles liées aux spécifications et à l'évolution du portail), les bonnes pratiques de référence ainsi que l'accès aux spécifications officielles.
 
 ### [What We Think the 2026 Gartner Hype Cycle Gets Right About GraphQL](https://www.apollographql.com/blog/what-we-think-the-2026-gartner-hype-cycle-gets-right-about-graphql)
 
@@ -233,7 +233,7 @@ Billet d'Apollo commentant le positionnement de GraphQL dans le cycle de la matu
 
 ---
 
-## 5. Source réseaux sociaux
+## 5. Sources des réseaux sociaux
 
 ### [What is GraphQL?](https://www.youtube.com/watch?v=MolF0RNVQnU)
 
