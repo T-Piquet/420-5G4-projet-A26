@@ -3,8 +3,6 @@ title = "Veille technologique"
 weight = 1
 +++
 
-<!-- Structure basée sur les exigences minimales de l'énoncé. -->
-
 ## 1. Requête initiale
 
 - **Outil :** Claude Opus 5.5 (`claude-opus-5-5`, Anthropic), utilisé via l'extension Claude Code pour VS Code
@@ -74,31 +72,30 @@ Je trouve que l'exemple du bloc répond mieux à ma question. Le guide de Roblox
 
 ## 5. Source pivot
 
-Comme source pivot, j'ai choisi [Onboarding for developers](https://create.roblox.com/docs/onboarding/developers). Claude l'avait citée dans sa réponse. C'est un guide officiel de Roblox qui regroupe sur une même page une bonne partie de ce que Claude m'a expliqué sur l'organisation des objets, le client-serveur et les `RemoteEvent`. Le guide précise aussi ce que le serveur peut recevoir les mouvements d'un personnage quand c'est le client qui en gère la physique. Claude avait oublié de l'expliquer.
+Comme source pivot, j'ai choisi [Onboarding for developers](https://create.roblox.com/docs/onboarding/developers). Claude l'avait citée dans sa réponse. C'est un guide officiel de Roblox qui regroupe sur une même page une bonne partie de ce que Claude m'a expliqué sur l'organisation des objets, le client-serveur et les `RemoteEvent`. Le guide précise aussi que le serveur peut recevoir les mouvements d'un personnage quand c'est le client qui en gère la physique. Claude avait oublié de l'expliquer.
 
 Pour comparer Roblox Studio à [Unity](https://create.roblox.com/docs/unity) et à [Unreal Engine](https://create.roblox.com/docs/unreal), il faut consulter les deux guides de la section 4. Je garde quand même en tête que c'est Roblox qui a écrit les deux, donc la comparaison n'est pas forcément neutre. Pour les revenus des créateurs, je me réfère à [Earning on Roblox](https://create.roblox.com/docs/production/earning-on-roblox) et pour les détails du langage, à [luau.org](https://luau.org/).
 
 ## 6. Corpus retenu pour les notes de cours
 
-<!-- Sources trouvées et vérifiées (existent, 2026-12-08). Reformule la colonne « Pourquoi » avec tes mots. -->
+Tous les liens ont été vérifiés le 14 décembre 2026.
 
 | Source | Type | Pourquoi retenue |
 |---|---|---|
 | [Data model](https://create.roblox.com/docs/projects/data-model) – Roblox Creator Hub | Doc officielle | Hiérarchie des objets (Workspace, ReplicatedStorage, ServerScriptService…) |
 | [Client-server runtime](https://create.roblox.com/docs/projects/client-server) – Roblox Creator Hub | Doc officielle | Modèle client-serveur, réplication, Script / LocalScript / ModuleScript |
 | [Onboarding for developers](https://create.roblox.com/docs/onboarding/developers) – Roblox Creator Hub | Doc officielle | Vue d'ensemble pour développeurs, avertit que les RemoteEvents ne sont pas sécurisés par défaut |
+| [Roblox for Unity developers](https://create.roblox.com/docs/unity) – Roblox Creator Hub | Doc officielle | Correspondance des concepts Unity ↔ Roblox, utilisée pour l'exemple du bloc (section 4) |
 | [Roblox for Unreal developers](https://create.roblox.com/docs/unreal) – Roblox Creator Hub | Doc officielle | Correspondance des concepts Unreal ↔ Roblox (base de la comparaison) |
 | [Luau](https://luau.org/) et [dépôt GitHub](https://github.com/luau-lang/luau) | Doc officielle / code source | Langage dérivé de Lua 5.1, typage graduel, open source (MIT) depuis 2021 |
-| [Luau Goes Open-Source](https://luau.org/2021/11/03/luau-goes-open-source.html) | Annonce officielle | Historique du langage |
-| [Earning on Roblox](https://create.roblox.com/docs/production/earning-on-roblox) – Roblox Creator Hub | Doc officielle | Monétisation, taux DevEx (10 000 Robux = 38 $ US) |
+| [Earning on Roblox](https://create.roblox.com/docs/production/earning-on-roblox) – Roblox Creator Hub | Doc officielle | Monétisation, taux DevEx (10 000 Robux = 38 $ US), médiane de 1 550 $ en 2025 pour les créateurs inscrits au DevEx |
 | [Annonce hausse DevEx de 42 %](https://about.roblox.com/newsroom/2026/04/roblox-fuels-high-fidelity-games-over-18-players-increases-qualifying-devex-rate-42) – Roblox Newsroom, avril 2026 | Communiqué officiel | Évolution récente du modèle économique |
-| [Top creators making 65 million a year](https://www.techspot.com/news/113855-roblox-top-creators-making-65-million-year-while.html) – TechSpot | Presse | Revenus concentrés : la médiane des créateurs est d'environ 1 500 $ par an |
 | [Connect to the Roblox Studio MCP server](https://create.roblox.com/docs/studio/mcp) – Roblox Creator Hub | Doc officielle | Connecter un LLM externe (Claude, etc.) à Studio |
-| [Roblox Studio going agentic](https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic) – Roblox Newsroom, avril 2026 | Communiqué officiel | Aspect émergent : Assistant agentique, 44 % des 1000 meilleurs créateurs utilisent l'IA |
+| [Roblox Studio going agentic](https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic) – Roblox Newsroom, avril 2026 | Communiqué officiel | Aspect émergent : Assistant agentique, 44 % des 1000 meilleurs créateurs utilisent l'Assistant ou des outils d'IA via MCP |
 | Documentation [Unity](https://docs.unity3d.com/) et [Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine) | Doc officielle | Points de comparaison (langage, installation, plateformes) |
 
 > [!warning] Sources écartées
-> Des articles comme [nilo.io](https://www.nilo.io/articles/roblox-studio-vs-beginner-engines) ou [tech-insider.org](https://tech-insider.org/roblox-studio-vs-unity-vs-godot-2026/) sortent en premier sur Google pour « Roblox vs Unity vs Unreal », mais ce sont des articles de blogue commerciaux ou optimisés pour le référencement, avec des chiffres non sourcés (ex. prix de Unity Pro). → à vérifier contre les sources officielles.
+> Des articles comme [nilo.io](https://www.nilo.io/articles/roblox-studio-vs-beginner-engines) ou [tech-insider.org](https://tech-insider.org/roblox-studio-vs-unity-vs-godot-2026/) sortent en premier sur Google pour « Roblox vs Unity vs Unreal », mais ce sont des articles de blogue commerciaux ou optimisés pour le référencement, avec des chiffres non sourcés. nilo.io est écrit par un concurrent de Roblox, et l'article de tech-insider a depuis été retiré (erreur 410). L'article de TechSpot est aussi écarté parce que la page bloque l'accès (erreur 403) et que ses chiffres n'ont pas pu être vérifiés.
 
 ## 7. Suivre l'évolution du sujet
 
