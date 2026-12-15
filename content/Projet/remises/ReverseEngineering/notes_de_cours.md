@@ -91,7 +91,6 @@ java -version
    - Linux / macOS : `./ghidraRun`
 
 5. Lors du premier lancement, accepter la licence. Si Ghidra ne trouve pas Java, il demande le chemin du JDK.
-   [Capture2]
 
 Ces deux pages devraient ouvrir
 
