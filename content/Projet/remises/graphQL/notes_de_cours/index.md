@@ -530,6 +530,8 @@ Il existe deux grandes approches pour construire un serveur GraphQL :
 * __Schema-first__ : les développeurs écrivent le schéma en premier (voir la section [2](#2-modélisation-et-langage-de-définition-de-schéma-sdl)) et définissent ensuite une fonction de résolution pour chaque champ. Cette approche est celle recommandée dans la documentation officielle de GraphQL.
 * __Code-first__ : le schéma est dérivé du code. Il existe plusieurs bibliothèques qui fonctionnent comme ça (ex. NestJS, Pothos ou Strawberry).
 
+![VS approche](approches.png)
+
 ### 4.2 Cycle de vie d'une requête
 
 Quand un serveur reçoit une demande, il exécute __3 étapes__ :
@@ -766,6 +768,8 @@ GraphQL ne remplace pas REST dans tous les cas. Ces deux types d'API ont des app
 | __Transfert de fichiers__ | Natif et simple (`multipart/form-data`) | Moins adapté (souvent délégué à un point d'accès REST dédié) |
 | __Complexité côté serveur__ | Plus simple à mettre en place | Plus de concepts (schéma, résolveurs, N+1) |
 
+![Comparaison REST et GraphQL](comparaison.png)
+
 ### 6.2 Points d'attention
 
 #### Gestion des erreurs
@@ -817,6 +821,8 @@ On se protège avec :
 
 > [!tip]
 > __Ce n'est pas un choix exclusif.__ Une architecture courante place un serveur GraphQL __devant__ des services REST existants. Les résolveurs appellent ces services (voir « Agrégation de sources » à la section [4.3](#43-résolveurs)). Le client profite de la flexibilité de GraphQL sans réécrire le backend.
+
+![GraphQL devant REST](graphqlInFront.png)
 
 ---
 
