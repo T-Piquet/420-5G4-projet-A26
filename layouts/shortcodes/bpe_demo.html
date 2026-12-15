@@ -1,0 +1,263 @@
+<div id="bpe-demo-widget" style="border: 1px solid #d0d7de; border-radius: 10px; padding: 18px; margin: 20px 0; background: #ffffff; color: #1f2328; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px;">
+    <button type="button" id="bpe-play-btn" style="padding: 7px 14px; border-radius: 6px; border: none; background: #0969da; color: #fff; font-weight: 600; cursor: pointer;">
+      ▶ Lecture
+    </button>
+    <button type="button" id="bpe-step-btn" style="padding: 7px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; color: #1f2328; font-weight: 600; cursor: pointer;">
+      ⏭ Pas à pas
+    </button>
+    <button type="button" id="bpe-reset-btn" style="padding: 7px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; color: #1f2328; font-weight: 600; cursor: pointer;">
+      ↺ Réinitialiser
+    </button>
+
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+      <label for="bpe-speed-range" style="font-weight: 600; font-size: 0.9rem;">Vitesse :</label>
+      <input type="range" id="bpe-speed-range" min="300" max="2000" step="100" value="1000" style="cursor: pointer;">
+    </div>
+  </div>
+
+  <div id="bpe-words-container" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;"></div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; margin-bottom: 14px; padding-top: 8px; border-top: 1px solid #eaeef2;">
+    <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#ddf4ff;border:1px solid #54aeff;margin-right:5px;"></span>Token / sous-mot</span>
+    <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#fff8c5;border:1px solid #d4a72c;margin-right:5px;"></span>Paire la plus fréquente</span>
+    <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#dafbe1;border:1px solid #2da44e;margin-right:5px;"></span>Nouvelle fusion (merge)</span>
+  </div>
+
+  <div id="bpe-status-box" style="background: #f6f8fa; border-radius: 8px; padding: 12px 14px; font-size: 0.92rem;">
+    <div id="bpe-message" style="font-weight: 600; margin-bottom: 6px;">Cliquez sur <strong>Lecture</strong> ou <strong>Pas à pas</strong> pour démarrer.</div>
+    <div id="bpe-metrics" style="color: #57606a; font-size: 0.86rem;">
+      Fusions effectuées : <strong>0 / 4</strong> &nbsp;|&nbsp; Règle active : <strong>aucune</strong> &nbsp;|&nbsp; Étape : <strong>0 / 8</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const initialCorpus = [
+    { freq: 5, tokens: ["c", "h", "a", "t", "_"] },
+    { freq: 3, tokens: ["c", "h", "a", "t", "s", "_"] },
+    { freq: 2, tokens: ["c", "h", "i", "e", "n", "_"] }
+  ];
+
+  // Chaque état représente une étape visuelle (comptage de la meilleure paire, puis fusion)
+  const steps = [
+    {
+      msg: "État initial : chaque mot est découpé en unités de base (avec '_' comme fin de mot).",
+      mergesCount: 0,
+      rule: "aucune",
+      highlightPair: null,
+      mergedSymbol: null,
+      corpus: initialCorpus
+    },
+    {
+      msg: "Étape 1a — Comptage : la paire ('c', 'h') apparaît 5 + 3 + 2 = 10 fois (la plus fréquente).",
+      mergesCount: 0,
+      rule: "('c', 'h') → 'ch' (freq: 10)",
+      highlightPair: ["c", "h"],
+      mergedSymbol: null,
+      corpus: initialCorpus
+    },
+    {
+      msg: "Étape 1b — Fusion : ('c', 'h') fusionne en 'ch' dans tout le corpus.",
+      mergesCount: 1,
+      rule: "('c', 'h') → 'ch'",
+      highlightPair: null,
+      mergedSymbol: "ch",
+      corpus: [
+        { freq: 5, tokens: ["ch", "a", "t", "_"] },
+        { freq: 3, tokens: ["ch", "a", "t", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    },
+    {
+      msg: "Étape 2a — Comptage : la paire ('ch', 'a') apparaît 5 + 3 = 8 fois (contre 2 fois pour ('ch', 'i')).",
+      mergesCount: 1,
+      rule: "('ch', 'a') → 'cha' (freq: 8)",
+      highlightPair: ["ch", "a"],
+      mergedSymbol: null,
+      corpus: [
+        { freq: 5, tokens: ["ch", "a", "t", "_"] },
+        { freq: 3, tokens: ["ch", "a", "t", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    },
+    {
+      msg: "Étape 2b — Fusion : ('ch', 'a') fusionne en 'cha'.",
+      mergesCount: 2,
+      rule: "('ch', 'a') → 'cha'",
+      highlightPair: null,
+      mergedSymbol: "cha",
+      corpus: [
+        { freq: 5, tokens: ["cha", "t", "_"] },
+        { freq: 3, tokens: ["cha", "t", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    },
+    {
+      msg: "Étape 3a — Comptage : la paire ('cha', 't') apparaît 5 + 3 = 8 fois.",
+      mergesCount: 2,
+      rule: "('cha', 't') → 'chat' (freq: 8)",
+      highlightPair: ["cha", "t"],
+      mergedSymbol: null,
+      corpus: [
+        { freq: 5, tokens: ["cha", "t", "_"] },
+        { freq: 3, tokens: ["cha", "t", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    },
+    {
+      msg: "Étape 3b — Fusion : ('cha', 't') fusionne en 'chat' (mot fréquent conservé en un bloc).",
+      mergesCount: 3,
+      rule: "('cha', 't') → 'chat'",
+      highlightPair: null,
+      mergedSymbol: "chat",
+      corpus: [
+        { freq: 5, tokens: ["chat", "_"] },
+        { freq: 3, tokens: ["chat", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    },
+    {
+      msg: "Étape 4 — Résultat : 'chat' est un seul token, tandis que 'chats' garde 'chat' + 's' + '_'.",
+      mergesCount: 4,
+      rule: "('chat', '_') → 'chat_'",
+      highlightPair: null,
+      mergedSymbol: "chat_",
+      corpus: [
+        { freq: 5, tokens: ["chat_"] },
+        { freq: 3, tokens: ["chat", "s", "_"] },
+        { freq: 2, tokens: ["ch", "i", "e", "n", "_"] }
+      ]
+    }
+  ];
+
+  let currentStep = 0;
+  let timerId = null;
+
+  const wordsEl = document.getElementById("bpe-words-container");
+  const msgEl = document.getElementById("bpe-message");
+  const metricsEl = document.getElementById("bpe-metrics");
+  const playBtn = document.getElementById("bpe-play-btn");
+  const stepBtn = document.getElementById("bpe-step-btn");
+  const resetBtn = document.getElementById("bpe-reset-btn");
+  const speedInput = document.getElementById("bpe-speed-range");
+
+  function render() {
+    const state = steps[currentStep];
+    wordsEl.innerHTML = "";
+
+    state.corpus.forEach(entry => {
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.alignItems = "center";
+      row.style.gap = "8px";
+      row.style.flexWrap = "wrap";
+
+      const freqBadge = document.createElement("span");
+      freqBadge.textContent = "×" + entry.freq;
+      freqBadge.style.minWidth = "34px";
+      freqBadge.style.fontWeight = "700";
+      freqBadge.style.color = "#57606a";
+      row.appendChild(freqBadge);
+
+      // Détecter les indices faisant partie de la paire mise en évidence
+      const highlightedIndices = new Set();
+      if (state.highlightPair) {
+        const [a, b] = state.highlightPair;
+        for (let i = 0; i < entry.tokens.length - 1; i++) {
+          if (entry.tokens[i] === a && entry.tokens[i + 1] === b) {
+            highlightedIndices.add(i);
+            highlightedIndices.add(i + 1);
+          }
+        }
+      }
+
+      entry.tokens.forEach((tok, idx) => {
+        const chip = document.createElement("span");
+        chip.textContent = tok;
+        chip.style.padding = "4px 9px";
+        chip.style.borderRadius = "6px";
+        chip.style.fontFamily = "monospace";
+        chip.style.fontSize = "0.95rem";
+        chip.style.fontWeight = "600";
+
+        if (state.mergedSymbol && tok === state.mergedSymbol) {
+          chip.style.background = "#dafbe1";
+          chip.style.border = "1px solid #2da44e";
+          chip.style.color = "#116329";
+        } else if (highlightedIndices.has(idx)) {
+          chip.style.background = "#fff8c5";
+          chip.style.border = "1px solid #d4a72c";
+          chip.style.color = "#4d2d00";
+        } else {
+          chip.style.background = "#ddf4ff";
+          chip.style.border = "1px solid #54aeff";
+          chip.style.color = "#0550ae";
+        }
+        row.appendChild(chip);
+      });
+
+      wordsEl.appendChild(row);
+    });
+
+    msgEl.textContent = state.msg;
+    metricsEl.innerHTML =
+      `Fusions effectuées : <strong>${state.mergesCount} / 4</strong> &nbsp;|&nbsp; ` +
+      `Règle active : <strong>${state.rule}</strong> &nbsp;|&nbsp; ` +
+      `Étape : <strong>${currentStep} / ${steps.length - 1}</strong>`;
+  }
+
+  function stopPlay() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+      playBtn.textContent = "▶ Lecture";
+    }
+  }
+
+  function nextStep() {
+    if (currentStep < steps.length - 1) {
+      currentStep++;
+      render();
+    } else {
+      stopPlay();
+    }
+  }
+
+  playBtn.addEventListener("click", function() {
+    if (timerId !== null) {
+      stopPlay();
+      return;
+    }
+    if (currentStep >= steps.length - 1) {
+      currentStep = 0;
+      render();
+    }
+    playBtn.textContent = "⏸ Pause";
+    const delay = 2300 - Number(speedInput.value);
+    timerId = setInterval(nextStep, delay);
+  });
+
+  stepBtn.addEventListener("click", function() {
+    stopPlay();
+    nextStep();
+  });
+
+  resetBtn.addEventListener("click", function() {
+    stopPlay();
+    currentStep = 0;
+    render();
+  });
+
+  speedInput.addEventListener("input", function() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      const delay = 2300 - Number(speedInput.value);
+      timerId = setInterval(nextStep, delay);
+    }
+  });
+
+  render();
+})();
+</script>
