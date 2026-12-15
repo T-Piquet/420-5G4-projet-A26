@@ -15,7 +15,7 @@ Le collectif TOPLAP a formalisé cette pratique en 2004 dans un manifeste dont l
 
 ## D'où vient Strudel
 
-Strudel descend de [Tidal Cycles](https://tidalcycles.org/docs/), un langage de motifs écrit en Haskell par Alex McLean. Tidal décrit les rythmes avec une mini-notation compacte et les transforme par des fonctions ; le son est produit par SuperDirt, un moteur audio construit sur SuperCollider. 
+Strudel descend de [Tidal Cycles](https://tidalcycles.org/docs/), un langage de motifs écrit en Haskell par Alex McLean. Tidal décrit les rythmes avec une mini-notation compacte et les transforme par des fonctions ; le son est produit par SuperDirt, un moteur audio construit sur SuperCollider.
 
 Le portage JavaScript a commencé en 2022 sous l'impulsion d'Alex McLean, que Felix Roos a rejoint rapidement. Strudel reprend le modèle de Tidal, mais remplace SuperCollider par un moteur Web Audio, `superdough`, et fait du navigateur l'environnement d'exécution. Les travaux ont été présentés à l'International Conference on Live Coding en 2023.
 
@@ -28,8 +28,8 @@ Un motif est une fonction du temps. On ne lui demande pas « joue ceci », mais 
 Le temps est découpé en **cycles**. Par défaut, un cycle dure deux secondes, soit 30 cycles par minute. La commande `setcpm` règle cette durée : `setcpm(30)` correspond au réglage par défaut et, si un cycle vaut quatre temps, à 120 battements par minute. Un cycle est une unité relative, pas une mesure du solfège.
 
 ```javascript
-setcpm(30)
-s("bd sd hh sd")
+setcpm(30);
+s("bd sd hh sd");
 ```
 
 Le REPL ne rejoue pas le morceau depuis le début lorsqu'on évalue du code. Il remplace le motif actif par le nouveau, sans réinitialiser l'horloge. C'est ce qui permet de modifier une couche pendant que les autres continuent.
@@ -37,8 +37,8 @@ Le REPL ne rejoue pas le morceau depuis le début lorsqu'on évalue du code. Il 
 Sous le capot, l'ordonnanceur interroge le motif à intervalle fixe : toutes les 50 ms, il lui demande les événements de l'intervalle suivant. La requête est pure — `motif.queryArc(début, fin)` renvoie les haps de l'intervalle —, ce qui signifie qu'on peut changer l'intervalle de requête sans changer la musique produite. La latence minimale est de 100 ms, ce qui donne une latence perçue entre 50 et 150 ms selon la machine et le navigateur.
 
 ```javascript
-const motif = s("bd sd")
-motif.queryArc(0, 1) // les événements du premier cycle
+const motif = s("bd sd");
+motif.queryArc(0, 1); // les événements du premier cycle
 ```
 
 > [!info] Pourquoi une fonction du temps ?
@@ -48,22 +48,22 @@ motif.queryArc(0, 1) // les événements du premier cycle
 
 La mini-notation est un petit langage contenu dans une chaîne de caractères. Elle décrit la structure rythmique et, parfois, les hauteurs. Le REPL la transpile en appels de fonctions : `note("c3 [e3 g3]*2")` devient une suite de constructions de motifs.
 
-| Symbole | Sens | Exemple |
-| --- | --- | --- |
-| espace | séquence dans le cycle | `s("bd sd hh")` |
-| `~` ou `-` | silence | `s("bd ~ sd")` |
-| `[ ]` | sous-séquence | `s("bd [hh hh] sd")` |
-| `*` | répéter et accélérer | `s("bd*4")` |
-| `/` | ralentir | `s("[bd sd]/2")` |
-| `< >` | une valeur par cycle | `s("<bd sd>")` |
-| `@` | allonger | `s("bd@3 sd")` |
-| `!` | répéter sans accélérer | `s("bd!3 sd")` |
-| `,` | jouer en parallèle | `s("bd*4, hh*8")` |
+| Symbole    | Sens                   | Exemple              |
+| ---------- | ---------------------- | -------------------- |
+| espace     | séquence dans le cycle | `s("bd sd hh")`      |
+| `~` ou `-` | silence                | `s("bd ~ sd")`       |
+| `[ ]`      | sous-séquence          | `s("bd [hh hh] sd")` |
+| `*`        | répéter et accélérer   | `s("bd*4")`          |
+| `/`        | ralentir               | `s("[bd sd]/2")`     |
+| `< >`      | une valeur par cycle   | `s("<bd sd>")`       |
+| `@`        | allonger               | `s("bd@3 sd")`       |
+| `!`        | répéter sans accélérer | `s("bd!3 sd")`       |
+| `,`        | jouer en parallèle     | `s("bd*4, hh*8")`    |
 
 Un exemple complet, sur un cycle de quatre temps :
 
 ```javascript
-s("bd*4, ~ sd ~ sd, hh*8, ~ ~ ~ [ht mt lt]")
+s("bd*4, ~ sd ~ sd, hh*8, ~ ~ ~ [ht mt lt]");
 ```
 
 La première couche joue quatre grosses caisses, la deuxième la caisse claire sur les temps 2 et 4, la troisième huit charleys, la dernière un fill de trois toms. Les espaces séparent les événements, les virgules superposent des couches, les crochets groupent une sous-séquence.
@@ -81,15 +81,15 @@ Le tableau ci-dessus couvre l'essentiel. La documentation officielle ajoute les 
 Un motif est une valeur immuable. Les transformations ne modifient pas le son déjà émis : elles renvoient un nouveau motif, que l'on peut enchaîner par des appels de méthodes. Cette composition est le cœur du langage.
 
 ```javascript
-s("bd*4").fast(2) // accélère tout le motif
-s("bd*4").ply(2)  // répète chaque événement
-s("bd sd").rev()  // inverse l'ordre
-s("bd sd").slow(2) // ralentit le motif
-s("hh*8").jux(rev) // applique rev à la copie de droite
-s("bd*4").euclid(3, 8) // trois frappes réparties sur huit pas
-s("hh*8").degradeBy(.5) // retire aléatoirement la moitié des frappes
-s("cp*8").mask("1 0 1 1") // active ou coupe selon un motif de 0 et de 1
-s("bd sd, hh*4").off(1/8, x => x.speed(2)) // copie, décale et transforme
+s("bd*4").fast(2); // accélère tout le motif
+s("bd*4").ply(2); // répète chaque événement
+s("bd sd").rev(); // inverse l'ordre
+s("bd sd").slow(2); // ralentit le motif
+s("hh*8").jux(rev); // applique rev à la copie de droite
+s("bd*4").euclid(3, 8); // trois frappes réparties sur huit pas
+s("hh*8").degradeBy(0.5); // retire aléatoirement la moitié des frappes
+s("cp*8").mask("1 0 1 1"); // active ou coupe selon un motif de 0 et de 1
+s("bd sd, hh*4").off(1 / 8, (x) => x.speed(2)); // copie, décale et transforme
 ```
 
 `fast` accélère le motif entier, `ply` répète chaque événement, `rev` inverse l'ordre. `jux` duplique en stéréo et transforme la copie de droite. `off` copie, décale et transforme. `euclid(k, n)` répartit k frappes sur n pas de façon déterministe ; `degradeBy` et `sometimesBy` sont aléatoires ; `mask` laisse passer ou coupe selon un motif de 0 et de 1.
@@ -97,18 +97,18 @@ s("bd sd, hh*4").off(1/8, x => x.speed(2)) // copie, décale et transforme
 Pour superposer des couches, on utilise des étiquettes `$:`. Chaque ligne étiquetée devient une couche indépendante, que l'on peut couper temporairement en préfixant l'étiquette d'un souligné.
 
 ```javascript
-$: s("bd*4").bank("RolandTR909")
-$: s("~ sd ~ sd").bank("RolandTR909")
-$: s("hh*8").bank("RolandTR909").gain(.5)
-_$: s("cp*4").bank("RolandTR909")
+$: s("bd*4").bank("RolandTR909");
+$: s("~ sd ~ sd").bank("RolandTR909");
+$: s("hh*8").bank("RolandTR909").gain(0.5);
+_$: s("cp*4").bank("RolandTR909");
 ```
 
 `$:` est équivalent à `stack` pour la mise en parallèle. Pour structurer un morceau, `arrange` prend des paires (durée, motif) et les enchaîne :
 
 ```javascript
-const a = s("bd*4").bank("RolandTR909")
-const b = s("bd*4, hh*8").bank("RolandTR909")
-$: arrange([4, a], [4, b])
+const a = s("bd*4").bank("RolandTR909");
+const b = s("bd*4, hh*8").bank("RolandTR909");
+$: arrange([4, a], [4, b]);
 ```
 
 ## Le son
@@ -118,9 +118,9 @@ Jusqu'ici, les exemples décrivent des événements ; il faut encore leur donner
 `s("bd sd hh")` choisit des échantillons par leur nom. `bank` sélectionne une banque de batterie complète ; `n` choisit un numéro d'échantillon dans une série. `note` fixe une hauteur absolue, tandis que `n` suivi de `scale` exprime un degré dans une gamme.
 
 ```javascript
-s("bd sd hh sd").bank("RolandTR909")
-note("c2 eb2 g2 bb2").s("sawtooth").lpf(600)
-n("0 2 4 6").scale("C:minor").s("piano")
+s("bd sd hh sd").bank("RolandTR909");
+note("c2 eb2 g2 bb2").s("sawtooth").lpf(600);
+n("0 2 4 6").scale("C:minor").s("piano");
 ```
 
 Les effets se chaînent comme les transformations : `gain` ajuste le volume, `room` ajoute de la réverbération, `delay` un écho, `pan` place le son dans l'espace stéréo, `lpf` ouvre ou ferme un filtre passe-bas. Ce sont des **paramètres de contrôle** : ils modifient la valeur de chaque événement, pas le motif. `vowel` donne une couleur de voyelle, `speed` change la vitesse de lecture d'un échantillon.
@@ -138,6 +138,107 @@ Le trajet du code jusqu'au son comporte quatre étapes.
 3. **Ordonnancement.** L'ordonnanceur interroge le motif toutes les 50 ms avec `queryArc` ; chaque hap est déclenché par la sortie, avec une latence minimale de 100 ms.
 4. **Sortie.** Web Audio par défaut : `superdough` crée les nœuds, charge les échantillons et applique les effets. MIDI, OSC et SuperDirt sont aussi documentés.
 
+### Ordonnancement en détail
+
+L'ordonnanceur est la pièce qui transforme un motif (une fonction du temps) en événements datés en secondes, remis à la sortie audio. Il vit dans `@strudel/core` (`cyclist.mjs`, `zyklus.mjs`, `neocyclist.mjs`) ; les motifs et leurs événements viennent de `@strudel/pattern`.
+
+#### Deux temps : cycles et secondes
+
+Le motif manipule un temps musical abstrait, découpé en cycles et représenté par des nombres rationnels (`Fraction`). Un instant s'écrit donc exactement `1/3` ou `5/6`, sans flottant : `slow(3)` ou `fast(5)` retombent sur la même grille après quelques cycles, ce qui ne serait pas garanti avec des secondes flottantes.
+
+L'horloge audio, elle, compte en secondes (`AudioContext.currentTime`). Le tempo, exprimé en cycles par seconde (`cps`), fait la conversion : `cps = cpm / 60`. Par défaut `cps = 0,5`, soit 30 cycles par minute ; `setcpm(30)` appelle `scheduler.setCps(30 / 60)`, et `setcpm(120 / 4)` redonne le même réglage.
+
+Un **hap** est un événement daté. Il porte :
+
+| Champ     | Rôle                                                                     |
+| --------- | ------------------------------------------------------------------------ |
+| `whole`   | intervalle complet visé par le motif (début et fin en cycles rationnels) |
+| `part`    | portion de cet intervalle qui tombe dans la fenêtre interrogée           |
+| `value`   | paramètres de contrôle (`s`, `note`, `gain`…)                            |
+| `context` | métadonnées, dont l'emplacement dans le source                           |
+
+Un hap a un _onset_ (`hasOnset()`) quand `part.begin` égale `whole.begin`. L'ordonnanceur ne déclenche que les onsets : la portion d'un événement long qui déborde dans la fenêtre suivante n'est pas rejouée.
+
+`pattern.queryArc(begin, end)` demande au motif les haps dont l'intervalle touche `[begin, end)`. La requête est **pure** : mêmes bornes, mêmes haps, sans état caché. Deux conséquences : on peut interroger le motif sur un intervalle arbitraire sans changer la musique, et on peut rejouer exactement la même requête plus tard, par exemple pour l'export hors ligne.
+
+```javascript
+const motif = s("bd sd");
+motif.queryArc(0, 1); // les événements du premier cycle
+```
+
+#### La boucle : regarder en avant, interroger par tranches
+
+L'ordonnanceur s'appelle `Cyclist` (une instance) ou `NeoCyclist` (plusieurs instances synchronisées). Autour de lui, `createClock` (`zyklus.mjs`) fournit une horloge à avance (_lookahead_) : au lieu de déclencher chaque note à l'instant où elle tombe, elle réveille l'ordonnanceur régulièrement et lui fait préparer l'avenir.
+
+Les valeurs par défaut, dans le source :
+
+| Paramètre                         | Valeur | Rôle                                             |
+| --------------------------------- | ------ | ------------------------------------------------ |
+| tranche (`duration`)              | 50 ms  | portion de temps que couvre une requête          |
+| période de l'horloge (`interval`) | 100 ms | fréquence des réveils `setInterval`              |
+| recouvrement (`overlap`)          | 100 ms | marge d'avance : fenêtre de 200 ms               |
+| `latency` du Cyclist              | 100 ms | avance ajoutée à chaque instant de déclenchement |
+| `minLatency` de l'horloge         | 10 ms  | décalage du premier tick                         |
+
+À chaque tick de l'horloge, `Cyclist` calcule la fin de sa tranche en cycles (`end = begin + duration * cps`), appelle `queryArc(begin, end)`, garde les haps qui ont un onset et les trie par début. Pour chacun, il convertit l'instant musical en seconde absolue à partir d'un repère, puis appelle la sortie avec l'avance de 100 ms.
+
+Version simplifiée du cœur (`packages/core/cyclist.mjs`) :
+
+```javascript
+const haps = pattern
+  .queryArc(begin, end, { _cps: cps })
+  .filter((hap) => hap.hasOnset())
+  .sort((a, b) => a.part.begin.sub(b.part.begin));
+
+for (const hap of haps) {
+  const target =
+    (hap.part.begin - checkpoint.cycles) / cps + checkpoint.seconds;
+  onSchedule(hap, target + latency, cps); // ici latency = 0,1 s
+}
+```
+
+Le repère (`checkpoint`) est une paire `{ cycles, seconds }` : le nombre de cycles et le temps réel au moment où le tempo courant a été fixé. C'est lui qui permet de convertir exactement un instant en cycles vers une seconde, même après plusieurs changements de tempo.
+
+Pourquoi ce détour plutôt qu'un `setTimeout` par note ? Les minuteries JavaScript ne sont pas fiables à la milliseconde, et la boucle d'événements peut être occupée. En planifiant à l'avance, on donne au moteur audio des instants exacts : si le fil principal a 80 ms de retard, la note part quand même à l'heure, car elle a déjà été confiée à Web Audio. Si le retard dépasse l'avance, la requête est abandonnée (`skip query: too late`).
+
+Latence perçue : une modification du code est prise en compte au tick suivant, donc dans la tranche courante (jusqu'à 50 ms), puis l'événement est déclenché avec l'avance de 100 ms. Le manuel en conclut une latence de 50 à 150 ms — suffisant pour jouer, trop pour un instrument précis.
+
+#### Quand le tempo ou le code change
+
+Le tempo est global. `setcpm` appelle `setCps` sur l'ordonnanceur ; si la valeur change, le compteur de tranches est remis à zéro et un nouveau checkpoint est créé au tick suivant : les ticks suivants sont calculés avec le nouveau `cps` sans réinitialiser la phase audio.
+
+Un changement de code est encore plus simple. L'évaluation produit un **nouveau motif**, remplace `scheduler.pattern` et laisse l'horloge tourner. Au tick suivant, `queryArc` porte sur le nouveau motif ; les événements déjà planifiés dans la fenêtre d'avance ne sont pas rappelés, ce qui explique qu'une modification s'entende en quelques dizaines de millisecondes sans coupure. `scheduler.now()` interpole entre deux ticks pour l'affichage et les visuels.
+
+Cas particulier : un hap dont la valeur porte une propriété `cps` (changement de tempo interne au motif) modifie le tempo en plein tick. Comme tous les haps d'une tranche ont été demandés avec l'ancien tempo, `Cyclist` recalcule la fin de la fenêtre avec le nouveau tempo et réinterroge le reste : il interroge plus loin si le motif accélère, et reporte les haps hors fenêtre au tick suivant s'il ralentit.
+
+#### De l'onset au son
+
+La sortie Web Audio est une fonction de trois arguments (simplifiée) :
+
+```javascript
+export const webaudioOutput = (hap, t, cps) => {
+  const hapDuration = hap.duration / cps; // cycles -> secondes
+  return superdough(hap.value, t, hapDuration, cps, hap.whole?.begin.valueOf());
+};
+```
+
+`hap.duration` est exprimé en cycles (et raccourci par `clip` s'il est présent) ; `t` est une date dans l'axe du temps de l'`AudioContext`. `superdough` crée alors les nœuds audio et les programme à cette date. Les haps arrivent dans l'ordre chronologique, exigence de certains contrôles qui dépendent de l'état du graphe audio (`cut`).
+
+Le même mécanisme sert d'autres sorties : MIDI, OSC vers SuperDirt, Csound, MQTT, ou une fonction `onSchedule` personnalisée. Pour l'export WAV, le même motif est interrogé hors ligne dans un `OfflineAudioContext`, par blocs, avec `suspend` pour ne pas construire tout le graphe d'un coup.
+
+#### Une instance ou plusieurs
+
+|           | `Cyclist`                           | `NeoCyclist`                                                                   |
+| --------- | ----------------------------------- | ------------------------------------------------------------------------------ |
+| Usage     | une seule instance Strudel          | plusieurs instances dans le même navigateur                                    |
+| Horloge   | `createClock` dans le fil principal | `SharedWorker` (`clockworker.js`)                                              |
+| Diffusion | directe                             | `BroadcastChannel` `strudeltick`                                               |
+| Dérive    | dépend de l'horloge de la page      | corrigée par un lissage entre l'horloge du worker et celle de l'`AudioContext` |
+
+`NeoCyclist` est choisi quand l'option `sync` est active et que `SharedWorker` existe ; ce n'est pas le cas sur Chrome mobile, qui retombe sur `Cyclist`. Son horloge découpe le temps par tranches de 100 ms. C'est ce mode qui permet à plusieurs onglets ou cadres de même origine de jouer le même motif au même instant.
+
+### Les paquets
+
 Strudel est distribué en paquets npm : `@strudel/core` (le langage et les motifs), `@strudel/repl` (l'éditeur web et son bundle), `@strudel/web` (l'intégration), `@strudel/hydra` (les visuels). Le REPL est donc à la fois un site de référence et une bibliothèque embarquable.
 
 ## Le REPL et l'intégration dans un projet
@@ -147,10 +248,7 @@ Le site [strudel.cc](https://strudel.cc/) est le REPL de référence : éditeur,
 ![Le REPL Strudel servi localement dans le conteneur de l'atelier](../atelier/repl.png)
 
 ```html
-<strudel-editor>
-setcpm(30)
-s("bd*4")
-</strudel-editor>
+<strudel-editor> setcpm(30) s("bd*4") </strudel-editor>
 <script src="strudel-repl.js"></script>
 ```
 
@@ -194,6 +292,9 @@ Pour continuer, ouvrez [strudel.cc](https://strudel.cc/), évaluez `setcpm(30)` 
 - Atelier officiel (Getting Started) : https://strudel.cc/workshop/getting-started/
 - Récapitulatif de l'atelier : https://strudel.cc/workshop/recap/
 - Manuel technique, page REPL : https://strudel.cc/technical-manual/repl/
+- Ordonnanceur (source : `cyclist.mjs`, `zyklus.mjs`, `neocyclist.mjs`, `clockworker.js`) : https://codeberg.org/uzu/strudel/src/branch/main/packages/core
+- Motifs et événements (source : `pattern.mjs`, `hap.mjs`, `timespan.mjs`) : https://codeberg.org/uzu/strudel/src/branch/main/packages/pattern
+- Sortie Web Audio (source) : https://codeberg.org/uzu/strudel/src/branch/main/packages/webaudio/webaudio.mjs
 - Échantillons : https://strudel.cc/learn/samples/
 - FAQ : https://strudel.cc/learn/faq/
 - Utiliser Strudel dans un projet : https://strudel.cc/technical-manual/project-start/
