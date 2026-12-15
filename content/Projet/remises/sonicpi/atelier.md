@@ -1,13 +1,17 @@
 +++
 title = "Atelier"
-weight = 2
+weight = 3
 +++
 
 ## Présentation
 
-Dans cet atelier, vous allez découvrir Sonic Pi en réalisant progressivement votre propre composition musicale.
+Dans cet atelier, vous allez installer Sonic Pi, créer votre première mélodie, puis ouvrir le code source de Sonic Pi pour lui ajouter votre propre commande.
 
-L'objectif n'est pas de reproduire exactement un exemple, mais d'expérimenter les différentes fonctionnalités étudiées dans les notes de cours afin de comprendre comment le code peut être utilisé pour créer et modifier de la musique en temps réel.
+L'atelier se fait en 3 parties :
+
+1. installer Sonic Pi sur son ordinateur ;
+2. créer sa première musique ;
+3. ajouter une fonction au langage Sonic Pi.
 
 Temps estimé : **2 à 3 heures**
 
@@ -17,12 +21,9 @@ Temps estimé : **2 à 3 heures**
 
 - installer et utiliser Sonic Pi ;
 - exécuter un programme musical ;
-- utiliser des notes et des rythmes ;
-- construire une mélodie ;
-- utiliser des boucles et des fonctions ;
-- exécuter plusieurs boucles en parallèle ;
-- appliquer des effets ;
-- modifier une musique en direct grâce au live coding.
+- utiliser des notes, des rythmes, le tempo et des synthés ;
+- cloner et explorer le code source d'un projet open source ;
+- ajouter une nouvelle commande au langage de Sonic Pi et la tester.
 
 <br><br>
 
@@ -99,7 +100,7 @@ Cliquer sur **Run**.
 
 Durée estimée : 45 à 60 minutes
 
-## Objectif
+### Objectif
 
 Créer progressivement une première composition musicale dans Sonic Pi en explorant les notions de notes, de rythme et de synthés.
 
@@ -178,14 +179,33 @@ Sonic Pi contient plusieurs synthés.
 
 Pour chacun :
 
+- ajoutez `use_synth` au début de votre programme, par exemple `use_synth :prophet` ;
 - exécutez votre mélodie ;
-- prenez quelques notes sur le résultat obtenu.
+- décrivez en une phrase le son obtenu.
 
-| Synthé | Description |
-| ------ | ----------- |
-|        |             |
-|        |             |
-|        |             |
+{{% expand title="**Correction**" %}}
+
+Exemples de synthés et de leur son :
+
+| Synthé         | Description                                    |
+| -------------- | ---------------------------------------------- |
+| `:piano`       | ressemble à un vrai piano                      |
+| `:prophet`     | son de synthé sombre et ondulant               |
+| `:tb303`       | basse électronique acide, typique de la techno |
+| `:pluck`       | corde pincée, comme une guitare ou une harpe   |
+| `:pretty_bell` | petite cloche claire                           |
+
+```ruby
+use_synth :pluck
+
+play 60
+sleep 0.5
+play 64
+sleep 0.5
+play 67
+```
+
+{{% /expand %}}
 
 ### Validation
 
@@ -197,36 +217,30 @@ Vérifiez que :
 - aucune erreur n'apparaît dans le journal d'exécution ;
 - la mélodie contient plusieurs notes distinctes.
 
-# Partie 3 - Ajouter une fonction au langage Sonic Pi
+<br><br>
+
+## Partie 3 - Ajouter une fonction au langage Sonic Pi
 
 Durée estimée : 60 à 90 minutes
 
-<br><br>
+### Objectif
 
-## Objectif
-
-Dans cette partie, vous allez découvrir comment contribuer à un projet open source existant.
+Sonic Pi est un projet open source : tout le monde peut lire son code et le modifier.
 
 Vous allez récupérer le code source de Sonic Pi, explorer son organisation, étudier une fonction existante, puis **ajouter votre propre commande** au langage : `rythme`, qui joue un motif de batterie écrit sous forme de texte.
 
-À la fin de cet exercice, vous serez capable de :
-
-- cloner un projet GitHub ;
-- explorer une base de code existante ;
-- identifier les composantes principales d'une application ;
-- lire et imiter du code écrit par d'autres développeurs ;
-- ajouter une fonctionnalité à une application open source ;
-- tester votre fonctionnalité.
-
-<br><br>
+Le langage de Sonic Pi est écrit en **Ruby**, un langage qui n'est pas compilé. Les fichiers `.rb` sont livrés tels quels avec le logiciel : il suffit de modifier un fichier et de redémarrer Sonic Pi, **sans rien recompiler**.
 
 ### Étape 1 - Cloner le dépôt Sonic Pi
 
 Ouvrez un terminal et exécutez :
 
 ```bash
-git clone https://github.com/sonic-pi-net/sonic-pi.git
+git clone --depth 1 --branch v5.0.0 https://github.com/sonic-pi-net/sonic-pi.git
 ```
+
+- `--branch v5.0.0` récupère la même version que celle installée à la partie 1 ;
+- `--depth 1` télécharge seulement cette version, sans tout l'historique : c'est beaucoup plus rapide.
 
 Déplacez-vous ensuite dans le répertoire du projet, puis ouvrez-le dans Visual Studio Code :
 
@@ -234,8 +248,6 @@ Déplacez-vous ensuite dans le répertoire du projet, puis ouvrez-le dans Visual
 cd sonic-pi
 code .
 ```
-
-<br><br>
 
 ### Étape 2 - Explorer le projet
 
@@ -248,9 +260,16 @@ Répondez aux questions suivantes :
 3. Quels fichiers semblent servir à compiler ou démarrer l'application ?
 4. Quels langages de programmation reconnaissez-vous dans le projet ?
 
-<br><br>
+{{% expand title="**Correction**" %}}
 
-## Étape 3 - Étudier une fonction existante
+1. Interface graphique : `app/gui` (C++ avec Qt). La modifier demande de recompiler tout le logiciel.
+2. Serveur : `app/server` (dossiers `ruby` et `native`).
+3. Les scripts à la racine de `app` : `.bat` pour Windows (`win-build-all.bat`...) et `.sh` pour Linux, macOS et Raspberry Pi (`linux-build-all.sh`, `mac-build-all.sh`...).
+4. C++, Ruby, scripts shell et batch.
+
+{{% /expand %}}
+
+### Étape 3 - Étudier une fonction existante
 
 Les commandes que vous utilisez dans Sonic Pi (`play`, `sleep`, `sample`, `use_bpm`...) sont des fonctions écrites en Ruby.
 
@@ -270,30 +289,40 @@ Observez ensuite la fonction `play_pattern` et répondez aux questions suivantes
 
 1. Comment une fonction commence-t-elle et se termine-t-elle en Ruby ?
 2. Quels paramètres la fonction reçoit-elle ?
-3. Quelles commandes Sonic Pi que vous connaissez déjà sont utilisées à l'intérieur ?
+3. Quelle fonction est appelée à l'intérieur ?
 4. À quoi semble servir le bloc `doc name: ...` placé juste après la fonction ?
-
-### Étape 4 - Comprendre le fonctionnement du bouton Run
 
 L'objectif n'est pas de tout comprendre, mais de vous familiariser avec une base de code réelle.
 
-<br><br>
+{{% expand title="**Correction**" %}}
 
-## Étape 4 - Trouver la version installée de Sonic Pi
+- Fichier : `sound.rb`
+- Emplacement : `app/server/ruby/lib/sonicpi/lang/`
+- Langage : Ruby
 
-Ruby n'est pas un langage compilé : les fichiers `.rb` du dépôt sont livrés tels quels avec Sonic Pi.
+```ruby
+def play_pattern(notes, *args)
+  play_pattern_timed(notes, 1, *args)
+end
+```
 
-Vous pouvez donc modifier directement le fichier dans votre installation, sans recompiler l'application.
+1. Une fonction commence par `def nom(paramètres)` et se termine par `end`.
+2. `notes` (la liste de notes) et `*args` (les options facultatives, comme `amp:`).
+3. `play_pattern_timed`, avec une durée de `1` temps pour chaque note.
+4. Le bloc `doc` décrit la fonction pour le panneau d'aide de Sonic Pi.
+
+{{% /expand %}}
+
+### Étape 4 - Trouver la version installée de Sonic Pi
+
+Le Sonic Pi installé sur votre ordinateur contient son propre fichier `sound.rb`. C'est lui qu'il faut modifier.
 
 1. Fermez Sonic Pi.
 2. Repérez le fichier `sound.rb` dans le dossier d'installation :
    - **Windows** : `C:\Program Files\Sonic Pi\app\server\ruby\lib\sonicpi\lang\sound.rb`
    - **macOS** : dans le dossier Applications, faites un clic droit sur Sonic Pi, puis **Afficher le contenu du paquet**, et cherchez `sound.rb`
 3. **Faites une copie de sauvegarde** du fichier (par exemple `sound.rb.bak`).
-4. Ouvrez le fichier dans Visual Studio Code.
-   Sous Windows, il faudra peut-être lancer Visual Studio Code en tant qu'administrateur pour pouvoir enregistrer.
-
-<br><br>
+4. Ouvrez le fichier dans Visual Studio Code. Sous Windows, il faudra peut-être lancer Visual Studio Code en tant qu'administrateur pour pouvoir enregistrer.
 
 ### Étape 5 - Créer la fonction `rythme`
 
@@ -330,9 +359,20 @@ Indices :
 - `texte.each_char do |c| ... end` permet de parcourir un texte caractère par caractère ;
 - en Ruby, on peut écrire une condition à la fin d'une ligne : `commande if condition`.
 
-<br><br>
+{{% expand title="**Correction**" %}}
 
-## Étape 6 - Personnaliser la fonctionnalité
+```ruby
+def rythme(motif, son = :bd_haus)
+  motif.each_char do |c|
+    sample son if c == "x"
+    sleep 0.25
+  end
+end
+```
+
+{{% /expand %}}
+
+### Étape 6 - Ajouter un accent
 
 Améliorez votre fonction en ajoutant un accent :
 
@@ -345,9 +385,21 @@ Exemple :
 rythme "X---x---X---x---"
 ```
 
-<br><br>
+{{% expand title="**Correction**" %}}
 
-## Étape 7 - Tester la modification
+```ruby
+def rythme(motif, son = :bd_haus)
+  motif.each_char do |c|
+    sample son if c == "x"
+    sample son, amp: 2 if c == "X"
+    sleep 0.25
+  end
+end
+```
+
+{{% /expand %}}
+
+### Étape 7 - Tester la modification
 
 1. Enregistrez `sound.rb`.
 2. Redémarrez Sonic Pi : le fichier est lu au démarrage, cliquer sur **Run** ne suffit pas.
@@ -378,9 +430,7 @@ Vérifiez que :
 - les coups `X` sont plus forts que les coups `x` ;
 - plusieurs rythmes peuvent jouer en même temps.
 
-<br><br>
-
-## Dépannage
+### Dépannage
 
 | Problème                            | Solution                                                                                             |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -389,57 +439,13 @@ Vérifiez que :
 | Impossible d'enregistrer `sound.rb` | Ouvrez Visual Studio Code en tant qu'administrateur                                                  |
 | Aucun son                           | Vérifiez que le motif contient bien des `x` et que le nom du son commence par `:`                    |
 
-<br><br>
-
 ### Validation
 
 L'activité est réussie lorsque :
 
 - le dépôt est cloné correctement ;
 - la structure du projet a été explorée ;
-- l'étudiant est capable d'expliquer la structure d'une fonction existante ;
+- vous êtes capable d'expliquer la structure d'une fonction existante ;
 - la fonction `rythme` est ajoutée ;
 - l'accent `X` fonctionne ;
 - un rythme à au moins trois couches est joué sans erreur.
-
-<br><br>
-
-### Corrigé
-
-### Étape 2
-
-1. Interface graphique : `app/gui` (C++ avec Qt).
-2. Serveur : `app/server` (dossiers `ruby` et `native`).
-3. Scripts de compilation et de démarrage : les fichiers `.bat` (Windows) et `.sh` (Linux, macOS) à la racine de `app`.
-4. Langages : C++, Ruby, scripts shell et batch, ainsi que d'autres fichiers selon les dossiers explorés.
-
-### Étape 3
-
-- Fichier : `sound.rb`
-- Emplacement : `app/server/ruby/lib/sonicpi/lang/`
-- Langage : Ruby
-- Une fonction commence par `def nom(paramètres)` et se termine par `end`.
-- Le bloc `doc` décrit la fonction pour le panneau d'aide de Sonic Pi.
-
-### Étape 5
-
-```ruby
-def rythme(motif, son = :bd_haus)
-  motif.each_char do |c|
-    sample son if c == "x"
-    sleep 0.25
-  end
-end
-```
-
-### Étape 6
-
-```ruby
-def rythme(motif, son = :bd_haus)
-  motif.each_char do |c|
-    sample son if c == "x"
-    sample son, amp: 2 if c == "X"
-    sleep 0.25
-  end
-end
-```
