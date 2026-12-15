@@ -40,7 +40,7 @@ Cette partie se fait directement dans cette page, sans Docker. Clique sur les é
 
 ## Partie 2 — Studio par sections (30 min)
 
-Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qui s'enchainent en même temps, et à chaque section on peut ajouter ou retirer des instruments. Ici, tu choisis pour chaque section (intro, couplet, refrain, fin) sa durée en **cycles** et les couches qui jouent en meme temps (batterie, basse, accords, mélodie). Le code strudel est intérpreter directement a partir du tableau, comme la batterie de la Partie 1.
+Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qui s'enchaînent en même temps, et à chaque section on peut ajouter ou retirer des instruments. Ici, tu choisis pour chaque section (intro, couplet, refrain, fin) sa durée en **cycles** et les couches qui jouent en même temps (batterie, basse, accords, mélodie). Le code strudel est interprété directement à partir du tableau, comme la batterie de la Partie 1.
 
 {{< labo-studio >}}
 
@@ -57,7 +57,7 @@ Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qu
 > [!info] Pourquoi tout sonne bien ensemble
 > Les quatre couches ont le même tempo, la même gamme (do mineur) et les mêmes accords. On peut donc les mélanger comme on veut sans fausse note.
 
->
+> [!warning] Deux musiques en même temps
 > Si tu entends deux musiques en même temps, clique sur **Arrêter** dans la Partie 1 : chaque partie a son propre lecteur.
 
 ## Partie 3 — Le studio multipiste (40 min)
