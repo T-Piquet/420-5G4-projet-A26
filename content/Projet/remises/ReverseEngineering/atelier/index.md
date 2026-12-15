@@ -5,6 +5,8 @@ weight = 3
 
 ## Une introduction pratique au Reverse Engineering logiciel
 
+> **Avertissement.** Ce guide est écrit pour **Linux**. Les commandes (`gcc`, `file`, `strings`) et le format du programme (ELF) sont propres à ce système. Sur Windows ou macOS, il faudra adapter ces étapes (ou utiliser une machine virtuelle Linux).
+
 ### Mise en situation
 Afin de vous introduire de manière pratique au Reverse Engineering, nous allons "hack" une petite console de gestion. Elle affiche un menu de trois options (« Statut du système », « Aide » et « Quitter »), mais le programme cache un **mode administrateur** qui ne s'active qu'avec un code secret, à entrer **dès le tout début**. Si vous choisissez autre chose en premier, vous êtes enfermé dans le rôle d'utilisateur normal pour le reste de la session.
 
@@ -78,3 +80,48 @@ Vérifiez que le programme fonctionne :
 ```bash
 ./menu
 ```
+
+___
+
+## Étape 1 - Premier contact avec le binaire
+Avant de sortir Ghidra, il est important de tâter le terrain. Pour en savoir davantage sur notre fichier `menu`, nous allons commencer par les outils les plus simples.
+
+### Commande 'file' (qu'est-ce que c'est comme fichier?)
+La commande `file` regarde l'intérieur d'un fichier pour deviner de quel type il s'agit :
+```bash
+file menu
+```
+
+Vous devriez obtenir quelque chose comme :
+```
+menu: ELF 64-bit LSB pie executable, x86-64, ... dynamically linked, ... stripped
+```
+
+Ce que ça nous dit sur notre fichier :
+- **ELF 64-bit** : c'est un exécutable Linux, en 64 bits.
+- **x86-64** : il est fait pour les processeurs Intel/AMD. C'est important, parce que Ghidra a besoin de le savoir pour lire les instructions.
+- **stripped** : les noms de fonctions et de variables ont été retirés à la compilation (c'est notre option `-s`). On ne verra donc pas de noms parlants dans Ghidra, seulement des noms génériques basés sur l'adresse (du genre `FUN_001011a9`).
+
+### Commande 'strings' (Y a-t-il du texte lisible?)
+La commande `strings` affiche toutes les suites de caractères lisibles qui se trouvent dans un binaire. C'est rapide, et ça donne souvent des indices.
+```bash
+strings menu
+```
+
+À travers le bruit de la sortie, on peut y reconnaitre des morceaux familiers :
+```
+1) Statut  2) Aide  0) Quitter
+Mode administrateur active!
+Statut : tout fonctionne normalement.
+Aide : choisissez une option du menu.
+Panneau admin : acces total au systeme.
+Option inconnue.
+Au revoir.
+```
+
+Ce sont les chaines de caractères de notre programme. Déjà, il est possible d'inférer plusieurs détails concernant notre application:
+- Un "**Mode administrateur**" permettant potentiellement d'accéder à un "**Panneau admin**".
+- Le programme traite des options. Certaines peuvent être invalides, d'où le message "**Option inconnue**".
+
+*Et...*
+- Notre **code secret** ne fait pas partie des chaines de caractères. 
