@@ -178,3 +178,18 @@ Avant de commencer à importer le nécessaire, il faut créer un projet:
 
 Le fichier `menu` devrait maintenant apparaître dans votre projet.
 
+### 4. Lancer l'analyse
+1. Double-cliquez sur `menu` dans le gestionnaire de projet. Ça ouvre le **CodeBrowser**, la fenêtre principale de Ghidra.
+2. Ghidra demande s'il doit analyser le fichier maintenant. Répondez **Yes**.
+3. Une fenêtre d'options s'ouvre. Gardez les options par défaut et cliquez sur **Analyze**.
+
+![Fenêtre d'analyse](./ghidra_analyse.png)
+
+Le processus peut prendre quelques temps. Pendant l'analyse, Ghidra retrouve les fonctions, les chaînes de caractères et les liens entre les deux.
+
+### 5. Un coup d'oeil à la fenêtre
+![Survol du Code Browser](./ghidra_code_browser.png)
+À travers la panoplie de panneaux présentés par le CodeBrowser, nous allons nous concentrer sur ces trois :
+- **Listing** (au centre) : les instructions en assembleur, ligne par ligne.
+- **Decompile** (à droite) : le pseudo-code C, c'est la partie la plus utile pour nous.
+- **Symbol Tree** (à gauche) : la liste des fonctions, des chaînes et des autres éléments trouvés.
