@@ -273,10 +273,6 @@ Observez ensuite la fonction `play_pattern` et répondez aux questions suivantes
 3. Quelles commandes Sonic Pi que vous connaissez déjà sont utilisées à l'intérieur ?
 4. À quoi semble servir le bloc `doc name: ...` placé juste après la fonction ?
 
-### Étape 4 - Comprendre le fonctionnement du bouton Run
-
-L'objectif n'est pas de tout comprendre, mais de vous familiariser avec une base de code réelle.
-
 <br><br>
 
 ## Étape 4 - Trouver la version installée de Sonic Pi
