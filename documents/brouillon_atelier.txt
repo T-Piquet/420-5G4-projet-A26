@@ -116,8 +116,10 @@ Avancer de 16 octets revient à sauter de 4 mots à chaque itération (on lit le
 ignore les 3 autres et saute directement au paquet suivant au tour d'après. 
 Le cache ne peut jamais réutiliser les données voisines chargées (0 % de localité spatiale), 
 et transfère $64 \times 16 = 1\,024\text{ octets}$ depuis la RAM pour n'en utiliser que $256\text{ octets}$.
-Pour le CPI, le résultat est le même pour les deux tests, car sur le simulateur Ripes, les statistiques du cache n'influent pas sur celles du proccesseur. 
-Le CPi est donc irrévélant pour cet exercice.
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur Cycles (590 dans les deux cas). Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+Test A : $590 + (16 \times 50) = \mathbf{1\,390\text{ cycles}}$.
+Test B : $590 + (64 \times 50) = \mathbf{3\,790\text{ cycles}}$.
+Gain : Le Test A économise $2\,400\text{ cycles}$ (soit une exécution 2,7 fois plus rapide) uniquement grâce à un parcours contigu en mémoire.
 
 Exercice 2 : Localité temporelle, conflits d'index (Sets) et associativité (Ways)
 Objectif
@@ -200,6 +202,10 @@ Voici le déroulement exact des 100 lectures :
 Tour 1 — Lecture de varA : Elle n'est pas encore dans le cache $\rightarrow$ Miss #1. Elle s'installe dans l'emplacement 1 (Way 0) de Index 0.
 Tour 1 — Lecture de varB : Elle n'est pas encore dans le cache $\rightarrow$ Miss #2. Comme Index 0 possède maintenant 2 emplacements, varB s'installe dans l'emplacement 2 (Way 1) de Index 0 sans effacer varA.
 Tours 2 à 50 (les 98 lectures suivantes) : varA et varB sont toutes les deux présentes en même temps dans Index 0. Chaque lecture est un Hit ($\frac{98}{100} = 98\,\%$).
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur Cycles (466 dans les deux cas). Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+Test A (Ways = 1 — 100 Misses) : $466 + (100 \times 50) = \mathbf{5\,466\text{ cycles}}$ ($\text{CPI}_{\text{effectif}} = \frac{5\,466}{310} \approx \mathbf{17.63}$).
+Test B (Ways = 2 — 2 Misses) : $466 + (2 \times 50) = \mathbf{566\text{ cycles}}$ ($\text{CPI}_{\text{effectif}} = \frac{566}{310} \approx \mathbf{1.83}$).
+Gain : Le Test B économise $4\,900\text{ cycles}$ (soit une exécution 9,7 fois plus rapide) uniquement grâce à l'ajout d'une deuxième voie par ensemble pour éviter les conflits d'index.
 
 Exercice 3 : Politiques d'écriture
 
