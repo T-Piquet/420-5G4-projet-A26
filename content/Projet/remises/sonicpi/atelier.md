@@ -315,14 +315,14 @@ end
 
 ### Étape 4 - Trouver la version installée de Sonic Pi
 
-Le Sonic Pi installé sur votre ordinateur contient son propre fichier `sound.rb`. C'est lui qu'il faut modifier.
+Attention : le dépôt cloné à l'étape 1 sert seulement à **lire** le code. Sonic Pi ne l'utilise pas. Le logiciel installé à la partie 1 lit **son propre** fichier `sound.rb`, dans son dossier d'installation : c'est **ce fichier-là** qu'il faut modifier.
 
 1. Fermez Sonic Pi.
 2. Repérez le fichier `sound.rb` dans le dossier d'installation :
    - **Windows** : `C:\Program Files\Sonic Pi\app\server\ruby\lib\sonicpi\lang\sound.rb`
    - **macOS** : dans le dossier Applications, faites un clic droit sur Sonic Pi, puis **Afficher le contenu du paquet**, et cherchez `sound.rb`
-3. **Faites une copie de sauvegarde** du fichier (par exemple `sound.rb.bak`).
-4. Ouvrez le fichier dans Visual Studio Code. Sous Windows, il faudra peut-être lancer Visual Studio Code en tant qu'administrateur pour pouvoir enregistrer.
+3. **Faites une copie de sauvegarde** de ce fichier, nommée `sound.rb.bak`, dans le même dossier. Cette copie ne sert qu'en cas de problème : **ne la modifiez pas**, Sonic Pi ne la lit pas.
+4. Ouvrez le fichier **original** `sound.rb` (pas la copie `.bak`) dans Visual Studio Code. Sous Windows, il faudra peut-être lancer Visual Studio Code en tant qu'administrateur pour pouvoir enregistrer.
 
 ### Étape 5 - Créer la fonction `rythme`
 
@@ -351,7 +351,7 @@ Contraintes :
 - elle joue le son (`sample`) seulement quand le caractère est `x` ;
 - elle attend `0.25` après chaque caractère.
 
-Ajoutez votre fonction dans `sound.rb`, juste après la fonction `play_pattern_timed` et son bloc `doc`.
+Ajoutez votre fonction dans le `sound.rb` **du dossier d'installation** ouvert à l'étape 4 (pas dans le dépôt cloné ni dans la copie `.bak`), juste après la fonction `play_pattern_timed` et son bloc `doc`.
 
 Indices :
 
@@ -401,22 +401,25 @@ end
 
 ### Étape 7 - Tester la modification
 
-1. Enregistrez `sound.rb`.
+1. Enregistrez `sound.rb` (celui du dossier d'installation).
 2. Redémarrez Sonic Pi : le fichier est lu au démarrage, cliquer sur **Run** ne suffit pas.
 3. Exécutez le programme suivant :
 
 ```ruby
 use_bpm 120
 
-live_loop :grosse_caisse do
+# Le « boum » grave (grosse caisse)
+live_loop :batterie do
   rythme "X---x---X---x---"
 end
 
-live_loop :caisse_claire do
+# Le « tchak » sec (caisse claire)
+live_loop :caisse do
   rythme "----x-------x---", :drum_snare_hard
 end
 
-live_loop :charleston do
+# Le « tss » léger (petite cymbale)
+live_loop :cymbale do
   rythme "x-x-x-x-x-x-x-x-", :drum_cymbal_closed
 end
 ```
@@ -430,12 +433,47 @@ Vérifiez que :
 - les coups `X` sont plus forts que les coups `x` ;
 - plusieurs rythmes peuvent jouer en même temps.
 
+### Étape 8 - Proposer la modification avec Git
+
+Modifier le fichier installé permet de tester rapidement. Mais pour partager une nouvelle fonctionnalité avec les développeurs de Sonic Pi, on la code dans le **dépôt cloné**, avec Git.
+
+1. Dans le dépôt cloné à l'étape 1, ouvrez `app/server/ruby/lib/sonicpi/lang/sound.rb`.
+2. Copiez-y votre fonction `rythme`, au même endroit que dans le fichier installé.
+3. Dans un terminal, à la racine du dépôt, exécutez :
+
+```bash
+git diff
+```
+
+Git affiche votre modification : les lignes ajoutées commencent par un `+`.
+
+C'est exactement ce qu'on enverrait aux développeurs de Sonic Pi dans une **pull request** pour proposer d'ajouter la commande au logiciel officiel.
+
+{{% expand title="**Correction**" %}}
+
+Extrait de ce que Git affiche :
+
+```text
+diff --git a/app/server/ruby/lib/sonicpi/lang/sound.rb b/app/server/ruby/lib/sonicpi/lang/sound.rb
++      def rythme(motif, son = :bd_haus)
++        motif.each_char do |c|
++          sample son if c == "x"
++          sample son, amp: 2 if c == "X"
++          sleep 0.25
++        end
++      end
+```
+
+Le dépôt cloné sert donc deux fois : au début pour **explorer** le code, et à la fin pour **proposer** la modification.
+
+{{% /expand %}}
+
 ### Dépannage
 
 | Problème                            | Solution                                                                                             |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Sonic Pi ne démarre plus            | Une erreur de syntaxe Ruby s'est glissée. Restaurez la copie de sauvegarde, puis corrigez votre code |
-| `undefined method 'rythme'`         | Sonic Pi n'a pas été redémarré, ou la fonction n'a pas été ajoutée dans le bon fichier               |
+| `undefined method 'rythme'`         | Sonic Pi n'a pas été redémarré, ou la fonction a été ajoutée dans le dépôt cloné ou dans la copie `.bak` au lieu du `sound.rb` du dossier d'installation |
 | Impossible d'enregistrer `sound.rb` | Ouvrez Visual Studio Code en tant qu'administrateur                                                  |
 | Aucun son                           | Vérifiez que le motif contient bien des `x` et que le nom du son commence par `:`                    |
 
@@ -448,4 +486,5 @@ L'activité est réussie lorsque :
 - vous êtes capable d'expliquer la structure d'une fonction existante ;
 - la fonction `rythme` est ajoutée ;
 - l'accent `X` fonctionne ;
-- un rythme à au moins trois couches est joué sans erreur.
+- un rythme à au moins trois couches est joué sans erreur ;
+- `git diff` affiche la fonction ajoutée dans le dépôt cloné.
