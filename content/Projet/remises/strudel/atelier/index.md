@@ -37,3 +37,55 @@ Cette partie se fait directement dans cette page, sans Docker. Clique sur les é
 
 > [!tip] Ce que tu viens d'écrire
 > `s` choisit un son par son nom (`bd`, `sd`, `hh`, `cp`, `rim`, `oh`, `rd`, `cr`). `bank` choisit une machine à rythmes complète, `n` sélectionne un échantillon dans une série. Le nombre après `:` fait la même chose dans la chaîne, par exemple `hh:2`.
+
+## Partie 2 — Studio par sections (30 min)
+
+Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qui s'enchainent en même temps, et à chaque section on peut ajouter ou retirer des instruments. Ici, tu choisis pour chaque section (intro, couplet, refrain, fin) sa durée en **cycles** et les couches qui jouent en meme temps (batterie, basse, accords, mélodie). Le code strudel est intérpreter directement a partir du tableau, comme la batterie de la Partie 1.
+
+{{< labo-studio >}}
+
+1. Clique sur **Écouter**. Le morceau dure 12 cycles (24 secondes), puis il recommence. Écoute les couches arriver une à une.
+2. Regarde le code. Les `const` sont les couches, `stack(...)` en joue plusieurs en même temps et `arrange` enchaîne les sections `[cycles, motif]`.
+3. Pendant que ça joue, coche la basse dans l'intro. Le son change sans arrêter la musique.
+4. Fais durer le refrain 8 cycles, puis 2 cycles. Quand est-ce que tu entends les quatre accords ?
+5. Décoche toutes les couches de la fin : la section devient `silence`.
+6. Défi : fais un morceau où la mélodie arrive seulement à la fin, et où l'intro n'a que les accords.
+
+> [!tip] Chaque section repart du début
+> Les accords sont écrits `<[c3,eb3,g3] [ab2,c3,eb3] [eb3,g3,bb3] [bb2,d3,f3]>` : un accord par cycle (Do mineur, La♭, Mi♭, Si♭). À chaque section, la suite repart du premier accord. Une section de 4 cycles joue les quatre accords, une section de 2 cycles s'arrête après Do mineur et La♭.
+
+> [!info] Pourquoi tout sonne bien ensemble
+> Les quatre couches ont le même tempo, la même gamme (do mineur) et les mêmes accords. On peut donc les mélanger comme on veut sans fausse note.
+
+>
+> Si tu entends deux musiques en même temps, clique sur **Arrêter** dans la Partie 1 : chaque partie a son propre lecteur.
+
+## Partie 3 — Le studio multipiste (40 min)
+
+Ici, tu travailles comme dans un vrai logiciel de musique (un DAW). Chaque instrument a sa **piste**, et chaque piste a quatre **motifs** : A, B, C et D. Tu dessines un motif dans la grille, puis tu changes de motif en appuyant sur sa lettre. Le code Strudel est écrit en dessous, tu peux le lire quand tu veux.
+
+> [!info] Vocabulaire
+> - **Piste** : un instrument (batterie, basse, accords ou mélodie) avec son volume, son filtre et sa réverbe.
+> - **Motif** : ce que la piste joue sur une mesure de 16 pas. La lettre allumée est celle qui joue.
+> - **Mesure** : un cycle Strudel. À 120 BPM, ça dure 2 secondes et ça se répète en boucle.
+
+{{< labo-daw >}}
+
+1. Clique sur **Écouter**. Le morceau d'exemple joue en boucle. La case entourée dans la grille suit le rythme.
+2. Appuie sur **B** pour les accords (bouton ou touche du clavier). Le motif change tout de suite, sans arrêter la musique. Fais pareil avec la basse et la mélodie, puis reviens sur **A**.
+3. Clique sur le nom d'une piste pour voir sa grille. Clique ou glisse sur la grille pour ajouter ou retirer des notes pendant que ça joue.
+4. Change l'instrument de la mélodie (Triangle, Scie, Carré…) et le volume de chaque piste.
+5. Clique sur **M** (muet) pour la batterie, puis sur **S** (solo) pour les accords. Regarde ce qui change dans le code.
+6. Le motif D de la batterie est vide. Dessine un break (par exemple juste la grosse caisse), puis passe de **B** à **D** pendant que ça joue.
+7. Ouvre **Réglages du son** pour les accords. Mets la durée des notes à 16 pas et retire les trois derniers accords du motif A : Do mineur devient une nappe qui dure toute la mesure.
+8. Lis le code. Chaque piste tient sur une ligne : retrouve `stack(...)`, `n(...).scale(...)` et les effets `.bank(...)`, `.lpf(...)`, `.gain(...)`.
+9. Défi : clique sur **Tout effacer**, fais une boucle avec les quatre pistes, puis écris un deuxième motif (B) pour chaque piste. Passe de l'un à l'autre en direct.
+
+> [!tip] Durée des notes
+> `.clip(n)` multiplie la durée des notes. Avec 1 pas, la note est très courte. Avec 16 pas, elle dure toute la mesure. C'est ce qui change une basse sèche en nappe d'accords.
+
+> [!tip] Gagner du temps
+> Glisse sur plusieurs cases pour les poser d'un coup (si la première est déjà allumée, tu les retires). **Copier vers** copie le motif dans le suivant pour faire une variante. La barre d'espace lance et arrête la lecture.
+
+> [!warning] Le studio réécrit le code
+> Comme avant, chaque changement réécrit tout le code. Si tu modifies le code à la main, tu le perds au changement suivant. Quand tu cliques sur **Écouter**, le studio arrête les autres lecteurs de la page.
