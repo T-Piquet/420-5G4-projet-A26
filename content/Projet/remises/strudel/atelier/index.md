@@ -13,7 +13,7 @@ weight = 3
 - construire un morceau à plusieurs couches avec une structure de huit cycles ;
 - expliquer ce qui se passe entre l'appui sur `Ctrl` + `Entrée` et le son qui sort des haut-parleurs.
 
-## Partie 1 — La batterie interactive (15 min)
+## Partie 1 — La batterie interactive (30 min)
 
 Cette partie se fait directement dans cette page, sans Docker. Clique sur les éléments de la batterie pour construire une séquence : le code s'écrit sous l'image et se joue avec le bouton **Écouter**. Le REPL reste modifiable comme n'importe quel éditeur Strudel.
 
@@ -38,7 +38,7 @@ Cette partie se fait directement dans cette page, sans Docker. Clique sur les é
 > [!tip] Ce que tu viens d'écrire
 > `s` choisit un son par son nom (`bd`, `sd`, `hh`, `cp`, `rim`, `oh`, `rd`, `cr`). `bank` choisit une machine à rythmes complète, `n` sélectionne un échantillon dans une série. Le nombre après `:` fait la même chose dans la chaîne, par exemple `hh:2`.
 
-## Partie 2 — Studio par sections (30 min)
+## Partie 2 — Studio par sections (40 min)
 
 Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qui s'enchainent en même temps, et à chaque section on peut ajouter ou retirer des instruments. Ici, tu choisis pour chaque section (intro, couplet, refrain, fin) sa durée en **cycles** et les couches qui jouent en meme temps (batterie, basse, accords, mélodie). Le code strudel est intérpreter directement a partir du tableau, comme la batterie de la Partie 1.
 
@@ -57,14 +57,14 @@ Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qu
 > [!info] Pourquoi tout sonne bien ensemble
 > Les quatre couches ont le même tempo, la même gamme (do mineur) et les mêmes accords. On peut donc les mélanger comme on veut sans fausse note.
 
->
 > Si tu entends deux musiques en même temps, clique sur **Arrêter** dans la Partie 1 : chaque partie a son propre lecteur.
 
-## Partie 3 — Le studio multipiste (40 min)
+## Partie 3 — Le studio multipiste (50 min)
 
 Ici, tu travailles comme dans un vrai logiciel de musique (un DAW). Chaque instrument a sa **piste**, et chaque piste a quatre **motifs** : A, B, C et D. Tu dessines un motif dans la grille, puis tu changes de motif en appuyant sur sa lettre. Le code Strudel est écrit en dessous, tu peux le lire quand tu veux.
 
 > [!info] Vocabulaire
+>
 > - **Piste** : un instrument (batterie, basse, accords ou mélodie) avec son volume, son filtre et sa réverbe.
 > - **Motif** : ce que la piste joue sur une mesure de 16 pas. La lettre allumée est celle qui joue.
 > - **Mesure** : un cycle Strudel. À 120 BPM, ça dure 2 secondes et ça se répète en boucle.
