@@ -60,7 +60,7 @@ int main(void)
 }
 ```
 
-{{% expand title="(divulgâchis) Explication du programme (révèle la réponse)" %}}
+{{% expand title="(Divulgâchis - révèle la réponse) Explication du programme" %}}
 Le programme affiche un menu et lit les choix de l'utilisateur dans une boucle. Il garde en mémoire une variable `type_utilisateur`. Un type `0` désigne un utilisateur standard et `1`, un utilisateur administrateur.
 
 Cependant, il y a un piège. L'application comporte un code secret et le **tout premier choix** décide du rôle pour le reste de la session. 
@@ -124,4 +124,57 @@ Ce sont les chaines de caractères de notre programme. Déjà, il est possible d
 - Le programme traite des options. Certaines peuvent être invalides, d'où le message "**Option inconnue**".
 
 *Et...*
-- Notre **code secret** ne fait pas partie des chaines de caractères. 
+- Notre **code secret** ne fait pas partie des chaines de caractères.
+
+Il est temps de passer à l'étape suivante, car `strings` ne nous dira jamais *comment* le programme prend ses décisions. Pour ça, il nous faut lire sa logique.
+
+___
+
+## Étape 2 - Ghidra
+Rendu open source en 2019 par la NSA ("National Security Agency" au États-Unis), Ghidra est un outil de reverse engineering gratuit et open source. Il est capable de:
+1. **Désassembler** un programme (transformer les octets en instructions machine)
+2. **décompiler** (retrouver un pseudo-code C à partir de ces instructions). 
+
+Ce guide a été écrit avec la version `12.2` de Ghidra. L'interface pourrait légèrement varier si vous utiliser une version utltérieure, mais la méthode présentée reste la même.
+
+### 0. Installation
+L'installation de Ghidra peut être faite à partir du gestionnaire de paquet de votre distribution. (ex: `apt` pour Ubuntu, `pacman` pour Arch, etc..)
+
+La page [Github](https://github.com/NationalSecurityAgency/ghidra#install) du projet offre également une façon d'installer le binaire du logiciel directement.
+
+### 1. Lancer Ghidra
+Selon votre installation, lancez Ghidra:
+```bash
+./ghidraRun
+```
+Ou...
+```bash
+ghidra
+```
+
+La première fois, Ghidra affiche une licence à accepter. Ensuite, vous devriez voir une page vide comme ci:
+![Ghidra Début](./ghidra_debut.png)
+
+### 2. Créer un projet
+Avant de commencer à importer le nécessaire, il faut créer un projet:
+1. Menu **File > New Project...**
+2. Choisissez **Non-Shared Project**, puis **Next**.
+3. Choisissez un dossier et donnez un nom au projet (par exemple `atelier_re`), puis **Finish**.
+
+{{% expand title="Étapes" %}}
+1. Selectionner le type de notre projet:
+![Sélection du type de projet](./ghidra_creation_projet_1.png)
+
+2. Choisir un répertoire: 
+![Choix du répertoire du projet](./ghidra_creation_projet_2.png)
+{{% /expand %}}
+
+### 3. Importer le fichier `menu`
+1. Menu **File > Import File...**
+2. Sélectionnez le fichier `menu` (le binaire compilé, pas `menu.c`!).
+3. Ghidra détecte tout seul le **format** (ELF) et l'**architecture** (x86, 64 bits). C'est similaire à ce qu'on avait vu avec la commande `file`. Ne rien changer et cliquer sur **OK**.
+4. Une fenêtre de résumé (*Import Results Summary*) s'affiche. Cliquez sur **OK**.
+![Résultats de l'import du menu](./ghidra_import_menu.png)
+
+Le fichier `menu` devrait maintenant apparaître dans votre projet.
+
