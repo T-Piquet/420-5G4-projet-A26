@@ -1,0 +1,186 @@
+<link rel="stylesheet" href="{{ "css/labo-studio.css" | relURL }}">
+
+<div id="labo-studio" class="labo-studio">
+  <table>
+    <thead>
+      <tr><th></th><th>Intro</th><th>Couplet</th><th>Refrain</th><th>Fin</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cycles</td>
+        <td><input type="number" data-cycles="0" min="1" max="16" value="2" aria-label="Cycles de l'intro"></td>
+        <td><input type="number" data-cycles="1" min="1" max="16" value="4" aria-label="Cycles du couplet"></td>
+        <td><input type="number" data-cycles="2" min="1" max="16" value="4" aria-label="Cycles du refrain"></td>
+        <td><input type="number" data-cycles="3" min="1" max="16" value="2" aria-label="Cycles de la fin"></td>
+      </tr>
+      <tr>
+        <td>Batterie</td>
+        <td><input type="checkbox" data-couche="drums" data-section="0" checked aria-label="Batterie, intro"></td>
+        <td><input type="checkbox" data-couche="drums" data-section="1" checked aria-label="Batterie, couplet"></td>
+        <td><input type="checkbox" data-couche="drums" data-section="2" checked aria-label="Batterie, refrain"></td>
+        <td><input type="checkbox" data-couche="drums" data-section="3" aria-label="Batterie, fin"></td>
+      </tr>
+      <tr>
+        <td>Basse</td>
+        <td><input type="checkbox" data-couche="bass" data-section="0" aria-label="Basse, intro"></td>
+        <td><input type="checkbox" data-couche="bass" data-section="1" checked aria-label="Basse, couplet"></td>
+        <td><input type="checkbox" data-couche="bass" data-section="2" checked aria-label="Basse, refrain"></td>
+        <td><input type="checkbox" data-couche="bass" data-section="3" aria-label="Basse, fin"></td>
+      </tr>
+      <tr>
+        <td>Accords</td>
+        <td><input type="checkbox" data-couche="chords" data-section="0" aria-label="Accords, intro"></td>
+        <td><input type="checkbox" data-couche="chords" data-section="1" aria-label="Accords, couplet"></td>
+        <td><input type="checkbox" data-couche="chords" data-section="2" checked aria-label="Accords, refrain"></td>
+        <td><input type="checkbox" data-couche="chords" data-section="3" checked aria-label="Accords, fin"></td>
+      </tr>
+      <tr>
+        <td>Mélodie</td>
+        <td><input type="checkbox" data-couche="melody" data-section="0" aria-label="Mélodie, intro"></td>
+        <td><input type="checkbox" data-couche="melody" data-section="1" aria-label="Mélodie, couplet"></td>
+        <td><input type="checkbox" data-couche="melody" data-section="2" checked aria-label="Mélodie, refrain"></td>
+        <td><input type="checkbox" data-couche="melody" data-section="3" aria-label="Mélodie, fin"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="labo-studio__controls">
+    <button type="button" data-role="play">▶ Écouter</button>
+    <button type="button" data-role="stop">■ Arrêter</button>
+    <span data-role="status">Chargement du REPL…</span>
+  </div>
+
+  <div class="labo-studio__repl">
+    <strudel-editor>
+      <!--
+setcpm(30)
+
+const drums  = s("bd*4, ~ sd ~ sd, hh*8").bank("RolandTR909")
+const bass   = note("<c2 ab1 eb2 bb1>").struct("x*4").s("sawtooth").lpf(500)
+const chords = note("<[c3,eb3,g3] [ab2,c3,eb3] [eb3,g3,bb3] [bb2,d3,f3]>").s("sawtooth").lpf(900).gain(.4)
+const melody = n("0 2 4 5 7 4 2 0").scale("C4:minor:pentatonic").s("triangle")
+
+$: arrange(
+  [2, stack(drums)],
+  [4, stack(drums, bass)],
+  [4, stack(drums, bass, chords, melody)],
+  [2, stack(chords)]
+)
+-->
+    </strudel-editor>
+  </div>
+</div>
+
+<script>
+  // Load le repl strudel
+  if (!customElements.get('strudel-editor')) {
+    var strudelScript = document.createElement('script');
+    strudelScript.src = 'https://unpkg.com/@strudel/repl@1.4.0/dist/index.js';
+    document.head.appendChild(strudelScript);
+  }
+</script>
+<script>
+  (function () {
+    const racine = document.getElementById('labo-studio');
+    if (!racine) return;
+
+    // layers (do mineur)
+    const NOMS_DES_COUCHES = ['drums', 'bass', 'chords', 'melody'];
+    const CODE_DES_COUCHES = {
+      drums: 's("bd*4, ~ sd ~ sd, hh*8").bank("RolandTR909")',
+      bass: 'note("<c2 ab1 eb2 bb1>").struct("x*4").s("sawtooth").lpf(500)',
+      chords: 'note("<[c3,eb3,g3] [ab2,c3,eb3] [eb3,g3,bb3] [bb2,d3,f3]>").s("sawtooth").lpf(900).gain(.4)',
+      melody: 'n("0 2 4 5 7 4 2 0").scale("C4:minor:pentatonic").s("triangle")',
+    };
+    const NUMEROS_DES_SECTIONS = [0, 1, 2, 3]; // intro, couplet, refrain, fin
+    const CYCLES_MIN = 1;
+    const CYCLES_MAX = 16;
+
+    const elementRepl = racine.querySelector('strudel-editor');
+    const zoneStatut = racine.querySelector('[data-role="status"]');
+    let enLecture = false;
+
+    const editeurStrudel = () => (elementRepl && elementRepl.editor) || null;
+
+    // Une section = sa duree en cycles + les couches cochees dans le tableau
+    function lireSection(numero) {
+      const saisie = parseInt(racine.querySelector(`[data-cycles="${numero}"]`).value, 10);
+      const cycles = Math.min(CYCLES_MAX, Math.max(CYCLES_MIN, saisie || CYCLES_MIN));
+      const couches = NOMS_DES_COUCHES.filter(
+        (nom) => racine.querySelector(`[data-couche="${nom}"][data-section="${numero}"]`).checked
+      );
+      return { cycles, couches };
+    }
+
+    // [4, stack(drums, bass)]   ou   [4, silence] si aucune couche n'est cochee
+    function codeDeLaSection({ cycles, couches }) {
+      const motif = couches.length ? `stack(${couches.join(', ')})` : 'silence';
+      return `  [${cycles}, ${motif}]`;
+    }
+
+    function construireCode() {
+      const constantes = NOMS_DES_COUCHES.map((nom) => `const ${nom.padEnd(6)} = ${CODE_DES_COUCHES[nom]}`);
+      const sections = NUMEROS_DES_SECTIONS.map(lireSection).map(codeDeLaSection);
+      return ['setcpm(30)', '', ...constantes, '', '$: arrange(', sections.join(',\n'), ')'].join('\n');
+    }
+
+    // Le message a cote des boutons : duree totale, ou rien de coche
+    function afficherResume() {
+      const sections = NUMEROS_DES_SECTIONS.map(lireSection);
+      const totalCycles = sections.reduce((somme, section) => somme + section.cycles, 0);
+      const totalCouches = sections.reduce((somme, section) => somme + section.couches.length, 0);
+      zoneStatut.textContent = totalCouches
+        ? `${totalCycles} cycles, ${totalCycles * 2} secondes avant de recommencer`
+        : 'Aucune couche cochée';
+    }
+
+    // A chaque changement du tableau : on regenere le code, et on le rejoue si ca joue deja
+    function mettreAJour() {
+      afficherResume();
+      const editeur = editeurStrudel();
+      if (!editeur) return;
+      editeur.setCode(construireCode());
+      if (enLecture) editeur.evaluate();
+    }
+
+    function lancerLecture() {
+      const editeur = editeurStrudel();
+      if (!editeur) {
+        zoneStatut.textContent = 'Le REPL est encore en chargement…';
+        return;
+      }
+      editeur.setCode(construireCode());
+      editeur.evaluate();
+      enLecture = true;
+      afficherResume();
+    }
+
+    function arreterLecture() {
+      const editeur = editeurStrudel();
+      if (editeur) editeur.stop();
+      enLecture = false;
+    }
+
+    // Le REPL se charge apres la page : on attend qu'il soit la pour y mettre le code
+    function afficherLeCodeQuandLeReplEstPret() {
+      let essais = 0;
+      const attente = setInterval(() => {
+        essais++;
+        const editeur = editeurStrudel();
+        if (editeur) {
+          clearInterval(attente);
+          editeur.setCode(construireCode());
+          afficherResume();
+        } else if (essais > 100) {
+          clearInterval(attente);
+          zoneStatut.textContent = 'REPL non chargé (connexion ?).';
+        }
+      }, 200);
+    }
+
+    racine.addEventListener('change', mettreAJour);
+    racine.querySelector('[data-role="play"]').addEventListener('click', lancerLecture);
+    racine.querySelector('[data-role="stop"]').addEventListener('click', arreterLecture);
+    afficherLeCodeQuandLeReplEstPret();
+  })();
+</script>
