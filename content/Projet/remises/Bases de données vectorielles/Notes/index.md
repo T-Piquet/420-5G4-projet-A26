@@ -11,7 +11,7 @@ Les bases de données vectorielles prédatent l'éclosion en popularité de l'IA
 
 L'on peut définir les bases de données vectorielles, en termes simplistes, comme étant un sytème de données qui stocke un ensemble de données en les représentant par des vecteurs multidimensionnels. Ces données ne sont pas obligées d'être du texte. Ces données peuvent aussi être des images, des vidéos, des audios, des documents et plus encore.
 
-En représentant les données par des vecteurs, on facilite la recherche _par similarité_ dans la base de données. C'est-à-dire que l'on peut trouver des valeurs dans notre base de données qui _ressemblent_ à notre requête sans exactement y correspondre. Comment? Eh bien, il faut comprendre que la requête est aussi transformée en vecteur. Ainsi, par des calculs de mesure de distances sur les vecteurs, l'on peut trouver les vecteurs les plus proches du vecteur de notre requête. Par conséquent, l'on trouve les données dont la _signification_ est similaire à notre requête.
+En représentant les données par des vecteurs, l'on facilite la recherche _par similarité_ dans la base de données. C'est-à-dire que l'on peut trouver des valeurs dans notre base de données qui _ressemblent_ à notre requête sans exactement y correspondre. Comment? Eh bien, il faut comprendre que la requête est aussi transformée en vecteur. Ainsi, par des calculs de mesure de distances sur les vecteurs, l'on peut trouver les vecteurs les plus proches du vecteur de notre requête. Par conséquent, l'on trouve les données dont la _signification_ est similaire à notre requête.
 
 #### RAPPEL : Qu'est-ce qu'un vecteur ?
 
@@ -20,8 +20,8 @@ Pour pouvoir bien comprendre les bases de données vectorielles, il est impérat
 > [!TIP] Un vecteur
 > Grandeur orientée caractérisée par sa _**norme**_ (longueur), son _**orientation**_ (direction) ainsi que son _**sens**_ (où est la pointe de la flèche du vecteur).
 
-| Vecteur 2D                                                          | Vecteur 3D                                                               |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Vecteur 2D                                                              | Vecteur 3D                                                               |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | !["vecteur 2D"](visualiser-vecteur-2d.png "Vecteur de deux dimensions") | !["vecteur 3D"](visualiser-vecteur-3d.png "Vecteur de trois dimensions") |
 
 Sachez bien ceci : un vecteur peut avoir **beaucoup plus** de 3 dimensions. Lorsque l'on code un vecteur, on peut le représenter par un tableau dont chaque case représente la valeur numérique de chacune des dimensions du vecteur. On appelle ces valeurs numériques les **composantes** du vecteur. C'est avec les composantes des vecteurs que nous représenterons les vecteurs dans le cadre de ces notes de cours.
@@ -40,7 +40,7 @@ https://ena.etsmtl.ca/pluginfile.php/2003890/mod_resource/content/0/Chapitre%201
 | Embedding           | Formatage de données compréhensibles à l'humain en données compréhensible pour une machine.                     |
 | Embedding vecteur   | Formatage de données compréhensibles à l'humain en vecteurs.                                                    |
 | Base de données     | Ensemble de données regroupées de manières organisée. On fait y fait des requêtes afin d'interragir avec elle.  |
-| RAG agentique                | _Retrieval augmented generation_ : Récupération des données pertinentes pour ajouter du contexte à un agent IA. |
+| RAG agentique       | _Retrieval augmented generation_ : Récupération des données pertinentes pour ajouter du contexte à un agent IA. |
 | Mesures de distance | En calcul vectoriel, c'est un calcul qui permet de déterminer la distance qui sépare deux vecteurs.             |
 
 ---
@@ -58,7 +58,7 @@ https://weaviate.io/blog/what-is-a-vector-database
 
 Vous êtes déjà familiers avec les bases de données et vous savez déjà comment y stocker des données ainsi que comment y faire des requêtes. Cependant, vous ne travaillez probablement pas avec des bases de données vectorielles dans le cadre de vos projets dans ce programme. Vous travaillez sur des bases de données traditionnelles, où les données sont typiquement stockées telles qu'elles ont été entrées (selon le type défini de chaque colonne), sauf dans certains cas comme les mots de passe ou les images, où l'on utilise respectivement le hachage ou des données binaires. Vos données sont alors stockées selon une structure bien précise avec des colonnes définies. Puis, lorsque vous faites des requêtes, vous entrez des critères spécifiques et en retour vous obtenez des données qui y correspondent strictement.
 
-En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données va aussi stocker le embedding des données entrées. Ainsi la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
+En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données vectorielle va aussi stocker le embedding des données entrées. Ainsi la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
 
 !["Types de recherche"](https://weaviate.io/assets/images/Traditional_Search_X_Vector_Search-ec0fdcddf8c7b8d155fc28abd0399a72.jpg "Recherche sémantique vs recherche traditionnelle")
 
@@ -74,8 +74,8 @@ Si vous avez besoin que votre base de données vous retourne des données spéci
 
 Cependant, si vous choisissez d'utiliser une base de données vectorielle, assurez-vous que vous en avez absolument besoin, car, comme nous le verrons dans le chapitre suivant, c'est une base de données parfois plus complexe et qui demande _généralement_ plus de ressource qu'une base de données traditionnelle.
 
->[!IMPORTANT]
->Retenez bien ceci : l'un n'est pas meilleur que l'autre. _Tout dépend des besoins d'utilisation._
+> [!IMPORTANT]
+> Retenez bien ceci : l'un n'est pas meilleur que l'autre. _Tout dépend des besoins d'utilisation._
 
 #### Combinaison des bases de données traditionnelles et des bases de données vectorielles
 
@@ -109,52 +109,56 @@ Ainsi, lorsque l'on veut **filtrer des données selon des caractéristiques bien
 
 Nous verrons à présent quels sont les processus impliqués dans les bases de données vectorielles. Voici les étapes que nous verrons en détails :
 
->1. La préparation des données
->1. Le filtering
->1. Le embedding
->1. Le stockage dans la base de données
->1. La recherche
+> 1. La préparation des données
+> 1. Le filtering
+> 1. Le embedding
+> 1. Le stockage dans la base de données
+> 1. La recherche
 
-À travers l'explication de toutes ces étapes, nous itiliseront un type de données pour illustrer le tout : _Les couleurs_.
+À travers l'explication de toutes ces étapes, nous itiliseront un type de données pour illustrer le tout : _Des couleurs_.
 
 #### La préparation des données
 
 Pour faire une base de données vectorielles, il nous faut, de toute évidence, des données. Cependant, ces données ne peuvent pas être entrées n'importe comment. Il faut les préparer. Voyons comment.
 
-Nous devrons convertir nos documents de données en _chunk_. 
+Nous devrons convertir nos documents de données en _chunk_.
 
 > [!TIP] **_Chunk_**
 > Petite unité de donnée à _embedder_. C'est un **morceau** de nos documents découpés.
 
 À titre illustratif, notre document serait un simple nuancier de couleur. Il contiendrait les couleurs suivantes (liste de couleur générée par l'IA) :
 
-`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron / Brun (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700)`
+`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700)`
 
 Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
 
 Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois chunks à embedder. On aurait alors 3 vecteurs.
 
-| Couleurs chaudes | Couleurs neutres | Couleurs froides |
-| ---------------- | ---------------- | ---------------- |
+| Couleurs chaudes                                                                                                                  | Couleurs neutres                                                                               | Couleurs froides                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron / Brun (#8B4513), Bordeaux (#800020), Doré (#FFD700)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
 
-Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de recherche `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander 
+Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de recherche `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
 
 > Quelle est la plus petite fraction de mon document que je peux créer **sans perdre le sens de l’information** ?
 
 Dans notre cas, chaque couleur de notre nuancier représenterait un _chunk._
 
-Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver l'on peut définir un nombre de caractère de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_. 
+Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver l'on peut définir un nombre de caractère de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
 
 {{% expand title=">[!TIP] Je n'ai pas compris le principe de chevauchement" %}}
 
 Illustration de découpage avec et sans chevauchement (découpage effectué par un IA selon le nombre caractères que j'ai défini) :
 
-| Sans chevauchement (60 `char` par _chunk_) | Avec chevauchement (60 `char` par _chunk_, chevauchement de 10 `char`) | 
-| ---------------- | ---------------- |
-| **chunk1 :** `Les synthèses offertes par l'agent à chacun de mes prompts m` -- **chunk2 :** `pts m'ont permis d'avoir rapidement une idée de base sur les` -- **chunk3 :** `r les concepts derrière les bases de données vectorielles. C` -- **chunk4 :** `es. Cela m'a permis de ne pas perdre le fil de mes pensées p` -- **chunk5 :** `ées par rapport aux questionnements supplémentaires que j'au` -- **chunk6 :** ` j'aurais pu avoir sur le sujet.`| **chunk1 :** `Les synthèses offertes par l'agent à chacun de mes prompts m` -- **chunk2 :** ` prompts m'ont permis d'avoir rapidement une idée de base su` -- **chunk3 :** `de base sur les concepts derrière les bases de données vecto` -- **chunk4 :** `nées vectorielles. Cela m'a permis de ne pas perdre le fil d` -- **chunk5 :** `e le fil de mes pensées par rapport aux questionnements supp` -- **chunk6 :** `ments supplémentaires que j'aurais pu avoir sur le sujet.` |
+| Sans chevauchement (60 `char` par _chunk_)                                                                                                                                                                                                                                                                                                                                                                                                                 | Avec chevauchement (60 `char` par _chunk_, chevauchement de 10 `char`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **chunk1 :** `Les synthèses offertes par l'agent à chacun de mes prompts m` -- **chunk2 :** `pts m'ont permis d'avoir rapidement une idée de base sur les` -- **chunk3 :** `r les concepts derrière les bases de données vectorielles. C` -- **chunk4 :** `es. Cela m'a permis de ne pas perdre le fil de mes pensées p` -- **chunk5 :** `ées par rapport aux questionnements supplémentaires que j'au` -- **chunk6 :** ` j'aurais pu avoir sur le sujet.` | **chunk1 :** `Les synthèses offertes par l'agent à chacun de`**`mes prompts m`** -- **chunk2 :** **` mes prompts m`**`'ont permis d'avoir rapidement une idée `**`de base su`** -- **chunk3 :** **`de base su`**`r les concepts derrière les bases de don`**`nées vecto`** -- **chunk4 :** **`nées vecto`**`rielles. Cela m'a permis de ne pas perdr`**`e le fil d`** -- **chunk5 :** **`e le fil d`**`e mes pensées par rapport aux questionne`**`ments supp`** -- **chunk6 :** **`ments supp`**`lémentaires que j'aurais pu avoir sur le sujet.` |
 
 {{% /expand %}}
+
+Par ailleurs, en créant nos _chunks_, il faut prendre en considération la limite de token par _chunk_ que nous impose le modèle que nous utiliserons pour notre embedding.
+
+Ainsi, la taille minimale de nos _chunks_ doit être telle qu'ils demeurent compréhensibles pris seuls. Et la taille maximale de nos _chunks_ ne doit pas dépasser la limite de tokens imposée par le modèle d'embedding choisi. On vise la taille minimale par _chunk_.
 
 https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance
 https://unstructured.io/blog/chunking-for-rag-best-practices
