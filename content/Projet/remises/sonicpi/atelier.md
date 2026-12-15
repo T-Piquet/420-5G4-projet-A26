@@ -1,6 +1,7 @@
-# Atelier - Créer une musique avec Sonic Pi
-
-<br><br>
++++
+title = "Atelier"
+weight = 2
++++
 
 ## Présentation
 
@@ -9,8 +10,6 @@ Dans cet atelier, vous allez découvrir Sonic Pi en réalisant progressivement v
 L'objectif n'est pas de reproduire exactement un exemple, mais d'expérimenter les différentes fonctionnalités étudiées dans les notes de cours afin de comprendre comment le code peut être utilisé pour créer et modifier de la musique en temps réel.
 
 Temps estimé : **2 à 3 heures**
-
-<br><br>
 
 ## Objectifs
 
@@ -27,7 +26,7 @@ Temps estimé : **2 à 3 heures**
 
 <br><br>
 
-# Partie 1 - Installation et découverte de l'environnement
+## Partie 1 - Installation et découverte de l'environnement
 
 ### Objectif
 
@@ -94,17 +93,15 @@ play 60
 
 Cliquer sur **Run**.
 
-# Partie 2 - Créer sa première musique
+<br><br>
+
+## Partie 2 - Créer sa première musique
 
 Durée estimée : 45 à 60 minutes
-
-<br><br>
 
 ## Objectif
 
 Créer progressivement une première composition musicale dans Sonic Pi en explorant les notions de notes, de rythme et de synthés.
-
-<br><br>
 
 ### Étape 1 - Jouer une première note
 
@@ -117,8 +114,6 @@ play 60
 Cliquez sur **Run**.
 
 Vous devriez entendre une note.
-
-<br><br>
 
 ### Étape 2 - Construire une courte mélodie
 
@@ -142,15 +137,11 @@ Vous pouvez utiliser les valeurs suivantes :
 | Si      | 71     |
 | Do aigu | 72     |
 
-<br><br>
-
 ### Exemple de résultat attendu
 
 La mélodie doit contenir plusieurs notes qui s'enchaînent de façon audible.
 
 Il n'est pas nécessaire qu'elle ressemble à une chanson connue.
-
-<br><br>
 
 ### Étape 3 - Personnaliser le rythme
 
@@ -161,8 +152,6 @@ Essayez :
 - des pauses courtes ;
 - des pauses longues ;
 - un mélange des deux.
-
-<br><br>
 
 ### Étape 4 - Modifier le tempo
 
@@ -181,8 +170,6 @@ Essayez ensuite plusieurs valeurs :
 - 120 BPM
 - 180 BPM
 
-<br><br>
-
 ### Étape 5 - Trouver un instrument
 
 Sonic Pi contient plusieurs synthés.
@@ -194,15 +181,11 @@ Pour chacun :
 - exécutez votre mélodie ;
 - prenez quelques notes sur le résultat obtenu.
 
-<br><br>
-
 | Synthé | Description |
 | ------ | ----------- |
 |        |             |
 |        |             |
 |        |             |
-
-<br><br>
 
 ### Validation
 
@@ -237,7 +220,7 @@ Vous allez récupérer le code source de Sonic Pi, explorer son organisation, é
 
 <br><br>
 
-## Étape 1 - Cloner le dépôt Sonic Pi
+### Étape 1 - Cloner le dépôt Sonic Pi
 
 Ouvrez un terminal et exécutez :
 
@@ -254,7 +237,7 @@ code .
 
 <br><br>
 
-## Étape 2 - Explorer le projet
+### Étape 2 - Explorer le projet
 
 Prenez quelques minutes pour observer les dossiers du projet, en particulier le dossier `app`.
 
@@ -290,6 +273,8 @@ Observez ensuite la fonction `play_pattern` et répondez aux questions suivantes
 3. Quelles commandes Sonic Pi que vous connaissez déjà sont utilisées à l'intérieur ?
 4. À quoi semble servir le bloc `doc name: ...` placé juste après la fonction ?
 
+### Étape 4 - Comprendre le fonctionnement du bouton Run
+
 L'objectif n'est pas de tout comprendre, mais de vous familiariser avec une base de code réelle.
 
 <br><br>
@@ -310,7 +295,7 @@ Vous pouvez donc modifier directement le fichier dans votre installation, sans r
 
 <br><br>
 
-## Étape 5 - Créer la fonction `rythme`
+### Étape 5 - Créer la fonction `rythme`
 
 Vous allez ajouter une nouvelle commande nommée `rythme`.
 
@@ -397,16 +382,16 @@ Vérifiez que :
 
 ## Dépannage
 
-| Problème | Solution |
-| --- | --- |
-| Sonic Pi ne démarre plus | Une erreur de syntaxe Ruby s'est glissée. Restaurez la copie de sauvegarde, puis corrigez votre code |
-| `undefined method 'rythme'` | Sonic Pi n'a pas été redémarré, ou la fonction n'a pas été ajoutée dans le bon fichier |
-| Impossible d'enregistrer `sound.rb` | Ouvrez Visual Studio Code en tant qu'administrateur |
-| Aucun son | Vérifiez que le motif contient bien des `x` et que le nom du son commence par `:` |
+| Problème                            | Solution                                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Sonic Pi ne démarre plus            | Une erreur de syntaxe Ruby s'est glissée. Restaurez la copie de sauvegarde, puis corrigez votre code |
+| `undefined method 'rythme'`         | Sonic Pi n'a pas été redémarré, ou la fonction n'a pas été ajoutée dans le bon fichier               |
+| Impossible d'enregistrer `sound.rb` | Ouvrez Visual Studio Code en tant qu'administrateur                                                  |
+| Aucun son                           | Vérifiez que le motif contient bien des `x` et que le nom du son commence par `:`                    |
 
 <br><br>
 
-## Validation
+### Validation
 
 L'activité est réussie lorsque :
 
@@ -419,7 +404,7 @@ L'activité est réussie lorsque :
 
 <br><br>
 
-## Corrigé
+### Corrigé
 
 ### Étape 2
 
