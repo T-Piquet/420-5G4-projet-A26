@@ -32,6 +32,25 @@ Si on cherche a modifié un seule exemple d'une scène, il faut se rappeller qu'
 
 ![scene_inside_of_scenes_exemple](scene_in_scene.webp)
 
-L'image ci-dessus 
+L'image ci-dessus est un exemple de la composition attendue avec les nodes de Godot, en utilisant la même logique que la Programmation Orienté Objet.
+
+Mais cette exemple nous montre aussi la prochaine étape du dévoloppement en Godot. Un node ne contient que les informations de l'objet, mais si nous voulons que l'objet puisse éfectuer une **action**, nous devons sortir le language de programmation pour pouvoir consevoir un **Script**.
+
+## Qu'est-ce qu'un script?
+
+Un script est un fichier de code lié à un node, utilisé pour gérer les intéractions des nodes enfants dans ce node parent. Un premier exemple simple serait la gestion d'un timer dans la scène primaire. Étant dans le node parent, le timer peut être utilisé pour affecter un élément de la scène, comme une lumière qui s'allume à un certain temps. Pour affecter cette lumière, le script envera un **call**, un appelle appelle en bas de l'arbre. Mais, si on veut donner au joueur la possibilité de reculler le temps de 10 seconds en collectant une pièce, qui est une scène enfant dans la scène principale, la pièce peut tout de même affecter le timer avec un **signal**.
+
+![signal_diagram](signal.webp)
+
+> [!caution]
+> `get_parent()` est une commande qui permet à une scène enfant d'appeller une commande de sa scène parent, mais c'est une pratique qui est **déconseiller** par Godot parce qu'elle crée un lien supplémentaire entre l'enfant et le parent qui brise leur modularité. Si l'enfant est recopié dans un autre scène, il n'appellera pas le même parent et l'application vas **planter**. Si l'organisation de la scène parent est modifié et que l'enfant ne se retrouve plus sous le même contenant, l'appelle sera envoyer a un autre parent et l'application vas **planter**. Il est important de se souvenir de cette mauvaise pratique en pensent à la règle d'architecture de Godot : **Call down, Signal up** *(Appelle un enfant, Signal un parent)*
+> 
+> ![CALL_DOWN_SIGNAL_UP](call_down_signal_up.webp)
+
+### Commande simple utilisé
+
+|**Commande**|**Définition**|
+|---|---|
+|`example`|texte exemple|
 
 [Documentation Godot](https://docs.godotengine.org/en/4.7/getting_started/step_by_step/nodes_and_scenes.html) (en anglais, pas disponible en français)
