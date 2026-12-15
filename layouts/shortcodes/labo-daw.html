@@ -1,0 +1,658 @@
+<link rel="stylesheet" href="{{ "css/labo-daw.css" | relURL }}">
+
+<div id="labo-daw" class="labo-daw">
+  <div class="daw-transport">
+    <button type="button" data-role="play">▶ Écouter</button>
+    <button type="button" data-role="stop">■ Arrêter</button>
+    <label>BPM <input type="number" data-role="bpm" min="30" max="240" step="1" value="120" inputmode="numeric"></label>
+    <span data-role="statut">Chargement du REPL…</span>
+    <span class="daw-espace"></span>
+    <button type="button" data-role="exemple">Morceau d'exemple</button>
+    <button type="button" data-role="vide">Tout effacer</button>
+  </div>
+
+  <div data-role="pistes"></div>
+  <div class="daw-editeur" data-role="editeur"></div>
+
+  <p class="daw-aide">
+    Choisis une piste, puis clique ou glisse sur la grille pour dessiner son motif.
+    Les lettres <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> (boutons ou keyboard) changent le motif de la piste
+    choisie.
+    <kbd>Espace</kbd> lance ou arrête la lecture.
+  </p>
+
+  <div class="daw-repl">
+    <strudel-editor>
+      <!--
+setcpm(30)
+-->
+    </strudel-editor>
+  </div>
+</div>
+
+<script>
+  // Deja charge si la page a un autre lecteur.
+  if (!customElements.get('strudel-editor')) {
+    var strudelScript = document.createElement('script');
+    strudelScript.src = 'https://unpkg.com/@strudel/repl@1.4.0/dist/index.js';
+    document.head.appendChild(strudelScript);
+  }
+</script>
+<script>
+  (function () {
+    const racine = document.getElementById('labo-daw');
+    if (!racine) return;
+
+    // ========== 1. Donnees fixes ==========
+
+    const PAS = 16; // pas par motif (une mesure)
+    const LETTRES = ['A', 'B', 'C', 'D']; // les 4 motifs de chaque piste
+    const FILTRE_OUVERT = 8000; // filtre au maximum : pas de .lpf() dans le code
+
+    const SONS_BATTERIE = [
+      { code: 'bd', nom: 'Grosse caisse' },
+      { code: 'sd', nom: 'Caisse claire' },
+      { code: 'cp', nom: 'Clap' },
+      { code: 'hh', nom: 'Charley fermé' },
+      { code: 'oh', nom: 'Charley ouvert' },
+      { code: 'mt', nom: 'Tom' },
+    ];
+
+    // Rangees de la grille de notes, de l'aigu au grave (degres de do mineur)
+    const NOTES = [
+      { degre: 7, nom: 'Do' },
+      { degre: 6, nom: 'Si♭' },
+      { degre: 5, nom: 'La♭' },
+      { degre: 4, nom: 'Sol' },
+      { degre: 3, nom: 'Fa' },
+      { degre: 2, nom: 'Mi♭' },
+      { degre: 1, nom: 'Ré' },
+      { degre: 0, nom: 'Do' },
+      { degre: -1, nom: 'Si♭' },
+      { degre: -2, nom: 'La♭' },
+    ];
+
+    const SYNTHES = [
+      { code: 'sawtooth', nom: 'Scie' },
+      { code: 'square', nom: 'Carré' },
+      { code: 'triangle', nom: 'Triangle' },
+      { code: 'sine', nom: 'Sinus' },
+      { code: 'supersaw', nom: 'Super-scie' },
+    ];
+
+    const KITS_DE_BATTERIE = [
+      { code: 'RolandTR909', nom: 'TR-909' },
+      { code: 'RolandTR808', nom: 'TR-808' },
+      { code: 'RolandTR707', nom: 'TR-707' },
+      { code: 'LinnDrum', nom: 'LinnDrum' },
+    ];
+
+    const DUREES_DE_NOTE = [1, 2, 4, 8, 16]; // en pas
+
+    const PISTES = [
+      { id: 'batterie', nom: 'Batterie', estBatterie: true, instruments: KITS_DE_BATTERIE },
+      { id: 'basse', nom: 'Basse', gamme: 'C2:minor', instruments: SYNTHES },
+      { id: 'accords', nom: 'Accords', gamme: 'C3:minor', instruments: SYNTHES },
+      { id: 'melodie', nom: 'Mélodie', gamme: 'C4:minor', instruments: SYNTHES },
+    ];
+
+    // ========== 2. Etat du studio ==========
+
+    const elementRepl = racine.querySelector('strudel-editor');
+    const zonePistes = racine.querySelector('[data-role="pistes"]');
+    const zoneMotif = racine.querySelector('[data-role="editeur"]'); // la grille de la piste choisie
+    const zoneStatut = racine.querySelector('[data-role="statut"]');
+    const champBpm = racine.querySelector('[data-role="bpm"]');
+
+    let morceau; // { bpm, pistes: { batterie: reglages, ... } }
+    let pisteChoisie; // id de la piste dont la grille est affichee
+    let enLecture = false;
+    let valeurPeinte = null; // pendant un glissement : true = poser, false = retirer
+    let studioActif = false; // l'utilisateur a clique dans le studio (active les raccourcis clavier)
+    let reglagesOuverts = false;
+    let pasAffiche = -1;
+    let minuterieEnvoi = null;
+    let animation = 0;
+
+    const editeurStrudel = () => (elementRepl && elementRepl.editor) || null;
+    const trouverPiste = (id) => PISTES.find((piste) => piste.id === id);
+    const reglagesDe = (id) => morceau.pistes[id];
+    const motifJoue = (id) => reglagesDe(id).motifs[reglagesDe(id).motifActif];
+    const nombreDeLignes = (piste) => (piste.estBatterie ? SONS_BATTERIE.length : NOTES.length);
+    const motifEstVide = (motif) => !motif.some((ligne) => ligne.some(Boolean));
+    const rangeeDuDegre = (degre) => NOTES.findIndex((note) => note.degre === degre);
+    const arrondir = (nombre) => Math.round(nombre * 100) / 100;
+
+    // ========== 3. Les motifs et le morceau d'exemple ==========
+
+    // Un motif est un tableau de lignes, chaque ligne a 16 pas (true = case allumee)
+    function creerMotifVide(piste) {
+      return Array.from({ length: nombreDeLignes(piste) }, () => new Array(PAS).fill(false));
+    }
+
+    function copierMotif(motif) {
+      return motif.map((ligne) => ligne.slice());
+    }
+
+    // Batterie 16 caracteres par son, x = frappe
+    function motifBatterieDepuisTexte(textes) {
+      const motif = creerMotifVide(PISTES[0]);
+      SONS_BATTERIE.forEach((son, ligne) => {
+        const texte = textes[son.code] || '';
+        for (let pas = 0; pas < PAS; pas++) motif[ligne][pas] = texte.charAt(pas) === 'x';
+      });
+      return motif;
+    }
+
+    // 16 jetons, definir silence, 0,2,4 pour acord
+    function motifNotesDepuisTexte(piste, texte) {
+      const motif = creerMotifVide(piste);
+      texte.split(' ').forEach((jeton, pas) => {
+        if (jeton === '.') return;
+        jeton.split(',').forEach((degre) => {
+          motif[rangeeDuDegre(Number(degre))][pas] = true;
+        });
+      });
+      return motif;
+    }
+
+    function creerMorceauExemple() {
+      const [batterie, basse, accords, melodie] = PISTES;
+      return {
+        bpm: 120,
+        pistes: {
+          batterie: {
+            instrument: 'RolandTR909', volume: 0.9, filtre: FILTRE_OUVERT, reverb: 0,
+            muet: false, solo: false, motifActif: 1,
+            motifs: [
+              motifBatterieDepuisTexte({ bd: 'x...x...x...x...', hh: '..x...x...x...x.' }),
+              motifBatterieDepuisTexte({ bd: 'x...x...x...x...', sd: '....x.......x...', hh: 'x.x.x.x.x.x.x.x.', oh: '..............x.' }),
+              motifBatterieDepuisTexte({ bd: 'x...x...x...x...', sd: '....x...........', mt: '............xxxx', hh: 'x.x.x.x.x.x.x.x.' }),
+              creerMotifVide(batterie),
+            ],
+          },
+          basse: {
+            instrument: 'sawtooth', volume: 0.8, filtre: 500, reverb: 0, dureeNote: 2,
+            muet: false, solo: false, motifActif: 0,
+            motifs: [
+              motifNotesDepuisTexte(basse, '0 . . 0 . . 0 . -2 . . -2 . . -2 .'), // do mineur, puis la bemol
+              motifNotesDepuisTexte(basse, '2 . . 2 . . 2 . -1 . . -1 . . -1 .'), // mi bemol, puis si bemol
+              creerMotifVide(basse),
+              creerMotifVide(basse),
+            ],
+          },
+          accords: {
+            instrument: 'sawtooth', volume: 0.35, filtre: 1200, reverb: 0.3, dureeNote: 2,
+            muet: false, solo: false, motifActif: 0,
+            motifs: [
+              motifNotesDepuisTexte(accords, '0,2,4 . . . . . 0,2,4 . -2,0,2 . . . . . -2,0,2 .'),
+              motifNotesDepuisTexte(accords, '2,4,6 . . . . . 2,4,6 . -1,1,3 . . . . . -1,1,3 .'),
+              creerMotifVide(accords),
+              creerMotifVide(accords),
+            ],
+          },
+          melodie: {
+            instrument: 'triangle', volume: 0.55, filtre: 5000, reverb: 0.3, dureeNote: 2,
+            muet: false, solo: false, motifActif: 0,
+            motifs: [
+              motifNotesDepuisTexte(melodie, '4 . 2 . 0 . 2 . 5 . 7 . 2 . . .'),
+              motifNotesDepuisTexte(melodie, '4 . 6 . 4 . 2 . 6 . 3 . 1 . . .'),
+              creerMotifVide(melodie),
+              creerMotifVide(melodie),
+            ],
+          },
+        },
+      };
+    }
+
+    // Meme reglages que l'exemple, mais tous les motifs sont vides
+    function creerMorceauVide() {
+      const morceauVide = creerMorceauExemple();
+      PISTES.forEach((piste) => {
+        const reglages = morceauVide.pistes[piste.id];
+        reglages.motifs = LETTRES.map(() => creerMotifVide(piste));
+        reglages.motifActif = 0;
+      });
+      return morceauVide;
+    }
+
+    // ========== 4. Du morceau au code Strudel ==========
+
+    // Un son de batterie : s("bd ~ ~ ~ bd ~ ...")  (~ = silence)
+    function codeSonBatterie(son, pasDuSon) {
+      const jetons = pasDuSon.map((joue) => (joue ? son.code : '~'));
+      return `s("${jetons.join(' ')}")`;
+    }
+
+    // stack(...) joue plusieurs sons en meme temps. Un son sans case allumee est ignore
+    function codeBatterie(motif) {
+      const sons = [];
+      SONS_BATTERIE.forEach((son, ligne) => {
+        if (motif[ligne].some(Boolean)) sons.push(codeSonBatterie(son, motif[ligne]));
+      });
+      return sons.length ? `stack(${sons.join(', ')})` : null;
+    }
+
+    // Les degres allumes a un pas, du grave a l'aigu
+    function degresDuPas(motif, pas) {
+      const degres = [];
+      for (let ligne = NOTES.length - 1; ligne >= 0; ligne--) {
+        if (motif[ligne][pas]) degres.push(NOTES[ligne].degre);
+      }
+      return degres;
+    }
+
+    // Aucune note : ~    Une note : 4    Plusieurs notes (accord) : [0,2,4]
+    function jetonDuPas(degres) {
+      if (degres.length === 0) return '~';
+      if (degres.length === 1) return String(degres[0]);
+      return `[${degres.join(',')}]`;
+    }
+
+    function codeNotes(motif, gamme) {
+      if (motifEstVide(motif)) return null;
+      const jetons = [];
+      for (let pas = 0; pas < PAS; pas++) jetons.push(jetonDuPas(degresDuPas(motif, pas)));
+      return `n("${jetons.join(' ')}").scale("${gamme}")`;
+    }
+
+    function effetsDeLaPiste(piste, reglages) {
+      let effets = piste.estBatterie
+        ? `.bank("${reglages.instrument}")`
+        : `.s("${reglages.instrument}").clip(${reglages.dureeNote})`;
+      if (reglages.filtre < FILTRE_OUVERT) effets += `.lpf(${reglages.filtre})`;
+      if (reglages.reverb > 0) effets += `.room(${reglages.reverb})`;
+      return `${effets}.gain(${reglages.volume})`;
+    }
+
+    // Une piste = un commentaire + une ligne. Une piste muette commence par _
+    function codeDeLaPiste(piste, unSoloEstActif) {
+      const reglages = reglagesDe(piste.id);
+      const motif = motifJoue(piste.id);
+      const son = piste.estBatterie ? codeBatterie(motif) : codeNotes(motif, piste.gamme);
+      if (!son) return '';
+      const estMuette = reglages.muet || (unSoloEstActif && !reglages.solo);
+      const etiquette = (estMuette ? '_' : '') + piste.id;
+      return `// ${piste.id}\n${etiquette}: ${son}${effetsDeLaPiste(piste, reglages)}`;
+    }
+
+    function codeComplet() {
+      const unSoloEstActif = PISTES.some((piste) => reglagesDe(piste.id).solo);
+      const pistes = PISTES.map((piste) => codeDeLaPiste(piste, unSoloEstActif)).filter(Boolean);
+      const tempo = arrondir(morceau.bpm / 4); // cycles par minute
+      return `setcpm(${tempo})\n\n${pistes.length ? pistes.join('\n\n') : 'silence'}`;
+    }
+
+    // ========== 5. Affichage ==========
+
+    function htmlOptions(choix, courant) {
+      return choix
+        .map((c) => `<option value="${c.code}"${c.code === courant ? ' selected' : ''}>${c.nom}</option>`)
+        .join('');
+    }
+
+    function htmlLignePiste(piste) {
+      const reglages = reglagesDe(piste.id);
+      const boutonsLettres = LETTRES.map(
+        (lettre, numero) =>
+          `<button type="button" data-act="motif" data-motif="${numero}" aria-label="Motif ${lettre} : ${piste.nom}"></button>`
+      ).join('');
+      return `
+        <div class="daw-piste" data-piste="${piste.id}">
+          <button type="button" class="daw-piste__nom" data-act="piste">${piste.nom}</button>
+          <select data-champ="instrument" aria-label="Instrument : ${piste.nom}">${htmlOptions(piste.instruments, reglages.instrument)}</select>
+          <input type="range" data-champ="volume" min="0" max="1.2" step="0.05" value="${reglages.volume}" aria-label="Volume : ${piste.nom}">
+          <button type="button" data-act="muet" aria-label="Muet : ${piste.nom}" title="Muet">M</button>
+          <button type="button" data-act="solo" aria-label="Solo : ${piste.nom}" title="Solo">S</button>
+          <span class="daw-lettres" role="group" aria-label="Motif : ${piste.nom}">${boutonsLettres}</span>
+        </div>`;
+    }
+
+    function afficherPistes() {
+      zonePistes.innerHTML = PISTES.map(htmlLignePiste).join('');
+      mettreAJourPistes();
+    }
+
+    // Piste choisie, boutons M et S, lettre du motif qui joue (• = motif non vide)
+    function mettreAJourPistes() {
+      PISTES.forEach((piste) => {
+        const reglages = reglagesDe(piste.id);
+        const ligne = zonePistes.querySelector(`[data-piste="${piste.id}"]`);
+        ligne.classList.toggle('sel', pisteChoisie === piste.id);
+        ligne.querySelector('[data-act="muet"]').setAttribute('aria-pressed', reglages.muet);
+        ligne.querySelector('[data-act="solo"]').setAttribute('aria-pressed', reglages.solo);
+        ligne.querySelectorAll('[data-act="motif"]').forEach((bouton, numero) => {
+          bouton.setAttribute('aria-pressed', numero === reglages.motifActif);
+          bouton.textContent = LETTRES[numero] + (motifEstVide(reglages.motifs[numero]) ? '' : ' •');
+        });
+      });
+    }
+
+    function htmlCaseDeGrille(motif, ligne, pas, etiquette) {
+      const classes = ['daw-pas'];
+      if (pas % 4 === 0) classes.push('temps'); // une barre au debut de chaque temps
+      if (motif[ligne][pas]) classes.push('on');
+      return `<button type="button" class="${classes.join(' ')}" data-ligne="${ligne}" data-pas="${pas}" aria-pressed="${motif[ligne][pas]}" aria-label="${etiquette}, pas ${pas + 1}"></button>`;
+    }
+
+    function htmlRangeeDeGrille(piste, motif, ligne) {
+      const etiquette = piste.estBatterie ? SONS_BATTERIE[ligne].nom : NOTES[ligne].nom;
+      const estTonique = !piste.estBatterie && (NOTES[ligne].degre === 0 || NOTES[ligne].degre === 7);
+      let html = `<div class="daw-etiquette${estTonique ? ' tonique' : ''}">${etiquette}</div>`;
+      for (let pas = 0; pas < PAS; pas++) html += htmlCaseDeGrille(motif, ligne, pas, etiquette);
+      return html;
+    }
+
+    function htmlReglagesDuSon(piste, reglages) {
+      const optionsDuree = DUREES_DE_NOTE.map(
+        (duree) => `<option value="${duree}"${duree === reglages.dureeNote ? ' selected' : ''}>${duree} pas</option>`
+      ).join('');
+      return `
+        <details class="daw-reglages"${reglagesOuverts ? ' open' : ''}>
+          <summary>Réglages du son</summary>
+          <div>
+            <label>Filtre <input type="range" data-champ="filtre" min="200" max="${FILTRE_OUVERT}" step="100" value="${reglages.filtre}"></label>
+            <label>Réverbe <input type="range" data-champ="reverb" min="0" max="1" step="0.05" value="${reglages.reverb}"></label>
+            ${piste.estBatterie ? '' : `<label>Durée des notes <select data-champ="dureeNote">${optionsDuree}</select></label>`}
+          </div>
+        </details>`;
+    }
+
+    // La grille de la piste choisie, avec le motif qui joue
+    function afficherGrille() {
+      const piste = trouverPiste(pisteChoisie);
+      const reglages = reglagesDe(pisteChoisie);
+      const motif = motifJoue(pisteChoisie);
+      const motifSuivant = LETTRES[reglages.motifActif + 1];
+      let rangees = '';
+      for (let ligne = 0; ligne < nombreDeLignes(piste); ligne++) rangees += htmlRangeeDeGrille(piste, motif, ligne);
+      zoneMotif.innerHTML = `
+        <div class="daw-editeur__tete">
+          <strong>${piste.nom} : motif ${LETTRES[reglages.motifActif]}</strong>
+          <button type="button" data-act="copier"${motifSuivant ? '' : ' disabled'}>Copier vers ${motifSuivant || '—'}</button>
+          <button type="button" data-act="vider">Vider le motif</button>
+        </div>
+        ${htmlReglagesDuSon(piste, reglages)}
+        <div class="daw-defile"><div class="daw-grille">${rangees}</div></div>`;
+      pasAffiche = -1;
+    }
+
+    // La colonne entouree qui suit le rythme pendant la lecture
+    function effacerTete() {
+      zoneMotif.querySelectorAll('.tete').forEach((element) => element.classList.remove('tete'));
+      pasAffiche = -1;
+    }
+
+    function marquerPas(pas) {
+      effacerTete();
+      pasAffiche = pas;
+      zoneMotif.querySelectorAll(`.daw-pas[data-pas="${pas}"]`).forEach((element) => element.classList.add('tete'));
+    }
+
+    function animerTete() {
+      cancelAnimationFrame(animation);
+      const imageSuivante = () => {
+        if (!enLecture) return;
+        const editeur = editeurStrudel();
+        const cycle = editeur && editeur.repl.scheduler.now(); // position dans la lecture, en cycles
+        if (Number.isFinite(cycle) && cycle >= 0) {
+          const pas = Math.floor((cycle % 1) * PAS);
+          if (pas !== pasAffiche) marquerPas(pas);
+        }
+        animation = requestAnimationFrame(imageSuivante);
+      };
+      imageSuivante();
+    }
+
+    // ========== 6. Lecture ==========
+
+    function evaluerCode(editeur) {
+      Promise.resolve(editeur.evaluate()).then(() => {
+        const erreur = editeur.repl.state.evalError;
+        zoneStatut.textContent = erreur ? `Erreur : ${erreur.message || erreur}` : '';
+      });
+    }
+
+    function envoyerCode() {
+      const editeur = editeurStrudel();
+      if (!editeur) return;
+      editeur.setCode(codeComplet());
+      if (enLecture) evaluerCode(editeur);
+    }
+
+    // Un glissement modifie beaucoup de cases : le code n'est envoye qu'une fois
+    function planifierEnvoi() {
+      clearTimeout(minuterieEnvoi);
+      minuterieEnvoi = setTimeout(envoyerCode, 120);
+    }
+
+    function lancerLecture() {
+      const editeur = editeurStrudel();
+      if (!editeur) {
+        zoneStatut.textContent = 'Le REPL est encore en chargement…';
+        return;
+      }
+      // Un seul lecteur a la fois sur la page
+      document.querySelectorAll('strudel-editor').forEach((autre) => {
+        if (autre !== elementRepl && autre.editor) autre.editor.stop();
+      });
+      editeur.setCode(codeComplet());
+      enLecture = true;
+      evaluerCode(editeur);
+      animerTete();
+    }
+
+    function arreterLecture() {
+      const editeur = editeurStrudel();
+      if (editeur) editeur.stop();
+      enLecture = false;
+      cancelAnimationFrame(animation);
+      effacerTete();
+    }
+
+    // ========== 7. Actions de l'utilisateur ==========
+
+    function choisirPiste(id) {
+      pisteChoisie = id;
+      mettreAJourPistes();
+      afficherGrille();
+    }
+
+    function choisirMotif(id, numeroMotif) {
+      reglagesDe(id).motifActif = numeroMotif;
+      choisirPiste(id);
+      planifierEnvoi();
+    }
+
+    function demarrerNouveauMorceau(nouveauMorceau) {
+      morceau = nouveauMorceau;
+      pisteChoisie = 'batterie';
+      champBpm.value = morceau.bpm;
+      afficherPistes();
+      afficherGrille();
+      planifierEnvoi();
+    }
+
+    function basculerReglage(nom) {
+      const reglages = reglagesDe(pisteChoisie);
+      reglages[nom] = !reglages[nom];
+      mettreAJourPistes();
+      planifierEnvoi();
+    }
+
+    // Une case de la grille : sa ligne et son pas, lus sur le bouton
+    function positionDeLaCase(bouton) {
+      return { ligne: Number(bouton.dataset.ligne), pas: Number(bouton.dataset.pas) };
+    }
+
+    function caseEstAllumee(bouton) {
+      const { ligne, pas } = positionDeLaCase(bouton);
+      return motifJoue(pisteChoisie)[ligne][pas];
+    }
+
+    function allumerCase(bouton, allumee) {
+      const { ligne, pas } = positionDeLaCase(bouton);
+      const motif = motifJoue(pisteChoisie);
+      if (motif[ligne][pas] === allumee) return;
+      motif[ligne][pas] = allumee;
+      bouton.classList.toggle('on', allumee);
+      bouton.setAttribute('aria-pressed', allumee);
+      mettreAJourPistes(); // le • de la lettre change si le motif devient vide ou non
+      planifierEnvoi();
+    }
+
+    // Boutons marques data-act="..." : une fonction par action
+    const ACTIONS = {
+      piste() {}, // rien de plus : le clic dans la ligne a deja choisi la piste
+      motif(bouton) {
+        choisirMotif(pisteChoisie, Number(bouton.dataset.motif));
+      },
+      muet() {
+        basculerReglage('muet');
+      },
+      solo() {
+        basculerReglage('solo');
+      },
+      copier() {
+        const reglages = reglagesDe(pisteChoisie);
+        const motifSuivant = reglages.motifActif + 1;
+        reglages.motifs[motifSuivant] = copierMotif(motifJoue(pisteChoisie));
+        choisirMotif(pisteChoisie, motifSuivant);
+      },
+      vider() {
+        const reglages = reglagesDe(pisteChoisie);
+        reglages.motifs[reglages.motifActif] = creerMotifVide(trouverPiste(pisteChoisie));
+        mettreAJourPistes();
+        afficherGrille();
+        planifierEnvoi();
+      },
+    };
+
+    function quandOnClique(e) {
+      // Entree ou Espace sur une case : pas de pointerdown, donc on bascule ici
+      const bouton = e.target.closest('.daw-pas');
+      if (bouton && e.detail === 0) allumerCase(bouton, !caseEstAllumee(bouton));
+
+      const ligne = e.target.closest('[data-piste]');
+      if (ligne && ligne.dataset.piste !== pisteChoisie) choisirPiste(ligne.dataset.piste);
+
+      const action = e.target.closest('[data-act]');
+      if (action) ACTIONS[action.dataset.act](action);
+    }
+
+    // Volume, filtre, reverb, instrument, duree des notes : le nom du champ est le nom du reglage
+    function quandUnReglageChange(e) {
+      const champ = e.target.dataset.champ;
+      if (!champ) return;
+      const ligne = e.target.closest('[data-piste]');
+      const reglages = reglagesDe(ligne ? ligne.dataset.piste : pisteChoisie);
+      reglages[champ] = champ === 'instrument' ? e.target.value : arrondir(parseFloat(e.target.value));
+      planifierEnvoi();
+    }
+
+    // quand on clic on met l'inverse de letat de la case (actif case ou desactiver)
+    function quandOnAppuieSurLaGrille(e) {
+      const bouton = e.target.closest('.daw-pas');
+      if (!bouton || e.button !== 0) return;
+      e.preventDefault();
+      valeurPeinte = !caseEstAllumee(bouton);
+      allumerCase(bouton, valeurPeinte);
+    }
+
+    // En glissant, toutes les cases survolees prennent la meme valeur que la premiere
+    function quandOnGlisse(e) {
+      if (valeurPeinte === null) return;
+      const element = document.elementFromPoint(e.clientX, e.clientY);
+      const bouton = element && element.closest ? element.closest('.daw-pas') : null;
+      if (bouton && zoneMotif.contains(bouton)) allumerCase(bouton, valeurPeinte);
+    }
+
+    function quandOnRelache() {
+      valeurPeinte = null;
+    }
+
+    function quandLeBpmChange() {
+      const saisie = parseInt(champBpm.value, 10);
+      morceau.bpm = Math.min(240, Math.max(30, Number.isFinite(saisie) ? saisie : morceau.bpm));
+      champBpm.value = morceau.bpm;
+      planifierEnvoi();
+    }
+
+    // A, B, C, D changent le motif de la piste choisie. Espace lance ou arrete la lecture
+    const TOUCHES_DES_MOTIFS = ['KeyA', 'KeyB', 'KeyC', 'KeyD'];
+
+    function quandOnAppuieSurUneTouche(e) {
+      if (!studioActif || e.ctrlKey || e.metaKey || e.altKey) return;
+      const cible = e.target;
+      const onEcritDuTexte = /^(INPUT|SELECT|TEXTAREA)$/.test(cible.tagName) || (cible.closest && cible.closest('.cm-editor'));
+      if (onEcritDuTexte) return;
+
+      const numeroMotif = TOUCHES_DES_MOTIFS.indexOf(e.code);
+      if (numeroMotif >= 0) {
+        choisirMotif(pisteChoisie, numeroMotif);
+      } else if (e.code === 'Space' && cible.tagName !== 'BUTTON') {
+        e.preventDefault();
+        if (enLecture) arreterLecture();
+        else lancerLecture();
+      }
+    }
+
+    function brancherLesEvenements() {
+      racine.addEventListener('mousedown', (e) => {
+        studioActif = true;
+        // Un clic de souris ne donne pas le focus aux boutons, pour que Espace reste le raccourci de lecture
+        if (e.target.closest('button')) e.preventDefault();
+      });
+      document.addEventListener('mousedown', (e) => {
+        if (!racine.contains(e.target)) studioActif = false;
+      });
+
+      racine.addEventListener('click', quandOnClique);
+      racine.addEventListener('input', quandUnReglageChange);
+      racine.addEventListener('change', quandUnReglageChange);
+      zoneMotif.addEventListener('toggle', (e) => { reglagesOuverts = e.target.open; }, true);
+
+      zoneMotif.addEventListener('pointerdown', quandOnAppuieSurLaGrille);
+      document.addEventListener('pointermove', quandOnGlisse);
+      document.addEventListener('pointerup', quandOnRelache);
+      document.addEventListener('pointercancel', quandOnRelache);
+      document.addEventListener('keydown', quandOnAppuieSurUneTouche);
+
+      racine.querySelector('[data-role="play"]').addEventListener('click', lancerLecture);
+      racine.querySelector('[data-role="stop"]').addEventListener('click', arreterLecture);
+      racine.querySelector('[data-role="exemple"]').addEventListener('click', () => demarrerNouveauMorceau(creerMorceauExemple()));
+      racine.querySelector('[data-role="vide"]').addEventListener('click', () => demarrerNouveauMorceau(creerMorceauVide()));
+      champBpm.addEventListener('change', quandLeBpmChange);
+    }
+
+    // ========== 8. Demarrage ==========
+
+    // Le REPL se charge apres la page : on attend qu'il soit la pour y mettre le code
+    function afficherLeCodeQuandLeReplEstPret() {
+      let essais = 0;
+      const attente = setInterval(() => {
+        essais++;
+        const editeur = editeurStrudel();
+        if (editeur) {
+          clearInterval(attente);
+          editeur.setCode(codeComplet());
+          // Le composant peut reecrire son code initial juste apres
+          setTimeout(() => {
+            if (editeur.code !== codeComplet()) editeur.setCode(codeComplet());
+          }, 1000);
+          zoneStatut.textContent = '';
+        } else if (essais > 100) {
+          clearInterval(attente);
+          zoneStatut.textContent = 'REPL non chargé (connexion ?).';
+        }
+      }, 200);
+    }
+
+    morceau = creerMorceauExemple();
+    pisteChoisie = 'batterie';
+    afficherPistes();
+    afficherGrille();
+    brancherLesEvenements();
+    afficherLeCodeQuandLeReplEstPret();
+  })();
+</script>
