@@ -193,3 +193,29 @@ Le processus peut prendre quelques temps. Pendant l'analyse, Ghidra retrouve les
 - **Listing** (au centre) : les instructions en assembleur, ligne par ligne.
 - **Decompile** (à droite) : le pseudo-code C, c'est la partie la plus utile pour nous.
 - **Symbol Tree** (à gauche) : la liste des fonctions, des chaînes et des autres éléments trouvés.
+
+___
+
+## Étape 3 - Trouver le point d'entrée avec les références croisées
+Notre programme compilé, revenons sur notre message de tout à l'heure : "Mode administrateur activé!". Le code qui gère la condition d'affichage de notre message se trouve forcément près de notre message dans la logique.
+
+### 1. Retrouver notre chaine de caractères
+Dans le CodeBrowser, ouvrez le menu **Window > Defined Strings**. Ghidra affiche toutes les chaînes qu'il a trouvées dans le programme, avec leur adresse. C'est l'équivalent de `strings`, la commande que nous avons fait tout à l'heure.
+
+Dans le champ de filtre en bas du panneau, tapez `administrateur`. Vous devriez y trouver votre chaine de caracteres, associée à son addresse. 
+```
+00102027    "Mode administrateur active!"
+```
+![Ghidra - Fenêtre 'Defined Strings'](./ghidra_defined_strings.png)
+
+> *Les adresses de votre fenêtre peuvent différer de la démonstration.*
+
+### 2. Aller à la chaîne
+Double-cliquez sur la ligne. Le **Listing** se déplace à l'endroit où la chaîne est stockée dans le fichier. Remarquez que Ghidra lui a donné un nom (du genre `s_Mode_administrateur_active!_00102027`) et qu'il indique, juste au-dessus, une ligne qui commence par **XREF**.
+
+### 3. Suivre la référence croisée (XREF)
+Une **référence croisée** ("cross-reference", ou **XREF**) permet de savoir quelle partie du programme utilise cette donnée. Ici, la ligne XREF ressemble à ceci :
+![Référence croisée](./ghidra_xref.png)
+
+Concentrons-nous sur cet affichage - elle est composée de 
+Elle nous dit que la chaîne est utilisée par la fonction `FUN_00101159`, à l'adresse `001011b0`. Double-cliquez sur cette ligne : Ghidra saute directement dans le code qui utilise la chaîne.
