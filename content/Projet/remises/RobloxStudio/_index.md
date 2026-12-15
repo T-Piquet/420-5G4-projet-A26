@@ -6,15 +6,15 @@ weight = 2
 +++
 
 > [!info]
-> Description du projet et de l'équipe.
+> Projet individuel réalisé par Matthieu Pierre Luné dans le cadre du cours 420-5G4.
 
-## Roblox Studio : fonctionnement et comparaison avec Unity et Unreal Engine
+## Roblox Studio : fonctionnement et architecture client-serveur
 
 Par Matthieu Pierre Luné.
 
-### Modèle client-serveur et architecture
+### Contenu du projet
 
-<!-- TODO : 2-3 phrases sur ce que couvre le projet (à rédiger toi-même). -->
+Ce projet présente Roblox Studio, l'application de développement gratuite qui sert à créer les jeux dans la plateforme Roblox. On y voit comment un jeu est organisé (le *data model*), comment on le programme en Luau et comment le client et le serveur communiquent.
 
 - [Veille technologique](veille_techno/)
 - [Notes de cours](notes_de_cours/)
