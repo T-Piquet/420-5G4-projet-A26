@@ -164,8 +164,8 @@ func _on_exit_monde_body_entered(body: Node2D) -> void:
 
 Ajouter également l'interface utilisateur (UI) du joueur dans la scène `monde` en effectuant un copier-coller depuis la scène `plage`.
 
-> [!warning]
-> Testez votre jeu après chaque étape en cliquant sur **Play** et pensez à **enregistrer votre projet** régulièrement.
+>[!caution]
+> Testez votre jeu après chaque étape en cliquant sur **Play** pour lancer le jeu complet ou sur **Play Scene** pour lancer uniquement la scène en cours. Pensez également à **enregistrer** régulièrement votre projet.
 
 ![alt text](enregistrement.png)
 
@@ -175,6 +175,41 @@ Ajouter également l'interface utilisateur (UI) du joueur dans la scène `monde`
 
 ### Creation d'ennemie
 
+#### Étape 1: creation de l'ennemie
+pour la creation de de l'ennemie nous commeçons par créer une nouvelle nodes
+ennemey 
+
+
+copier tout les element du premier ennemie et le mettre dans le nouveau ennemy
+
+connecter les area2d au signaux deja existant
+
+#### Etape 2: Configurer les sprites
+cliquer sur sprite puis spriteframe 
+
+supprimer les animation de base et créer les animation suivate en cliquant sur la petite fiche avec le plus 
+
+cliquer sur le bouton en forme de grille pour importer votre spritesheet dans votre sprite frame localiser ennemy_sprite
+
+découper le spritesheet dans les bonne mesure et importer chaque frame slon les animation idle, moving, death
+
+>[!caution]
+> enlever le loop de l'animation death
+
+resultat attendue
+
+#### Set changement de scene
+
+#### set couleur ver_ou
+
 ### Creation point de soin
 
-### (Boss)
+#### Map a créer
+
+#### Le code todo
+
+### Bonus generation procédural
+
+> [!info]
+> lien video pour savoir comment faire de la generation procedural
+> 
