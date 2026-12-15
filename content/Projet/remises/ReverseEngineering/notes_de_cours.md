@@ -167,6 +167,7 @@ Dans le **Symbol Tree**, ouvrir **Functions** et double-cliquer sur `main`. Dans
 
 ## 8. Commandes et outils usuels
 
+<<<<<<< HEAD
 Voici quelques commandes linux qui nous donnent beaucoup d'information sur un binaire
 
 ### Commandes Linux
@@ -236,6 +237,10 @@ Le programme détecte s'il roule dans une machine virtuelle et refuse de s'exéc
 
 La protectin la plus efficace c'est de ne pas mettre le code sensible dans le programme du client. Par exempl, une validation de liscence faite sur un serveur ne peut pas etre lue dans le binaire
 
+=======
+## 9. Les protections contre le reverse engineering
+
+>>>>>>> cbfbdb5 (Test d'utilisation de Ghidra)
 ## 10. Reverse engineering et IA
 
 Depuis l'arrivée de l'IA, le reverse engineering est devenu plus rapide et plus accessible.
@@ -247,10 +252,13 @@ heures.
 
 ## 11. Conclusion
 
+<<<<<<< HEAD
 Le reverse engineering consiste à comprendre un programme sans avoir son code source. Comme la compilation fait perdre beaucoup d'information, il faut reconstruire la logique à partir du binaire. On combine l'analyse statique (lire le code avec Ghidra, `strings`, `objdump`) et l'analyse dynamique (l'exécuter avec `gdb`, `ltrace`, `strace`).
 
 C'est une compétence essentielle en cybersécurité : elle sert à analyser des malwares, à trouver des vulnérabilités et à comprendre des logiciels sans documentation. Les protections comme l'obfuscation et le packing la rendent plus difficile, mais pas impossible. Avec l'IA, elle devient plus rapide et plus accessible. Il faut cependant toujours respecter les lois et les licences des logiciels qu'on analyse.
 
+=======
+>>>>>>> cbfbdb5 (Test d'utilisation de Ghidra)
 ## 12. Sources
 
 - https://fr.wikipedia.org/wiki/R%C3%A9tro-ing%C3%A9nierie
