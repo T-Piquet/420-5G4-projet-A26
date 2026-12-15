@@ -42,3 +42,4 @@ Une façon plus proactive d'utiliser un LLM pour ses recherches pourrait de lui 
 ## Resources supplémentaires
 - **YouTube:** Low Level Learning [everything is open source if you know reverse engineering](https://www.youtube.com/watch?v=m0XAPRAOJ8A)
 - **Logiciel:** Ghidra [Github](https://github.com/NationalSecurityAgency/ghidra)
+- **Guide AWS:** [Lien](https://builder.aws.com/content/3Ksb6VyeK0u3Ossa1CTd8vwvnTH/reverse-engineering-for-developers-understand-how-software-works-from-the-inside-out)
