@@ -9,7 +9,7 @@ weight = 3
 
 Les bases de données vectorielles prédatent l'éclosion en popularité de l'IA générative. Contrairement à ce que l'on pourrait penser, c'est une technologie qui n'est pas dépendante de l'IA. Cependant, l'IA rend cette technologie significativement plus efficace, ce qui explique son essor dans le domaine de la science des données depuis quelques années. Sans oublier son expansion commerciale (Pinecone, Weaviate, Qdrant, Milvus, ...).
 
-L'on peut définir les bases de données vectorielles, en termes simplistes, comme étant un sytème de données qui stocke un ensemble de données en les représentant par des vecteurs multidimensionnels. Ces données ne sont pas obligées d'être du texte. Ces données peuvent aussi être des images, des vidéos, des audios, des documents et plus encore.
+L'on peut définir les bases de données vectorielles, en termes simplistes, comme étant un système de données qui stocke un ensemble de données en les représentant par des vecteurs multidimensionnels. Ces données ne sont pas obligées d'être du texte. Ces données peuvent aussi être des images, des vidéos, des audios, des documents et plus encore.
 
 En représentant les données par des vecteurs, l'on facilite la recherche _par similarité_ dans la base de données. C'est-à-dire que l'on peut trouver des valeurs dans notre base de données qui _ressemblent_ à notre requête sans exactement y correspondre. Comment? Eh bien, il faut comprendre que la requête est aussi transformée en vecteur. Ainsi, par des calculs de mesure de distances sur les vecteurs, l'on peut trouver les vecteurs les plus proches du vecteur de notre requête. Par conséquent, l'on trouve les données dont la _signification_ est similaire à notre requête.
 
@@ -37,9 +37,9 @@ https://ena.etsmtl.ca/pluginfile.php/2003890/mod_resource/content/0/Chapitre%201
 
 | Terme               | Définition                                                                                                      |
 | ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Embedding           | Formatage de données compréhensibles à l'humain en données compréhensible pour une machine.                     |
+| Embedding           | Formatage de données compréhensibles à l'humain en données compréhensibles pour une machine.                    |
 | Embedding vecteur   | Formatage de données compréhensibles à l'humain en vecteurs.                                                    |
-| Base de données     | Ensemble de données regroupées de manières organisée. On fait y fait des requêtes afin d'interragir avec elle.  |
+| Base de données     | Ensemble de données regroupées de manière organisée. On y fait des requêtes afin d'interagir avec elle.         |
 | RAG agentique       | _Retrieval augmented generation_ : Récupération des données pertinentes pour ajouter du contexte à un agent IA. |
 | Mesures de distance | En calcul vectoriel, c'est un calcul qui permet de déterminer la distance qui sépare deux vecteurs.             |
 
@@ -56,23 +56,23 @@ https://weaviate.io/blog/what-is-a-vector-database
 
 #### Quelle est la différence ?
 
-Vous êtes déjà familiers avec les bases de données et vous savez déjà comment y stocker des données ainsi que comment y faire des requêtes. Cependant, vous ne travaillez probablement pas avec des bases de données vectorielles dans le cadre de vos projets dans ce programme. Vous travaillez sur des bases de données traditionnelles, où les données sont typiquement stockées telles qu'elles ont été entrées (selon le type défini de chaque colonne), sauf dans certains cas comme les mots de passe ou les images, où l'on utilise respectivement le hachage ou des données binaires. Vos données sont alors stockées selon une structure bien précise avec des colonnes définies. Puis, lorsque vous faites des requêtes, vous entrez des critères spécifiques et en retour vous obtenez des données qui y correspondent strictement.
+Vous êtes déjà familiers avec les bases de données et vous savez déjà comment y stocker des données ainsi que comment y faire des requêtes. Cependant, vous ne travaillez probablement pas avec des bases de données vectorielles dans le cadre de vos projets dans ce programme. Vous travaillez sur des bases de données traditionnelles, où les données sont typiquement stockées telles qu'elles ont été entrées (selon le type défini de chaque colonne), sauf dans certains cas comme les mots de passe ou les images, où l'on utilise respectivement le hachage ou des données binaires. Vos données sont alors stockées selon une structure bien précise avec des colonnes définies. Puis, lorsque vous faites des requêtes, vous entrez des critères spécifiques et, en retour, vous obtenez des données qui y correspondent strictement.
 
-En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données vectorielle va aussi stocker le embedding des données entrées. Ainsi la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
+En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données vectorielle va aussi stocker le embedding des données entrées. Ainsi, la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
 
 !["Types de recherche"](https://weaviate.io/assets/images/Traditional_Search_X_Vector_Search-ec0fdcddf8c7b8d155fc28abd0399a72.jpg "Recherche sémantique vs recherche traditionnelle")
 
-Prenons un exemple afin que vous puissiez faire la distinction entre la recherche par similarité et la recherche par mot clé. La recherche par similarité s'apparente aux recherches que vous faites sur _Google_. Si vous tapez « école francophone », vous n'obtiendrez pas uniquement des pages contenant exactement ces deux mots, mais aussi des résultats évoquant « lycée », « collège », « français », « établissement » ou « enseignement ». On cherche ici par sens, par similarité. Tandis qu'une recherche par mot-clé ressemble d'avantage à lorsque vous vous faites `ctrl+F` sur une page où vous tapez « école » : seuls les extraits contenant explicitement ce mot ressortiront.
+Prenons un exemple afin que vous puissiez faire la distinction entre la recherche par similarité et la recherche par mot-clé. La recherche par similarité s'apparente aux recherches que vous faites sur _Google_. Si vous tapez « école francophone », vous n'obtiendrez pas uniquement des pages contenant exactement ces deux mots, mais aussi des résultats évoquant « lycée », « collège », « français », « établissement » ou « enseignement ». On cherche ici par sens, par similarité. Tandis qu'une recherche par mot-clé ressemble davantage à lorsque vous faites `ctrl+F` sur une page où vous tapez « école » : seuls les extraits contenant explicitement ce mot ressortiront.
 
-Maintenant, comment savoir quand utiliser la base de données vectorielle plutôt que la traditionnelle? C'est ce que nous verrons dans la prochaine section.
+Maintenant, comment savoir quand utiliser la base de données vectorielle plutôt que la traditionnelle ? C'est ce que nous verrons dans la prochaine section.
 
 #### Lequel utiliser ?
 
 Pour savoir quand utiliser une base de données vectorielle plutôt qu'une base de données traditionnelle, il faut tout simplement se demander ce que l'on veut faire avec les données qui y seront stockées.
 
-Si vous avez besoin que votre base de données vous retourne des données spécifiques lorsque vous l'interrogez, comme nous l'avons vu précédemment, il n'est pas nécessaire d'envisager une base de données vectorielle. Par ailleurs, si vos données doivent être stockées selon une structure bien précise, il vaut mieux utiliser une base de données traditionnelle. Par contre, **si vous avez besoin que votre base de données vous retourne des données qui sont dans la même veine que votre requête, sans y correspondre exactement**, la base de donnée vectorielle peut être pertinente dans votre cas. _Surtout si vous voulez stocker un volume important de données_. C'en est par exemple souvent le cas dans les systèmes RAG.
+Si vous avez besoin que votre base de données vous retourne des données spécifiques lorsque vous l'interrogez, comme nous l'avons vu précédemment, il n'est pas nécessaire d'envisager une base de données vectorielle. Par ailleurs, si vos données doivent être stockées selon une structure bien précise, il vaut mieux utiliser une base de données traditionnelle. Par contre, **si vous avez besoin que votre base de données vous retourne des données qui sont dans la même veine que votre requête, sans y correspondre exactement**, la base de données vectorielle peut être pertinente dans votre cas. _Surtout si vous voulez stocker un volume important de données_. C'en est par exemple souvent le cas dans les systèmes RAG.
 
-Cependant, si vous choisissez d'utiliser une base de données vectorielle, assurez-vous que vous en avez absolument besoin, car, comme nous le verrons dans le chapitre suivant, c'est une base de données parfois plus complexe et qui demande _généralement_ plus de ressource qu'une base de données traditionnelle.
+Cependant, si vous choisissez d'utiliser une base de données vectorielle, assurez-vous que vous en avez absolument besoin, car, comme nous le verrons dans le chapitre suivant, c'est une base de données parfois plus complexe et qui demande _généralement_ plus de ressources qu'une base de données traditionnelle.
 
 > [!IMPORTANT]
 > Retenez bien ceci : l'un n'est pas meilleur que l'autre. _Tout dépend des besoins d'utilisation._
@@ -83,9 +83,9 @@ Parfois, les besoins d'utilisation demandent que l'on combine les caractéristiq
 
 Illustrons.
 
-Imaginons que vous voulez qu'une application de streaming de séries vous retourne des comédies, un peu _tranche de vie_. Vous tapez donc "drôle tranche de vie" dans la barre de recherche de cette application.
-Par recherche sémantique, l'application vous retourne une panoplie de séries dans cette veine. Mais c'en est trop. Vous filtrez donc les résultats pour n'afficher que les séries originalement en français. L'application va donc chercher par mot-clé comme dans une base de donnée traditionnelle. Elle ne retournera que toutes les séries dont la valeur pour la colonne « langue d'origine » est « français ».
-Si, pour votre filtre « français », on continuait d'utiliser la recherche sémantique, vous auriez probablement des résultats ou les films sont dans d'autres langues, mais ont peut-être lieu en France ou qui ont rapport avec la langue française. Ce n'est pas ce que vous cherchez, ce qui peut vous frustrer.
+Imaginons que vous voulez qu'une application de streaming de séries vous retourne des comédies, un peu _tranche de vie_. Vous tapez donc « drôle tranche de vie » dans la barre de recherche de cette application.
+Par recherche sémantique, l'application vous retourne une panoplie de séries dans cette veine. Mais c'en est trop. Vous filtrez donc les résultats pour n'afficher que les séries originalement en français. L'application va donc chercher par mot-clé comme dans une base de données traditionnelle. Elle ne retournera que toutes les séries dont la valeur pour la colonne « langue d'origine » est « français ».
+Si, pour votre filtre « français », on continuait d'utiliser la recherche sémantique, vous auriez probablement des résultats où les films sont dans d'autres langues, mais ont peut-être lieu en France ou ont rapport avec la langue française. Ce n'est pas ce que vous cherchez, ce qui peut vous frustrer.
 
 ```text
 Get {
@@ -115,7 +115,7 @@ Nous verrons à présent quels sont les processus impliqués dans les bases de d
 > 1. Le stockage dans la base de données
 > 1. La recherche
 
-À travers l'explication de toutes ces étapes, nous itiliseront un type de données pour illustrer le tout : _Des couleurs_.
+À travers l'explication de toutes ces étapes, nous utiliserons un type de données pour illustrer le tout : _des couleurs_.
 
 #### La préparation des données
 
@@ -126,11 +126,11 @@ Nous devrons convertir nos documents de données en _chunk_.
 > [!TIP] **_Chunk_**
 > Petite unité de donnée à _embedder_. C'est un **morceau** de nos documents découpés.
 
-À titre illustratif, notre document serait un simple nuancier de couleur. Il contiendrait les couleurs suivantes (liste de couleur générée par l'IA) :
+À titre illustratif, notre document serait un simple nuancier de couleurs. Il contiendrait les couleurs suivantes (liste de couleurs générée par l'IA) :
 
 `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700), Noir (#000000), Gris (#808080), Blanc (#FFFFFF)`
 
-Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
+Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur, soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
 
 Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois chunks à embedder. On aurait alors 3 vecteurs.
 
@@ -138,17 +138,17 @@ Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid 
 | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron / Brun (#8B4513), Bordeaux (#800020), Doré (#FFD700)` | `Noir (#000000), Gris (#808080), Blanc (#FFFFFF)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
 
-Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de recherche `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
+Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de rechercher `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
 
 > Quelle est la plus petite fraction de mon document que je peux créer **sans perdre le sens de l’information** ?
 
 Dans notre cas, chaque couleur de notre nuancier représenterait un _chunk._
 
-Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver l'on peut définir un nombre de caractère de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
+Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver, l'on peut définir un nombre de caractères de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
 
 {{% expand title=">[!TIP] Je n'ai pas compris le principe de chevauchement" %}}
 
-Illustration de découpage avec et sans chevauchement (découpage effectué par un IA selon le nombre caractères que j'ai défini) :
+Illustration de découpage avec et sans chevauchement (découpage effectué par une IA selon le nombre de caractères que j'ai défini) :
 
 | Sans chevauchement (60 `char` par _chunk_)                                                                                                                                                                                                                                                                                                                                                                                                                 | Avec chevauchement (60 `char` par _chunk_, chevauchement de 10 `char`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -156,7 +156,7 @@ Illustration de découpage avec et sans chevauchement (découpage effectué par 
 
 {{% /expand %}}
 
-Par ailleurs, en créant nos _chunks_, il faut prendre en considération la limite de token par _chunk_ que nous impose le modèle que nous utiliserons pour notre embedding.
+Par ailleurs, en créant nos _chunks_, il faut prendre en considération la limite de tokens par _chunk_ que nous impose le modèle que nous utiliserons pour notre embedding.
 
 Ainsi, la taille minimale de nos _chunks_ doit être telle qu'ils demeurent compréhensibles pris seuls. Et la taille maximale de nos _chunks_ ne doit pas dépasser la limite de tokens imposée par le modèle d'embedding choisi. On vise la taille minimale par _chunk_.
 
@@ -165,9 +165,9 @@ https://unstructured.io/blog/chunking-for-rag-best-practices
 
 #### Le _filtering_
 
-Nous avions précedemment vu le concept de filtrer des données de manière complémentaire à la recherche sémantique. Soit de prendre les données d'un ensemble qui ne correspondent qu'à des caractéristiques bien définis. Souvenez-vous de l'exemple oèu l'on filtrait une liste de séries pour que nous soit retourné que des séries dont la colonne "langue" est égale à français. Sachez que l'on considère chaque caractéristique de chaque donnée comme étant une métadonnée. Ainsi lorsque l'on filtre un ensemble de données, on les filtre selon les métadonnées qui correspondent à nos données. Ainsi, nous pourrions dire que les caractéristiques de nos couleurs sont leur température, leur saturation, leur clarté et leur teinte. Chacune de nos couleurs (soit de nos _chunks_) contiennent des valeurs pour ces caractéristiques : Ces valeurs sont leurs métadonnées.
+Nous avions précédemment vu le concept de filtrer des données de manière complémentaire à la recherche sémantique. Soit de prendre les données d'un ensemble qui ne correspondent qu'à des caractéristiques bien définies. Souvenez-vous de l'exemple où l'on filtrait une liste de séries pour que ne nous soient retournées que des séries dont la colonne « langue » est égale à français. Sachez que l'on considère chaque caractéristique de chaque donnée comme étant une métadonnée. Ainsi, lorsque l'on filtre un ensemble de données, on les filtre selon les métadonnées qui correspondent à nos données. Ainsi, nous pourrions dire que les caractéristiques de nos couleurs sont leur température, leur saturation, leur clarté et leur teinte. Chacune de nos couleurs (soit de nos _chunks_) contient des valeurs pour ces caractéristiques : ces valeurs sont leurs métadonnées.
 
-Valeurs dans le tableau générée par l'IA
+Valeurs dans le tableau générées par l'IA
 
 | Attribut        | Rouge (`#FF0000`) | Orange (`#FFA500`) | Jaune (`#FFFF00`) | Vert (`#008000`) | Bleu (`#0000FF`) | Turquoise (`#40E0D0`) | Violet (`#800080`) | Rose (`#FFC0CB`) | Marron (`#8B4513`) | Blanc (`#FFFFFF`) | Gris (`#808080`) | Noir (`#000000`) | Beige (`#F5F5DC`) | Bleu marine (`#000080`) | Bordeaux (`#800020`) | Doré (`#FFD700`) |
 | --------------- | ----------------- | ------------------ | ----------------- | ---------------- | ---------------- | --------------------- | ------------------ | ---------------- | ------------------ | ----------------- | ---------------- | ---------------- | ----------------- | ----------------------- | -------------------- | ---------------- |
@@ -178,26 +178,26 @@ Valeurs dans le tableau générée par l'IA
 
 Ainsi, l'on comprend que les métadonnées sont structurées.
 
-Toutefois il faut savoir que le filtrage peut se faire avant ou après la recherche sémantique.
+Toutefois, il faut savoir que le filtrage peut se faire avant ou après la recherche sémantique.
 
-Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage**. Ainsi l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas dutout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on fait donc la recherche que sur ces couleurs. On garanti donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
+Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage**. Ainsi, l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas du tout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on ne fait donc la recherche que sur ces couleurs. On garantit donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
 
 > [!TIP] ANN (recherche approximative des plus proches voisins)
 > Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.
 > https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor
 
-En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et que en retirant le rouge avec notre filtre `température = froide`, on a cassé le raccourcis vers violet, ainsi le violet, bien qu'étant une couleur froide, ne sera pas considérée lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
+En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et qu'en retirant le rouge avec notre filtre `température = froide`, on a cassé le raccourci vers violet ; ainsi le violet, bien qu'étant une couleur froide, ne sera pas considéré lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
 
 Faudrait-il donc filtrer après la recherche vectorielle?
 
 Lorsque l'on parle de filtrage après la recherche vectorielle, on parle de **post-filtrage**. Ainsi, l'algorithme ANN ne peut être cassé.
-Toutefois, il faut savoir qu'avant de faire une recherche vectorielle, l'on définie généralement le nombre de résultats que l'on souhaiterait qui nous soient retournées. On parle du `top-k`. Ainsi, si l'on défini notre nombre de résultat à disons 10, la recherche vectorielle nous retournera 10 résultats. Cependant, ces 10 résultats ne sont pas encore filtrés! Ainsi, lorsque l'on filtre les métadonnées de nos résultats après la recherche, l'on obtient souvent moins de résultats que ce qui était attendu.
+Toutefois, il faut savoir qu'avant de faire une recherche vectorielle, l'on définit généralement le nombre de résultats que l'on souhaiterait qui nous soient retournés. On parle du `top-k`. Ainsi, si l'on définit notre nombre de résultats à disons 10, la recherche vectorielle nous retournera 10 résultats. Cependant, ces 10 résultats ne sont pas encore filtrés ! Ainsi, lorsque l'on filtre les métadonnées de nos résultats après la recherche, l'on obtient souvent moins de résultats que ce qui était attendu.
 
-Par exemple, disons que nous voulions que notre recherche vectorielle nous retourne 3 couleurs (`k = 3`). Disons quelle nous retourne Jaune, Turquoise et Orange. Ce n'est pas le résultat final, car nous n'avons pas encore passé notre filtre `température = froide`. Une fois ce filtre appliqué, notre résultat final n'est qu'une seule couleur, le turquoise, alors que nous en voulions 3.
+Par exemple, disons que nous voulions que notre recherche vectorielle nous retourne 3 couleurs (`k = 3`). Disons qu'elle nous retourne Jaune, Turquoise et Orange. Ce n'est pas le résultat final, car nous n'avons pas encore passé notre filtre `température = froide`. Une fois ce filtre appliqué, notre résultat final n'est qu'une seule couleur, le turquoise, alors que nous en voulions 3.
 
 Il y a-t-il une autre solution?
 
-Vous avez peut-être remarqué que les filtres jusqu'à présents ne touchaient qu'aux métadonnées. Ainsi pour toucher aux métadonnées il faut observer les données avant ou après la recherche vectorielle, qui agit sur la représentation vectorielle de ces données. Donc il semblerait que le filtrage soit toujours une étape distincte. Cependant, il existe ce que l'on appelle le _Single-Stage Filtering_, développé par _Pinecone_, oèu l'on combine les index de métadonnées avec les index des vecteurs. Ainsi, l'on passe le filtre durant la recherche sémantique. Il n'est donc plus question d'étape distincte pour le fitrage. On ne casse plus l'algorithme ANN et on évite le retour de données inférieur au `k` défini.
+Vous avez peut-être remarqué que les filtres jusqu'à présent ne touchaient qu'aux métadonnées. Ainsi, pour toucher aux métadonnées, il faut observer les données avant ou après la recherche vectorielle, qui agit sur la représentation vectorielle de ces données. Donc, il semblerait que le filtrage soit toujours une étape distincte. Cependant, il existe ce que l'on appelle le _Single-Stage Filtering_, développé par _Pinecone_, où l'on combine les index de métadonnées avec les index des vecteurs. Ainsi, l'on passe le filtre durant la recherche sémantique. Il n'est donc plus question d'étape distincte pour le filtrage. On ne casse plus l'algorithme ANN et on évite le retour de données inférieur au `k` défini.
 
 https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 
@@ -206,16 +206,16 @@ https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 Le _embedding_ est un processus impliqué dans la représentation de toutes les données de la base de données et dans la représentation des requêtes faites auprès des bases de données.
 
 Nous savons que le _embedding_ vectoriel est le processus de transformer une donnée compréhensible à l'humain en un vecteur multidimensionnel compréhensible pour une machine. Généralement, la valeur de chaque dimension pour un vecteur est un nombre à virgule flottante (soit `float`) se trouvant entre `-1` et `1` ou `0` et `1`. Donc, après avoir séparé nos données en _chunks_, l'on passe chacun de nos _chunks_ dans notre embeddeur.
-Mais pourquoi représenter chaque _chunk_ en _liste_ de `float` plutôt qu'en un seul float? Car plus on a de dimensions, plus on peut plus précisément définir notre morceau de donnée auprès de la machine.
+Mais pourquoi représenter chaque _chunk_ en _liste_ de `float` plutôt qu'en un seul `float` ? Car plus on a de dimensions, plus on peut précisément définir notre morceau de donnée auprès de la machine.
 
 Illustrons.
 
-Serait-il logique de seulement définir des couleurs que par leur température? Sur un échelle de chaud à froid, l'on placerait toutes le couleurs en rangée. Cependant, si l'on souhaite connaître quelles couleurs de notre nuancier sont les plus sombres qu'à partir de cette échelle, on ne n'y arrivera pas. D'ouè la nécessité de donner plusieurs dimensions à nos vecteurs.
+Serait-il logique de seulement définir des couleurs que par leur température? Sur une échelle de chaud à froid, l'on placerait toutes les couleurs en rangée. Cependant, si l'on souhaite connaître quelles couleurs de notre nuancier sont les plus sombres à partir de cette échelle, on n'y arrivera pas. D'où la nécessité de donner plusieurs dimensions à nos vecteurs.
 
 > [!IMPORTANT]
-> À titre illustratif, nous représenterons les dimensions des vecteurs avec des caractéristiques coompréhensibles à l'humain. Toutefois, sachez que les dimensions de nos vecteurs ne sont pas aussi explicites que ''température'', ''clarté'' ou ''teint'', comme pour les métadonnées. **_Les dimensions des vecteurs ne sont compréhensibles qu'à la machine_**. Le seul rôle de la personne qui crée le embedding, est de définir le nombre de dimension (typiquement 256, 512, ou 1 024 dimensions) désiré dans l'espace d'embedding ouè se retrouveront chacun des vecteurs.
+> À titre illustratif, nous représenterons les dimensions des vecteurs avec des caractéristiques compréhensibles à l'humain. Toutefois, sachez que les dimensions de nos vecteurs ne sont pas aussi explicites que « température », « clarté » ou « teinte », comme pour les métadonnées. **_Les dimensions des vecteurs ne sont compréhensibles qu'à la machine_**. Le seul rôle de la personne qui crée le embedding est de définir le nombre de dimensions (typiquement 256, 512 ou 1 024 dimensions) désiré dans l'espace d'embedding où se retrouveront chacun des vecteurs.
 
-Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiques. Disons que nous avons un axe dans notre espace vectoriel pour la température, la clarté et la saturation. Donc nous aurions un axe qui va de chaud à froid, un autre qui va de sombre à clair, puis un autre qui va de terne à vif. Le fait que nous avons plusieurs axes pour définir nos données, il y a plus d'éléments par lesquels distinguer les données entre elle. Donc, plus on a de de dimension dans notre espace vectoriel, plus l'on a une séparation fine entre les éléments. Et des éléments proche les uns des autres dans cet espace sont reconnus comme étant similaires.
+Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiques. Disons que nous avons un axe dans notre espace vectoriel pour la température, la clarté et la saturation. Donc, nous aurions un axe qui va de chaud à froid, un autre qui va de sombre à clair, puis un autre qui va de terne à vif. Le fait que nous avons plusieurs axes pour définir nos données fait qu'il y a plus d'éléments par lesquels distinguer les données entre elles. Donc, plus on a de dimensions dans notre espace vectoriel, plus l'on a une séparation fine entre les éléments. Et des éléments proches les uns des autres dans cet espace sont reconnus comme étant similaires.
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <div id="color-space-3d" style="width: 100%; height: 520px;"></div>
@@ -317,11 +317,13 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
 
 _Script généré par l'IA_
 
-En effet, regardez le graphique ci-dessus. le jaune et le doré sont prêts l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois le jaune et le bleu marine sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
+En effet, regardez le graphique ci-dessus : le jaune et le doré sont près l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois, le jaune et le bleu marine sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
 
-Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes (avec des définitions qui nous sont abstraites) de l'espace vectoriel ouè il traduira les _chunks_ en vecteurs.
+Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte où l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le brun seraient proches dans leur espace vectoriel. Cependant, dans un contexte où l'on les classifie plutôt selon leur température, le vert et le brun seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes (avec des définitions qui nous sont abstraites) de l'espace vectoriel où il traduira les _chunks_ en vecteurs.
 
-Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforme pas les données en vecteur de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel ouè les axes sont clarté, température et saturation puis un autre espace vectoriel ou les axes sont teinte, ''primarité'' (proximité aux couleurs primaires) et reflectivité. Ainsi deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient [equipollents](https://dictionnaire.lerobert.com/definition/equipollent). Alors que la donnée qu'ils représentent est identique. D'ouè l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être ''_embeddée_'' afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est ''couleur de la chair d'un saumon'', la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elles. Le modèle d'embedding par les connaissances avec lesquels il a été entraîné sait que la couleur de la chair du saumon est assez terne, plutôt chaude et assez clair. Le vecteur de la requête serait donc `[-0.3, 0.6, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
+Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforment pas les données en vecteurs de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel où les axes sont clarté, température et saturation, puis un autre espace vectoriel où les axes sont teinte, « primarité » (proximité aux couleurs primaires) et réflectivité. Ainsi, deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient pas [équipollents](https://dictionnaire.lerobert.com/definition/equipollent), alors que la donnée qu'ils représentent est identique. D'où l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être « _embeddée_ » afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est « couleur de la chair d'un saumon » : la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elle. Le modèle d'embedding, par les connaissances avec lesquelles il a été entraîné, sait que la couleur de la chair du saumon est assez terne, plutôt chaude et assez claire. Le vecteur de la requête serait donc `[-0.3, 0.6, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
+
+https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=fr
 
 #### Le stockage dans la base de données
 
