@@ -393,10 +393,22 @@ Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs pa
 
 On observe que les clusters n'ont pas finis avec un nombre environ égal de données. En fait, ce n'est pas le but de l'algorithme IVF. Son but est de regrouper les vecteurs les plus proches ensemble. Tout simplement. Et en observant les données, le résultat est effectivement cela, les couleurs qui se ressemblent le plus entre elles, sont regroupées ensemble, avec le nombre de cluster défini précédemment, soit de `4`.
 
-Ainsi, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnés associées aux chunks. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
+Qu'en est-il des _chunks_ et métadonnées dont nous avions parlées plus haut? Eh bien, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnées associées aux chunks. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
 
-- Vecteur : `[-0.1, 0.2, 0.8]` | Chunk : `"Beige (#F5F5DC)"` | Métadonnée : `température=chaude`, `saturation=faible`, `clarté=élevée`, `teinte=jaune-orangée`
-- Vecteur : `[-1, 0, 1]` | Chunk : `"Blanc (#FFFFFF)"` | Métadonnée : `température=neutre`, `saturation=nulle`, `clarté=élevée`, `teinte=aucune`
+- id : `07` | Vecteur : `[-0.1, 0.2, 0.8]` | Chunk : `"Beige (#F5F5DC)"` | Métadonnée : `température=chaude`, `saturation=faible`, `clarté=élevée`, `teinte=jaune-orangée`
+- id : `02` | Vecteur : `[-1, 0, 1]` | Chunk : `"Blanc (#FFFFFF)"` | Métadonnée : `température=neutre`, `saturation=nulle`, `clarté=élevée`, `teinte=aucune`
+
+Pourquoi indexer les vecteurs ainsi? Car cela évite de comparer chaque vecteur à notre vecteur de requête lors de la recherche. Cela devient rapidement très long si notre BD vectorielle contient des millions de vecteurs. En créant des clusters, l'on peut plutôt comparer notre requête à chacun des _centroides_ de notre requête, choisir un nombre `x` des centroides les plus proches, et ensuite faire la comparaison de la requête avec chacun des vecteurs du top `x` de clusters dont le centroide est le plus proche de la requête.
+Par exemple, on peut choisir de chercher un seul centroide le plus proche de notre requête « couleur de la chair d'un saumon » `[-0.3, 0.6, 0.4]`. C'est le centroide [-0.55, 0.1, 0.9]. Nous comparons donc notre requête avec tous les vecteurs appartenant au cluster de ce centroide soit :
+
+- Beige `[-0.1, 0.2, 0.8]`
+- Blanc `[-1, 0, 1]`
+
+On obtient alors que le vecteur le plus proche dans le cluster du centroide le plus proche de la requête est : Beige `[-0.1, 0.2, 0.8]`.
+
+Comment obtient-on ces résultats, comment calcule-t-on les distances entre vecteur pour faire la recherche sémantique? C'est ce que nous verrons dans la prochaine section.
+
+https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-to-choose-it-over-hnsw.md
 
 #### Les recherches dans la base de données
 
