@@ -128,15 +128,15 @@ Nous devrons convertir nos documents de données en _chunk_.
 
 À titre illustratif, notre document serait un simple nuancier de couleurs. Il contiendrait les couleurs suivantes (liste de couleurs générée par l'IA) :
 
-`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700), Noir (#000000), Gris (#808080), Blanc (#FFFFFF)`
+`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700)`
 
 Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur, soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
 
 Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois chunks à embedder. On aurait alors 3 vecteurs.
 
-| Couleurs chaudes                                                                                                                  | Couleurs neutres                                  | Couleurs froides                                                                               |
-| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron / Brun (#8B4513), Bordeaux (#800020), Doré (#FFD700)` | `Noir (#000000), Gris (#808080), Blanc (#FFFFFF)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
+| Couleurs chaudes                                                                                                                            | Couleurs neutres                                  | Couleurs froides                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron (#8B4513), Bordeaux (#800020), Doré (#FFD700), Beige (#F5F5DC)` | `Noir (#000000), Gris (#808080), Blanc (#FFFFFF)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
 
 Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de rechercher `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
 
@@ -174,7 +174,7 @@ Valeurs dans le tableau générées par l'IA
 | **Température** | Chaude            | Chaude             | Chaude            | Froide           | Froide           | Froide                | Froide             | Chaude           | Chaude             | Neutre            | Neutre           | Neutre           | Chaude            | Froide                  | Chaude               | Chaude           |
 | **Saturation**  | Élevée            | Élevée             | Élevée            | Élevée           | Élevée           | Élevée                | Élevée             | Moyenne          | Moyenne            | Nulle             | Nulle            | Nulle            | Faible            | Élevée                  | Élevée               | Élevée           |
 | **Clarté**      | Moyenne           | Moyenne            | Élevée            | Moyenne          | Faible           | Élevée                | Faible             | Élevée           | Faible             | Élevée            | Moyenne          | Faible           | Élevée            | Faible                  | Faible               | Élevée           |
-| **Teinte**      | Rouge             | Orange             | Jaune             | Vert             | Bleu             | Bleu-vert             | Violet             | Rose             | Orange             | Aucune            | Aucune           | Aucune           | Jaune-orangé      | Bleu                    | Rouge-violacé        | Jaune-orangé     |
+| **Teinte**      | Rouge             | Orange             | Jaune             | Vert             | Bleu             | Bleu-vert             | Violet             | Rose             | Brun-orangé        | Aucune            | Aucune           | Aucune           | Jaune-orangé      | Bleu                    | Rouge-violacé        | Jaune-orangé     |
 
 Ainsi, l'on comprend que les métadonnées sont structurées.
 
@@ -227,26 +227,26 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
   // Température: -1.0 (Froid) -> 0.0 (Neutre) -> 1.0 (Chaud)
   const colors = [
     // Couleurs chaudes (temp > 0)
-    { name: "Rouge",         hex: "#FF0000", sat:  1.0, temp:  1.0, clarity:  0.0 },
-    { name: "Orange",        hex: "#FFA500", sat:  1.0, temp:  0.8, clarity:  0.0 },
-    { name: "Jaune",         hex: "#FFFF00", sat:  1.0, temp:  0.6, clarity:  0.0 },
-    { name: "Doré",          hex: "#FFD700", sat:  1.0, temp:  0.6, clarity:  0.0 },
-    { name: "Bordeaux",      hex: "#800020", sat:  1.0, temp:  0.5, clarity: -0.5 },
-    { name: "Marron / Brun", hex: "#8B4513", sat:  0.5, temp:  0.5, clarity: -0.4 },
-    { name: "Rose",          hex: "#FFC0CB", sat:  1.0, temp:  0.4, clarity:  0.8 },
-    { name: "Beige",         hex: "#F5F5DC", sat: -0.1, temp:  0.2, clarity:  0.8 },
+    { name: "Rouge",       hex: "#FF0000", sat:  1.0, temp:  1.0, clarity:  0.0 },
+    { name: "Orange",      hex: "#FFA500", sat:  1.0, temp:  0.8, clarity:  0.0 },
+    { name: "Jaune",       hex: "#FFFF00", sat:  1.0, temp:  0.6, clarity:  0.0 },
+    { name: "Doré",        hex: "#FFD700", sat:  1.0, temp:  0.6, clarity:  0.0 },
+    { name: "Bordeaux",    hex: "#800020", sat:  1.0, temp:  0.5, clarity: -0.5 },
+    { name: "Marron",      hex: "#8B4513", sat:  0.5, temp:  0.5, clarity: -0.4 },
+    { name: "Rose",        hex: "#FFC0CB", sat:  1.0, temp:  0.4, clarity:  0.8 },
+    { name: "Beige",       hex: "#F5F5DC", sat: -0.1, temp:  0.2, clarity:  0.8 },
 
     // Couleurs neutres (temp = 0, exactement entre chaud et froid)
-    { name: "Blanc",         hex: "#FFFFFF", sat: -1.0, temp:  0.0, clarity:  1.0 },
-    { name: "Gris",          hex: "#808080", sat: -1.0, temp:  0.0, clarity:  0.0 },
-    { name: "Noir",          hex: "#000000", sat: -1.0, temp:  0.0, clarity: -1.0 },
+    { name: "Blanc",       hex: "#FFFFFF", sat: -1.0, temp:  0.0, clarity:  1.0 },
+    { name: "Gris",        hex: "#808080", sat: -1.0, temp:  0.0, clarity:  0.0 },
+    { name: "Noir",        hex: "#000000", sat: -1.0, temp:  0.0, clarity: -1.0 },
 
     // Couleurs froides (temp < 0)
-    { name: "Violet",        hex: "#800080", sat:  1.0, temp: -0.3, clarity: -0.5 },
-    { name: "Vert",          hex: "#008000", sat:  1.0, temp: -0.5, clarity: -0.5 },
-    { name: "Turquoise",     hex: "#40E0D0", sat:  0.4, temp: -0.7, clarity:  0.1 },
-    { name: "Bleu",          hex: "#0000FF", sat:  1.0, temp: -0.9, clarity:  0.0 },
-    { name: "Bleu marine",   hex: "#000080", sat:  1.0, temp: -0.9, clarity: -0.5 }
+    { name: "Violet",      hex: "#800080", sat:  1.0, temp: -0.3, clarity: -0.5 },
+    { name: "Vert",        hex: "#008000", sat:  1.0, temp: -0.5, clarity: -0.5 },
+    { name: "Turquoise",   hex: "#40E0D0", sat:  0.4, temp: -0.7, clarity:  0.1 },
+    { name: "Bleu",        hex: "#0000FF", sat:  1.0, temp: -0.9, clarity:  0.0 },
+    { name: "Bleu marine", hex: "#000080", sat:  1.0, temp: -0.9, clarity: -0.5 }
   ];
 
   const trace = {
