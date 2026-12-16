@@ -128,15 +128,15 @@ Nous devrons convertir nos documents de données en _chunk_.
 
 À titre illustratif, notre document serait un simple nuancier de couleur. Il contiendrait les couleurs suivantes (liste de couleur générée par l'IA) :
 
-`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700)`
+`Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Rose (#FFC0CB), Marron (#8B4513), Blanc (#FFFFFF), Gris (#808080), Noir (#000000), Beige (#F5F5DC), Bleu marine (#000080), Bordeaux (#800020), Doré (#FFD700), Noir (#000000), Gris (#808080), Blanc (#FFFFFF)`
 
 Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
 
 Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois chunks à embedder. On aurait alors 3 vecteurs.
 
-| Couleurs chaudes                                                                                                                  | Couleurs neutres                                                                               | Couleurs froides                                                                               |
-| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron / Brun (#8B4513), Bordeaux (#800020), Doré (#FFD700)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
+| Couleurs chaudes                                                                                                                  | Couleurs neutres                                  | Couleurs froides                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Rouge (#FF0000), Orange (#FFA500), Jaune (#FFFF00), Rose (#FFC0CB), Marron / Brun (#8B4513), Bordeaux (#800020), Doré (#FFD700)` | `Noir (#000000), Gris (#808080), Blanc (#FFFFFF)` | `Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080), Bleu marine (#000080)` |
 
 Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de recherche `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
 
@@ -221,19 +221,32 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
 <div id="color-space-3d" style="width: 100%; height: 520px;"></div>
 
 <script>
+  // Values derived from actual HSL coordinates mapped to [-1, 1]
+  // Saturation: 0% -> -1.0 (Terne/Neutre), 50% -> 0.0, 100% -> 1.0 (Vif)
+  // Clarté:     0% -> -1.0 (Sombre), 50% -> 0.0, 100% -> 1.0 (Clair)
+  // Température: -1.0 (Froid) -> 0.0 (Neutre) -> 1.0 (Chaud)
   const colors = [
-    { name: "Rouge", hex: "#FF0000", sat: 1.0, temp: 0.9, clarity: 0.0 },
-    { name: "Orange", hex: "#FFA500", sat: 1.0, temp: 0.7, clarity: 0.3 },
-    { name: "Jaune", hex: "#FFFF00", sat: 1.0, temp: 0.6, clarity: 0.9 },
-    { name: "Rose", hex: "#FFC0CB", sat: -0.1, temp: 0.3, clarity: 0.7 },
-    { name: "Marron / Brun", hex: "#8B4513", sat: 0.5, temp: 0.4, clarity: -0.4 },
-    { name: "Bordeaux", hex: "#800020", sat: 0.7, temp: 0.5, clarity: -0.5 },
-    { name: "Doré", hex: "#FFD700", sat: 0.8, temp: 0.6, clarity: 0.6 },
-    { name: "Vert", hex: "#008000", sat: 0.7, temp: -0.5, clarity: -0.2 },
-    { name: "Bleu", hex: "#0000FF", sat: 1.0, temp: -0.8, clarity: 0.0 },
-    { name: "Turquoise", hex: "#40E0D0", sat: 0.5, temp: -0.6, clarity: 0.5 },
-    { name: "Violet", hex: "#800080", sat: 0.6, temp: -0.3, clarity: -0.3 },
-    { name: "Bleu marine", hex: "#000080", sat: 0.8, temp: -0.8, clarity: -0.6 }
+    // Couleurs chaudes (temp > 0)
+    { name: "Rouge",         hex: "#FF0000", sat:  1.0, temp:  1.0, clarity:  0.0 },
+    { name: "Orange",        hex: "#FFA500", sat:  1.0, temp:  0.8, clarity:  0.0 },
+    { name: "Jaune",         hex: "#FFFF00", sat:  1.0, temp:  0.6, clarity:  0.0 },
+    { name: "Doré",          hex: "#FFD700", sat:  1.0, temp:  0.6, clarity:  0.0 },
+    { name: "Bordeaux",      hex: "#800020", sat:  1.0, temp:  0.5, clarity: -0.5 },
+    { name: "Marron / Brun", hex: "#8B4513", sat:  0.5, temp:  0.5, clarity: -0.4 },
+    { name: "Rose",          hex: "#FFC0CB", sat:  1.0, temp:  0.4, clarity:  0.8 },
+    { name: "Beige",         hex: "#F5F5DC", sat: -0.1, temp:  0.2, clarity:  0.8 },
+
+    // Couleurs neutres (temp = 0, exactement entre chaud et froid)
+    { name: "Blanc",         hex: "#FFFFFF", sat: -1.0, temp:  0.0, clarity:  1.0 },
+    { name: "Gris",          hex: "#808080", sat: -1.0, temp:  0.0, clarity:  0.0 },
+    { name: "Noir",          hex: "#000000", sat: -1.0, temp:  0.0, clarity: -1.0 },
+
+    // Couleurs froides (temp < 0)
+    { name: "Violet",        hex: "#800080", sat:  1.0, temp: -0.3, clarity: -0.5 },
+    { name: "Vert",          hex: "#008000", sat:  1.0, temp: -0.5, clarity: -0.5 },
+    { name: "Turquoise",     hex: "#40E0D0", sat:  0.4, temp: -0.7, clarity:  0.1 },
+    { name: "Bleu",          hex: "#0000FF", sat:  1.0, temp: -0.9, clarity:  0.0 },
+    { name: "Bleu marine",   hex: "#000080", sat:  1.0, temp: -0.9, clarity: -0.5 }
   ];
 
   const trace = {
@@ -241,8 +254,11 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
     y: colors.map(c => c.temp),
     z: colors.map(c => c.clarity),
     customdata: colors.map(c => [c.name, c.hex]),
-    mode: "markers",
+    mode: "markers+text",
     type: "scatter3d",
+    text: colors.map(c => c.name),
+    textposition: "top center",
+    textfont: { size: 10, color: "#333" },
     marker: {
       size: 9,
       color: colors.map(c => c.hex),
@@ -253,38 +269,59 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
       "Saturation: %{x} | Température: %{y} | Clarté: %{z}<extra></extra>"
   };
 
+  // Visual guide line connecting Noir -> Gris -> Blanc at Température = 0
+  const neutralAxis = {
+    x: [-1.0, -1.0, -1.0],
+    y: [0.0, 0.0, 0.0],
+    z: [-1.0, 0.0, 1.0],
+    mode: "lines",
+    type: "scatter3d",
+    line: { color: "#888", width: 3, dash: "dash" },
+    hoverinfo: "skip",
+    showlegend: false
+  };
+
   const layout = {
     margin: { l: 0, r: 0, b: 0, t: 20 },
+    showlegend: false,
     scene: {
-      xaxis: { title: "Saturation", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Terne", "0", "1 Vif"] },
-      yaxis: { title: "Température", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Froid", "0", "1 Chaud"] },
-      zaxis: { title: "Clarté", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Sombre", "0", "1 Clair"] }
+      xaxis: {
+        title: "Saturation",
+        range: [-1.15, 1.15],
+        tickvals: [-1, 0, 1],
+        ticktext: ["-1 Neutre/Terne", "0", "1 Vif"]
+      },
+      yaxis: {
+        title: "Température",
+        range: [-1.15, 1.15],
+        tickvals: [-1, 0, 1],
+        ticktext: ["-1 Froid", "0 Neutre", "1 Chaud"]
+      },
+      zaxis: {
+        title: "Clarté",
+        range: [-1.15, 1.15],
+        tickvals: [-1, 0, 1],
+        ticktext: ["-1 Sombre", "0", "1 Clair"]
+      },
+      camera: {
+        eye: { x: 1.5, y: 1.5, z: 1.1 }
+      }
     }
   };
 
-  Plotly.newPlot("color-space-3d", [trace], layout, { responsive: true, displayModeBar: false });
+  Plotly.newPlot("color-space-3d", [neutralAxis, trace], layout, {
+    responsive: true,
+    displayModeBar: false
+  });
 </script>
 
 _Script généré par l'IA_
 
 En effet, regardez le graphique ci-dessus. le jaune et le doré sont prêts l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois le jaune et le bleu marine sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
 
-Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes de l'espace vectoriel ouè il traduira les _chunks_ en vecteurs.
+Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes (avec des définitions qui nous sont abstraites) de l'espace vectoriel ouè il traduira les _chunks_ en vecteurs.
 
-Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforme pas les données en vecteur de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel ouè les axes sont clarté, température et saturation puis un autre espace vectoriel ou les axes sont teinte, ''primarité'' (proximité aux couleurs primaires) et reflectivité. Ainsi deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient [equipollents](https://dictionnaire.lerobert.com/definition/equipollent). Alors que la donnée qu'ils représentent est identique. D'ouè l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être ''_embeddée_'' afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est ''couleur de la chair d'un saumon'', la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elles. Le modèle d'embedding par les connaissances avec lesquels il a été entraîné sait que la couleur de la chair du saumon est plutôt chaude, assez terne et assez clair. Le vecteur de la requête serait donc `[0.6, 0.4, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
-
-- Liste de nombres (souvent des _floats_ entre -1 et 1 ou 0 et 1)
-- Représente une donnée dans un espace d'embedding
-- Compresse un espace de grande dimension en plus petit
-- Dimensions souvent pas compréhensibles pour un humain
-- Proximité dans l'espace = ressemblance selon le modèle
-- Passer de 1D à 2D, 3D, puis _d_ dimensions (ex. 256, 512, 1 024)
-- Plus de dimensions = séparation plus fine entre éléments
-- Dépend de la tâche (ex. petit-déjeuner vs végétarien)
-- Dépend des données d'entraînement
-- _Embedding_ statique : un seul vecteur par mot/item (ex. _word2vec_)
-- Mots dans des contextes similaires = sens proches (ex. âne et cheval)
-- Sert ensuite à calculer distances et similarités
+Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforme pas les données en vecteur de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel ouè les axes sont clarté, température et saturation puis un autre espace vectoriel ou les axes sont teinte, ''primarité'' (proximité aux couleurs primaires) et reflectivité. Ainsi deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient [equipollents](https://dictionnaire.lerobert.com/definition/equipollent). Alors que la donnée qu'ils représentent est identique. D'ouè l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être ''_embeddée_'' afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est ''couleur de la chair d'un saumon'', la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elles. Le modèle d'embedding par les connaissances avec lesquels il a été entraîné sait que la couleur de la chair du saumon est assez terne, plutôt chaude et assez clair. Le vecteur de la requête serait donc `[-0.3, 0.6, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
 
 #### Le stockage dans la base de données
 
