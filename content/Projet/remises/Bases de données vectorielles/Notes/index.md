@@ -165,7 +165,30 @@ https://unstructured.io/blog/chunking-for-rag-best-practices
 
 #### Le _filtering_
 
-/_expliquer_/
+Nous avions précedemment vu le concept de filtrer des données de manière complémentaire à la recherche sémantique. Soit de prendre les données d'un ensemble qui ne correspondent qu'à des caractéristiques bien définis. Souvenez-vous de l'exemple oèu l'on filtrait une liste de séries pour que nous soit retourné que des séries dont la colonne "langue" est égale à français. Sachez que l'on considère chaque caractéristique de chaque donnée comme étant une métadonnée. Ainsi lorsque l'on filtre un ensemble de données, on les filtre selon les métadonnées qui correspondent à nos données. Ainsi, nous pourrions dire que les caractéristiques de nos couleurs sont leur température, leur saturation, leur clarté et leur teinte. Chacune de nos couleurs (soit de nos _chunks_) contiennent des valeurs pour ces caractéristiques : Ces valeurs sont leurs métadonnées.
+
+Valeurs dans le tableau générée par l'IA
+
+| Attribut        | Rouge (`#FF0000`) | Orange (`#FFA500`) | Jaune (`#FFFF00`) | Vert (`#008000`) | Bleu (`#0000FF`) | Turquoise (`#40E0D0`) | Violet (`#800080`) | Rose (`#FFC0CB`) | Marron (`#8B4513`) | Blanc (`#FFFFFF`) | Gris (`#808080`) | Noir (`#000000`) | Beige (`#F5F5DC`) | Bleu marine (`#000080`) | Bordeaux (`#800020`) | Doré (`#FFD700`) |
+| --------------- | ----------------- | ------------------ | ----------------- | ---------------- | ---------------- | --------------------- | ------------------ | ---------------- | ------------------ | ----------------- | ---------------- | ---------------- | ----------------- | ----------------------- | -------------------- | ---------------- |
+| **Température** | Chaude            | Chaude             | Chaude            | Froide           | Froide           | Froide                | Froide             | Chaude           | Chaude             | Neutre            | Neutre           | Neutre           | Chaude            | Froide                  | Chaude               | Chaude           |
+| **Saturation**  | Élevée            | Élevée             | Élevée            | Élevée           | Élevée           | Élevée                | Élevée             | Moyenne          | Moyenne            | Nulle             | Nulle            | Nulle            | Faible            | Élevée                  | Élevée               | Élevée           |
+| **Clarté**      | Moyenne           | Moyenne            | Élevée            | Moyenne          | Faible           | Élevée                | Faible             | Élevée           | Faible             | Élevée            | Moyenne          | Faible           | Élevée            | Faible                  | Faible               | Élevée           |
+| **Teinte**      | Rouge             | Orange             | Jaune             | Vert             | Bleu             | Bleu-vert             | Violet             | Rose             | Orange             | Aucune            | Aucune           | Aucune           | Jaune-orangé      | Bleu                    | Rouge-violacé        | Jaune-orangé     |
+
+Ainsi, l'on comprend que les métadonnées sont structurées.
+
+Toutefois il faut savoir que le filtrage peut se faire avant ou après la recherche sémantique.
+
+Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage**. Ainsi l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas dutout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on fait donc la recherche que sur ces couleurs. On garanti donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
+
+> [!TIP] ANN (recherche approximative des plus proches voisins)
+> Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.
+> https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor
+
+En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et que en retirant rouge avec notre filtre, on a cassé le raccourcis vers violet, ainsi le violet, bien qu'étant une couleur froide, ne sera pas considérée lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
+
+Faudrait-il donc filtrer après le embedding?
 
 #### Le _embedding_
 
