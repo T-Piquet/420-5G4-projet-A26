@@ -167,10 +167,6 @@ function ball_bricks_collision( ball, bricks )
    -- 2. Si ils overlap, faire rebondire la balle et deleter la brique
 end
 
-function bricks.brick_hit_by_ball( i, brick, shift_ball_x, shift_ball_y )
-   table.remove( bricks.current_level_bricks, i )                
-end
-
 function rebound(shift_ball)
    -- TODO: Écrire la fonction rebound
 end
