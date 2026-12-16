@@ -327,7 +327,11 @@ https://developers.google.com/machine-learning/crash-course/embeddings/embedding
 
 #### Le stockage dans la base de données
 
-/_expliquer_/
+/_expliquer qu'Est-ce qui est stocké et comment c'est organisé_/
+
+Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, oèu ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
+
+En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Il y a tout d'abord un index de vecteurs. Plusieurs type d'indexes pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_) existent.
 
 #### Les recherches dans la base de données
 
