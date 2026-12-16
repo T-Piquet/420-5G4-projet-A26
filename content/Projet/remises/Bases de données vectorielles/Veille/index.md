@@ -5,6 +5,7 @@ weight = 1
 
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 {{/* source : https://stackoverflow.com/a/68506928 */}}
 
 ## Recherche avec le LLM doté d’un accès web
@@ -331,7 +332,7 @@ Par contre, l'IA a dû reprendre assez souvent le concept général des bases de
 - [**Stack Overflow Blog — An intuitive introduction to text embeddings**](https://stackoverflow.blog/2023/11/09/an-intuitive-introduction-to-text-embeddings/) : Bonne vulgarisation de l'embedding également, qui complète bien le cours précédent en termes de variété d'illustrations pour expliquer le concept d'embedding.
 - [**Pinecone — The Missing WHERE Clause in Vector Search**](https://www.pinecone.io/learn/vector-search-filtering/) : Article très complet, avec des illustrations et des schémas parlants. Il sera la source principale pour le concept de filtrage.
 - [**Unstructured | Vector Embeddings: The Key to Better Search Relevance**](https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance) : Article très explicite sur la suite des étapes d'une recherche en base de données vectorielles. Il sera utile pour clarifier l'ordre exact des processus effectués dans une base de données vectorielle.
-- [**Milvus — Understanding IVF Vector Index: How It Works and When to Choose It Over HNSW**](https://milvus.io) : Explications concrètes et illustrées de l'indexation ainsi qu'une comparaison intéressante entre HNSW et IVF qui sera à aborder dans les notes de cours. Cet article sera la source principale pour l'indexation.
+- [**Milvus — Understanding IVF Vector Index: How It Works and When to Choose It Over HNSW**](https://milvus.io/blog/understanding-ivf-vector-index-how-It-works-and-when-to-choose-it-over-hnsw.md) : Explications concrètes et illustrées de l'indexation ainsi qu'une comparaison intéressante entre HNSW et IVF qui sera à aborder dans les notes de cours. Cet article sera la source principale pour l'indexation.
 - [**Weaviate — What Is a Vector Database? Similarity Search & Semantic Search for AI**](https://weaviate.io/blog/what-is-a-vector-database) : Retenue comme guide (source pivot) pour structurer l'ensemble du cours et pour introduire le sujet, puisqu'elle aborde l'ensemble des notions qui seront détaillées dans les notes en rapport avec les BD vectorielles.
 
 ## Sources des communautés BD vectorielles

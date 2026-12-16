@@ -203,7 +203,70 @@ https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 
 #### Le _embedding_
 
-/_expliquer_/
+Le _embedding_ est un processus impliqué dans la représentation de toutes les données de la base de données et dans la représentation des requêtes faites auprès des bases de données.
+
+Nous savons que le _embedding_ vectoriel est le processus de transformer une donnée compréhensible à l'humain en un vecteur multidimensionnel compréhensible pour une machine. Généralement, la valeur de chaque dimension pour un vecteur est un nombre à virgule flottante (soit `float`) se trouvant entre `-1` et `1` ou `0` et `1`. Donc, après avoir séparé nos données en _chunks_, l'on passe chacun de nos _chunks_ dans notre embeddeur.
+Mais pourquoi plusieurs dimensions? Pourquoi représenter chaque _chunk_ en _liste_ de `float` plutôt qu'en un seul float? Car plus on a de dimensions, plus on peut plus précisément définir notre morceau de donnée auprès de la machine. Illustrons.
+Si l'on vous décrit selon vos qualités et défauts en français, s'il faut vous représenter auprès d'une personne qui ne comprend que le japonais, on doit garder la même précision pour vos décrire. Si l'on ne vout décrit que par un seul de vos défaut en japonais, cela sera a poor representation of who you are. Ainsi, serait-il logique de seulement définir des couleurs que par leur température? Sur un échelle de chaud à froid, l'on placerait toutes le couleurs en rangée. Si l'on souhaite connaître qu'elles couleurs de notre nuancier sont les plus sombres qu'à partir de cette échelle, on ne n'y arrivera pas. D'ou la nécessité de donner plusieurs dimensions à nos vecteurs.
+
+> [!IMPORTANT]
+> À titre illustratif, nous représenterons les dimensions des vecteurs avec des caractéristiques coompréhensibles à l'humain. Toutefois, sachez que les dimensions de nos vecteurs ne sont pas aussi explicites que des défauts, qualités, température, clarté, comme pour les métadonnées. **_Les dimensions des vecteurs ne sont compréhensibles qu'à la machine_**. Le seul rôle de la personne qui crée le embedding, est de définir le nombre de dimension (typiquement 256, 512, ou 1 024 dimensions) désiré dans l'espace d'embedding ouè se retrouveront chacun des vecteurs.
+
+Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiques. Disons que nous avons un axe dans notre espace vectoriel pour la température, la clarté, la saturation. Donc nous aurions un axe qui va de chaud à froid, un autre qui va de sombre à clair, puis un autre qui va de terne à vif. Le fait que nous avons plusieurs axes pour définir nos données, il y a plus d'éléments par lesquels distinguer les données entre elle. Donc, plus on a de de dimension dans notre espace vectoriel plus l'on a une séparation fine entre les éléments. Et des éléments proche les uns des autres dans cet espace sont reconnu comme étant similaires.
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<div id="color-space-3d" style="width: 100%; height: 520px;"></div>
+
+<script>
+  const colors = [
+    { name: "Rouge", hex: "#FF0000", sat: 1.0, temp: 0.9, clarity: 0.0 },
+    { name: "Orange", hex: "#FFA500", sat: 1.0, temp: 0.7, clarity: 0.3 },
+    { name: "Jaune", hex: "#FFFF00", sat: 1.0, temp: 0.6, clarity: 0.9 },
+    { name: "Rose", hex: "#FFC0CB", sat: -0.1, temp: 0.3, clarity: 0.7 },
+    { name: "Marron / Brun", hex: "#8B4513", sat: 0.5, temp: 0.4, clarity: -0.4 },
+    { name: "Bordeaux", hex: "#800020", sat: 0.7, temp: 0.5, clarity: -0.5 },
+    { name: "Doré", hex: "#FFD700", sat: 0.8, temp: 0.6, clarity: 0.6 },
+    { name: "Vert", hex: "#008000", sat: 0.7, temp: -0.5, clarity: -0.2 },
+    { name: "Bleu", hex: "#0000FF", sat: 1.0, temp: -0.8, clarity: 0.0 },
+    { name: "Turquoise", hex: "#40E0D0", sat: 0.5, temp: -0.6, clarity: 0.5 },
+    { name: "Violet", hex: "#800080", sat: 0.6, temp: -0.3, clarity: -0.3 },
+    { name: "Bleu marine", hex: "#000080", sat: 0.8, temp: -0.8, clarity: -0.6 }
+  ];
+
+  const trace = {
+    x: colors.map(c => c.sat),
+    y: colors.map(c => c.temp),
+    z: colors.map(c => c.clarity),
+    customdata: colors.map(c => [c.name, c.hex]),
+    mode: "markers",
+    type: "scatter3d",
+    marker: {
+      size: 9,
+      color: colors.map(c => c.hex),
+      line: { color: "#222", width: 1 }
+    },
+    hovertemplate:
+      "<b>%{customdata[0]}</b> (%{customdata[1]})<br>" +
+      "Saturation: %{x} | Température: %{y} | Clarté: %{z}<extra></extra>"
+  };
+
+  const layout = {
+    margin: { l: 0, r: 0, b: 0, t: 20 },
+    scene: {
+      xaxis: { title: "Saturation", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Terne", "0", "1 Vif"] },
+      yaxis: { title: "Température", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Froid", "0", "1 Chaud"] },
+      zaxis: { title: "Clarté", range: [-1.1, 1.1], tickvals: [-1, 0, 1], ticktext: ["-1 Sombre", "0", "1 Clair"] }
+    }
+  };
+
+  Plotly.newPlot("color-space-3d", [trace], layout, { responsive: true, displayModeBar: false });
+</script>
+
+_Script généré par l'IA_
+
+En effet, le jaune et le doré sont prêts l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires.
+
+Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns ne seraient assez distants dans un espace
 
 #### Le stockage dans la base de données
 
