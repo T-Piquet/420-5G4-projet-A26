@@ -444,7 +444,7 @@ love .
 
 (Windows)
 ```powershell
-& "C:\Program Files\LOVE\love.exe" "C:\Program Files\LOVE\projet" #À remplacer par votre propre chemin si il est différent (improbable)
+& "C:\Program Files\LOVE\love.exe" "C:\Program Files\LOVE\projet" #À remplacer par votre propre chemin si il est différent (improbable pour ce qui est du chemin vers LOVE)
 ```
 
 4. Tada!

@@ -6,6 +6,9 @@ weight = 3
 ## Prototype d'un pemier jeu: Bricks
 
 Dans cet atelier, nous allons créer le premier prototype d'un jeu d'arcade style Bricks.
+Pour la remise, faire un fork sur le dépôt github suivant: https://github.com/icmontmorency/atelierTechno.git
+N'oubliez pas de push!
+
 
 ### 1. Fichier main.lua
 
@@ -19,7 +22,7 @@ end
 -- function... (continuer)
 ```
 
-### 2. Initializer les objets
+### 2. Initialiser les objets
 Dans la fonction load, définir les propriétés de la balle.
 
 ```lua
@@ -31,13 +34,32 @@ ball.position_x = 300
 ```
 
 Initialiser les propriétés **position_x, position_y, speed_x et speed_y.** Faites de même pour l'objet **platforme** et l'objet **brique**. Attribuez-leur les mêmes propriétés, tant qu'elles sont pertinentes (ex: les briques n'ont pas besoin de speed_x, car elles sont immobiles). N'oubliez pas les paramètres visuels pour les briques, les murs et la platforme (ex: width)
-Pour les murs, utiliser **love.graphics.getHeight()** et **love.graphics.getWidth** pour utiliser la hauteur et la largeur de l'écran (utile pour leur position)
+Pour les murs, utiliser **love.graphics.getHeight()** et **love.graphics.getWidth()** pour utiliser la hauteur et la largeur de l'écran (utile pour leur position)
+
+Ensuite, loader les briques. Pour ce faire, nous allons utiliser un tableau d'objets.
+```lua
+bricks = {} -- À mettre hors de love.load, à la première ligne du fichier
+
+-- ...
+
+bricks.rows = 8
+bricks.columns = 11
+bricks.top_left_position_x = 70
+bricks.top_left_position_y = 50
+bricks.brick_width = 50
+bricks.brick_height = 30
+bricks.horizontal_distance = 10
+bricks.vertical_distance = 15
+
+-- TODO: Écrire une boucle qui crée un champs de briques
+
+```
 
 > [!warning]
 > Comme sur Tkinter, le point (0,0) est **en haut à gauche de l'écran.**
 
 > [!info]
->#### Conseil
+>##### Conseil
 > Pour les murs, initialiser **4 rectangles différents:** mur de gauche, mur de droite, mur du haut et mur du bas.
 
 ### 3. Préparer love.update
@@ -49,18 +71,22 @@ function love.update( dt )
    ball.position_x = -- TODO: Calculer la position x en fonction de la vitesse de la balle
    ball.position_y = -- TODO: Calculer la position y en fonction de la vitesse de la balle
    
-   if love.keyboard.isDown("right") then  -- Si la touche flèche droite est pesée
+   if love.keyboard.isDown("right") -- TODO: Empêcher la platforme d'aller out of bounds
+   then
       platform.position_x = -- TODO: Faire bouger la platforme à droite
    end
-   if love.keyboard.isDown("left") then -- Si la touche flèche gauche est pesée
+   if love.keyboard.isDown("left") -- TODO: Empêcher la platforme d'aller out of bounds
+   then
       platform.position_x = -- TODO: Faire bouger la platforme à gauche
    end
+
+   -- TODO: Ajouter les autres méthodes importantes
 end
 ```
 > [!info]
->#### Paramètre dt
-> Le paramètre dt, accronyme de delta-time, permet de synchroniser les calculs de l'ordinateur selon notre fps. C'est pour éviter qu'un 
-> joueur qui joue à 120 fps de bouger 4 fois plus vite que quelqu'un qui joue à 30 fps (puisque que love.update s'exécute à chaque frames).
+>##### Paramètre dt
+> Le paramètre dt, accronyme de **delta-time**, permet de synchroniser les calculs de l'ordinateur selon notre fps. C'est pour éviter qu'un 
+> joueur qui joue à 120 fps de bouger 4 fois plus vite que quelqu'un qui joue à 30 fps (puisque que love.update s'exécute à chaque frames). Normalement, le game engine s'en occupe, mais ce n'est pas le cas de LOVE.
 > Ainsi, **multiplier toutes les variables de vitesses par dt afin d'éviter ce problème.**
 
 ### 4. Compléter love.draw
@@ -75,15 +101,15 @@ function love.draw()
                 -- TODO: Consulter la documentation sur graphics.circle et initialiser le cercle
                 )
    love.graphics.rectangle( 'line',
-			    -- TODO: Consulter la documentation sur graphics.circle et initialiser le rectangle
+			    -- TODO: Consulter la documentation sur graphics.rectangle et initialiser la platforme
                 )
-   love.graphics.rectangle( 'line',
-			    -- TODO: Consulter la documentation sur graphics.circle et initialiser le rectangle
-                )
+
+	-- TODO: Dessiner les briques et les murs à l'écran
+                
 end
 ```
 
-### 6. Collisions
+### 5. Collisions
 
 Pour gérer les collision, écriver les fonctions suivantes:
 
@@ -132,39 +158,42 @@ function ball_rectangle_collision(ball, rectangle)
     end
 end
 
+function ball_bricks_collision( ball, bricks )
+   local overlap, shift_ball_x, shift_ball_y
+   
+   -- TODO:
+   -- 1. Looper les briques et vérifier si la balle overlap avec eux.
+
+   -- 2. Si ils overlap, faire rebondire la balle et deleter la brique
+end
+
+function bricks.brick_hit_by_ball( i, brick, shift_ball_x, shift_ball_y )
+   table.remove( bricks.current_level_bricks, i )                
+end
+
 function rebound(shift_ball)
-
-    local min_shift = math.min(
-        math.abs(shift_ball.x),
-        math.abs(shift_ball.y)
-    )
-
-    if math.abs(shift_ball.x) == min_shift then
-        shift_ball.y = 0
-    else
-        shift_ball.x = 0
-    end
-
-    ball.position_x = ball.position_x + shift_ball.x
-    ball.position_y = ball.position_y + shift_ball.y
-
-    if shift_ball.x ~= 0 then
-        ball.speed_x = -ball.speed_x
-    end
-
-    if shift_ball.y ~= 0 then
-        ball.speed_y = -ball.speed_y
-    end
+   -- TODO: Écrire la fonction rebound
 end
 ```
 
 > [!warning]
-> N'oubliez pas de rajouter les collisions à **love.update**. À noter que même si les collsions déplace la balle, utiliser delta-time n'est
-> pas nécessaire.
+> N'oubliez pas de vérifier les collisions dans **love.update**, afin qu'elle s'exécutent à chaque
+> frame. À noter que même si les collsions déplace la balle, utiliser delta-time n'est
+> pas nécessaire, puisque ce n'est qu'un seul mouvement, et non une suite de mouvements qui 
+> s'étend sur plusieurs frames.
 
 ![alt text](/420-5G4/images/schema.png)
 
-### 5. Quitter proprement
+
+### 6. Gagner et perdre
+Pour vérifier si la partie est terminé, il faut vérifier si la balle est plus basse que la platforme ou qu'il ne reste plus de briques.
+```lua
+function check_partie_termine(y) 
+    -- TODO: Vérifier si la partie est terminé et lancer l'event pour fermer le jeu. Consultez la documentation de LOVE au besoin.
+end
+```
+
+### 7. Quitter proprement
 
 Pour finir, ajouter la fonction love.quit, qui gère la fermeture du jeu:
 
@@ -179,4 +208,8 @@ end
 2. Permettre l'ajout de niveaux différents
 3. Ajouter des power-ups pour la balle
 4. Mode 2 joueurs avec deux platformes
+5. Briques détruisables et score
 
+### Solutionnaire
+
+Le solutionnaire est disponible à la racine du projet!
