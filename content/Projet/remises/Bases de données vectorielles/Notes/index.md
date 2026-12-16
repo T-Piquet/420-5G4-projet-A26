@@ -331,7 +331,64 @@ https://developers.google.com/machine-learning/crash-course/embeddings/embedding
 
 Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, oèu ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
 
-En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Il y a tout d'abord un index de vecteurs. Plusieurs type d'indexes pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_) existent.
+En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Il y a tout d'abord un index de vecteurs. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les chunks qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
+
+- Rose `[1, 0.4, 0.8]`
+- Noir `[-1, 0, -1]`
+- Turquoise `[0.4, -0.7, 0.1]`
+- Doré `[1, 0.6, 0]`
+
+Ces vecteurs, pour l'instant, représentent les centroides de nos clusters.
+
+Ensuite, l'algorithme prend chaque vecteur et calcule sa distance par rapport aux vecteurs centroides. Le vecteur appartiendra alors au cluster dont le centroide lui est le plus proche. Nos clusters seraient donc populés ainsi (calcul effectué par une IA) :
+
+- **Cluster de _Rose `[1, 0.4, 0.8]`_** :
+  - **(Centroide)** Rose `[1, 0.4, 0.8]`
+  - Beige `[-0.1, 0.2, 0.8]`
+- **Cluster de _Noir `[-1, 0, -1]`_** :
+  - **(Centroide)** Gris `[-1, 0, 0]`
+  - Noir `[-1, 0, -1]`
+- **Cluster de _Turquoise `[0.4, -0.7, 0.1]`_** :
+  - Blanc `[-1, 0, 1]`
+  - Violet `[1, -0.3, -0.5]`
+  - Vert `[1, -0.5, -0.5]`
+  - **(Centroide)** Turquoise `[0.4, -0.7, 0.1]`
+  - Bleu `[1, -0.9, 0]`
+  - Bleu marine `[1, -0.9, -0.5]`
+- **Cluster de _Doré `[1, 0.6, 0]`_** :
+  - Rouge `[1, 1, 0]`
+  - Orange `[1, 0.8, 0]`
+  - Jaune `[1, 0.6, 0]`
+  - **(Centroide)** Doré `[1, 0.6, 0]`
+  - Bordeaux `[1, 0.5, -0.5]`
+  - Marron `[0.5, 0.5, -0.4]`
+
+Par la suite, l'algorithme fait la moyenne des vecteurs par cluster. Cette moyenne représente le nouveau vecteur centroide du cluster.
+
+- **Cluster de _Rose `[1, 0.4, 0.8]`_** :
+  - Rose `[1, 0.4, 0.8]`
+  - **(Centroide) `[0.45, 0.3, 0.8]`**
+  - Beige `[-0.1, 0.2, 0.8]`
+- **Cluster de _Noir `[-1, 0, -1]`_** :
+  - Gris `[-1, 0, 0]`
+  - **(Centroide) `[-1, 0, -0.5]`**
+  - Noir `[-1, 0, -1]`
+- **Cluster de _Turquoise `[0.4, -0.7, 0.1]`_** :
+  - Blanc `[-1, 0, 1]`
+  - Violet `[1, -0.3, -0.5]`
+  - Vert `[1, -0.5, -0.5]`
+  - Turquoise `[0.4, -0.7, 0.1]`
+  - **(Centroide) `[0.57, -0.55, -0.07]`**
+  - Bleu `[1, -0.9, 0]`
+  - Bleu marine `[1, -0.9, -0.5]`
+- **Cluster de _Doré `[1, 0.6, 0]`_** :
+  - Rouge `[1, 1, 0]`
+  - Orange `[1, 0.8, 0]`
+  - Jaune `[1, 0.6, 0]`
+  - Doré `[1, 0.6, 0]`
+  - **(Centroide) `[0.92, 0.67, -0.15]`**
+  - Bordeaux `[1, 0.5, -0.5]`
+  - Marron `[0.5, 0.5, -0.4]`
 
 #### Les recherches dans la base de données
 
