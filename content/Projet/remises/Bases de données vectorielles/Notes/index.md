@@ -186,9 +186,20 @@ Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pr�
 > Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.
 > https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor
 
-En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et que en retirant rouge avec notre filtre, on a cassé le raccourcis vers violet, ainsi le violet, bien qu'étant une couleur froide, ne sera pas considérée lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
+En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et que en retirant le rouge avec notre filtre `température = froide`, on a cassé le raccourcis vers violet, ainsi le violet, bien qu'étant une couleur froide, ne sera pas considérée lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
 
-Faudrait-il donc filtrer après le embedding?
+Faudrait-il donc filtrer après la recherche vectorielle?
+
+Lorsque l'on parle de filtrage après la recherche vectorielle, on parle de **post-filtrage**. Ainsi, l'algorithme ANN ne peut être cassé.
+Toutefois, il faut savoir qu'avant de faire une recherche vectorielle, l'on définie généralement le nombre de résultats que l'on souhaiterait qui nous soient retournées. On parle du `top-k`. Ainsi, si l'on défini notre nombre de résultat à disons 10, la recherche vectorielle nous retournera 10 résultats. Cependant, ces 10 résultats ne sont pas encore filtrés! Ainsi, lorsque l'on filtre les métadonnées de nos résultats après la recherche, l'on obtient souvent moins de résultats que ce qui était attendu.
+
+Par exemple, disons que nous voulions que notre recherche vectorielle nous retourne 3 couleurs (`k = 3`). Disons quelle nous retourne Jaune, Turquoise et Orange. Ce n'est pas le résultat final, car nous n'avons pas encore passé notre filtre `température = froide`. Une fois ce filtre appliqué, notre résultat final n'est qu'une seule couleur, le turquoise, alors que nous en voulions 3.
+
+Il y a-t-il une autre solution?
+
+Vous avez peut-être remarqué que les filtres jusqu'à présents ne touchaient qu'aux métadonnées. Ainsi pour toucher aux métadonnées il faut observer les données avant ou après la recherche vectorielle, qui agit sur la représentation vectorielle de ces données. Donc il semblerait que le filtrage soit toujours une étape distincte. Cependant, il existe ce que l'on appelle le _Single-Stage Filtering_, développé par _Pinecone_, oèu l'on combine les index de métadonnées avec les index des vecteurs. Ainsi, l'on passe le filtre durant la recherche sémantique. Il n'est donc plus question d'étape distincte pour le fitrage. On ne casse plus l'algorithme ANN et on évite le retour de données inférieur au `k` défini.
+
+https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 
 #### Le _embedding_
 
