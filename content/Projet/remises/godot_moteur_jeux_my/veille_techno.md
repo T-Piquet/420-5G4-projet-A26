@@ -1,5 +1,5 @@
 +++
-title = "Veille technologique - Moteur de jeu Godot"
+title = "Veille technologique"
 weight = 1
 +++
 

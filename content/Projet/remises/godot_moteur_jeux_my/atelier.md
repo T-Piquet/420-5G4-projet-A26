@@ -61,7 +61,7 @@ Avant d'installer Godot, assurez-vous que votre ordinateur ou votre portable a c
 </br>
 </br>
 
-## 1. Installation
+## 1. Installation et configuration du projet
 Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 
 1. Allez sur le site de Godot : https://godotengine.org/download/archive/
@@ -161,8 +161,22 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 </br>
 
+## 4. Ajouter des actions
 
-### BONUS - Si créer des tilemaps vous intéressee
+
+
+</br>
+</br>
+
+
+### BONUS - Si créer des tilemaps vous intéresse
+
+
+
+</br>
+</br>
+
+## 4. Corrigé
 
 
 

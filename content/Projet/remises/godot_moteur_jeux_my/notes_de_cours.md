@@ -1,5 +1,5 @@
 +++
-title = "Notes de cours - Moteur de jeu Godot"
+title = "Notes de cours"
 weight = 2
 +++
 
@@ -124,6 +124,12 @@ __Quelques vocabulaires à retenir__
 - Tiles
 - CollisionShape
 - Camera2D
+
+</br>
+</br>
+
+## Godot utilise des noeuds
+
 
 </br>
 </br>
