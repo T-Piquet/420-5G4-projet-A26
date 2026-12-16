@@ -8,7 +8,7 @@ weight = 2
 
 ## Introduction sur les moteurs de jeu
 > Logiciel qui regroupe et gère en temps réel les fonctionnalités principales d'un jeu vidéo liées au graphisme, au son, à la simulation physique, à l'intelligence artificielle et à la communication réseau, et qui est conçu spécifiquement pour la création et le développement de jeux vidéo. </br>
-> Source : https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/39373/moteur-de-jeu
+> Source : [Vitrine linguistique du OQLF](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/39373/moteur-de-jeu)
 
 
 Les moteurs de jeu sont à la base composés de logiciels qui font des calculs de géométrie et de physique. Dans d'autres mots, ils sont plutôt plusieurs moteurs de jeu spécialisés (graphisme, son, physique, programmation, animations, intelligence artificielle) intégrés ensemble dans un gros moteur de jeu.
@@ -111,20 +111,34 @@ https://godotengine.org/showcase/
 </br>
 </br>
 
-## Principales sections du moteur de jeu
+## Principales sections du moteur de jeu Godot
+Voici un aperçu du moteur de jeu Godot après avoir l'installer sur notre ordinateur : 
 
+[INSÉRER IMAGE] - Sections encardés en rouge avec des chiffres (en-bas va expliquer c'est quoi l'encadré)
+
+__Quelques vocabulaires à retenir__
+- Scene
+- Sprite2D
+- TileMap
+- TileSet
+- Tiles
+- CollisionShape
+- Camera2D
 
 </br>
 </br>
 
 ## Références ou commandes utiles à savoir
+(Shortcuts)
 
 
 </br>
 </br>
 
 ## Atelier
+Après avoir appris un peu sur Godot, on va apprendre à créer un mini jeu avec Godot.
 
+Pour aller à l'atelier, cliquez [ici](http://127.0.0.1:1313/420-5G4/projet/remises/godot_moteur_jeux_my/atelier/#pr%C3%A9requis).
 
 </br>
 </br>

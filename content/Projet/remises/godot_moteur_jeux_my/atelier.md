@@ -1,4 +1,4 @@
-b+++
++++
 title = "Atelier"
 weight = 3
 +++
@@ -91,7 +91,7 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 </br>
 
-## 2. Configuration du projet
+## 2. Créer la scène de notre jeu
 1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. Nous allons utiliser son paquet pour créer la scène de notre jeu.
 ![Photo](/420-5G4/images/telecharger_paquet.png)
 
@@ -162,7 +162,13 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 
 
+### BONUS - Si créer des tilemaps vous intéressee
+
+
+
 ##### Références
 ChimmyChim. (2026, 17 février). How to start making games with Godot 4 !  [Vidéo]. YouTube. https://www.youtube.com/watch?v=k340oCBXW-0
 
 Configuration requise. (s. d.). Godot Engine Documentation. https://docs.godotengine.org/fr/4.x/about/system_requirements.html#exported-godot-project
+
+Mina Pêcheux. (2023, 20 septembre). Et si on parlait. . . des *bases des tilemaps* en Godot 4/C #  ?  [Vidéo]. YouTube. https://www.youtube.com/watch?v=vFhg3nwwsWw
