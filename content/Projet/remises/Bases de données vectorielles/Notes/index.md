@@ -393,7 +393,7 @@ Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs pa
 
 On observe que les clusters n'ont pas finis avec un nombre environ égal de données. En fait, ce n'est pas le but de l'algorithme IVF. Son but est de regrouper les vecteurs les plus proches ensemble. Tout simplement. Et en observant les données, le résultat est effectivement cela, les couleurs qui se ressemblent le plus entre elles, sont regroupées ensemble, avec le nombre de cluster défini précédemment, soit de `4`.
 
-Qu'en est-il des _chunks_ et métadonnées dont nous avions parlées plus haut? Eh bien, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnées associées aux chunks. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
+Qu'en est-il des _chunks_ et métadonnées dont nous avions parlées plus haut? Eh bien, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnées associées aux chunks. Ceci permettra de toujours savoir à quel chunk appartient nos vecteurs, et de filtrer les données selon les métadonnées. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
 
 - id : `07` | Vecteur : `[-0.1, 0.2, 0.8]` | Chunk : `"Beige (#F5F5DC)"` | Métadonnée : `température=chaude`, `saturation=faible`, `clarté=élevée`, `teinte=jaune-orangée`
 - id : `02` | Vecteur : `[-1, 0, 1]` | Chunk : `"Blanc (#FFFFFF)"` | Métadonnée : `température=neutre`, `saturation=nulle`, `clarté=élevée`, `teinte=aucune`
