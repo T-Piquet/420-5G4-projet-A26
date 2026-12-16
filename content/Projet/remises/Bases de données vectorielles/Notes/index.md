@@ -327,11 +327,9 @@ https://developers.google.com/machine-learning/crash-course/embeddings/embedding
 
 #### Le stockage dans la base de données
 
-/_expliquer qu'Est-ce qui est stocké et comment c'est organisé_/
-
 Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, oèu ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
 
-En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Il y a tout d'abord un index de vecteurs. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les chunks qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
+En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les chunks qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
 
 - Rose `[1, 0.4, 0.8]`
 - Noir `[-1, 0, -1]`
@@ -340,7 +338,7 @@ En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que le
 
 Ces vecteurs, pour l'instant, représentent les centroides de nos clusters.
 
-Ensuite, l'algorithme prend chaque vecteur et calcule sa distance par rapport aux vecteurs centroides. Le vecteur appartiendra alors au cluster dont le centroide lui est le plus proche. Nos clusters seraient donc populés ainsi (calcul effectué par une IA) :
+Ensuite, l'algorithme prend chaque vecteur et calcule sa distance par rapport aux vecteurs centroides. Le vecteur appartiendra alors au cluster dont le centroide lui est le plus proche. Nos clusters seraient donc populés ainsi (calculs des clusters de ce chapitre effectués par une IA) :
 
 - **Cluster de _Rose `[1, 0.4, 0.8]`_** :
   - **(Centroide)** Rose `[1, 0.4, 0.8]`
@@ -363,32 +361,42 @@ Ensuite, l'algorithme prend chaque vecteur et calcule sa distance par rapport au
   - Bordeaux `[1, 0.5, -0.5]`
   - Marron `[0.5, 0.5, -0.4]`
 
-Par la suite, l'algorithme fait la moyenne des vecteurs par cluster. Cette moyenne représente le nouveau vecteur centroide du cluster.
+Par la suite, l'algorithme fait la moyenne des vecteurs par cluster. Cette moyenne représente les nouveaux vecteurs centroides.
 
-- **Cluster de _Rose `[1, 0.4, 0.8]`_** :
-  - Rose `[1, 0.4, 0.8]`
-  - **(Centroide) `[0.45, 0.3, 0.8]`**
+- `[0.45, 0.3, 0.8]` (obtenu du cluster de Rose)
+- `[-1, 0, -0.5]` (obtenu du cluster de Noir)
+- `[0.57, -0.55, -0.07]` (obtenu du cluster de Turquoise)
+- `[0.92, 0.67, -0.15]` (obtenu du cluster de Doré)
+
+Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs par rapport aux centroides, l'on crée les clusters à partir de ces résultats encore une fois, puis on fait une moyenne de chaque clusters. Ces étapes sont répétées jusqu'à qu'il n'y ai plus trop de différence entre les centroides trouvés. C'est la convergence. Nos vecteurs couleurs atteindent la convergence à la 4e itération :
+
+- **Cluster du centroïde final : `[-0.55, 0.1, 0.9]`)** :
   - Beige `[-0.1, 0.2, 0.8]`
-- **Cluster de _Noir `[-1, 0, -1]`_** :
-  - Gris `[-1, 0, 0]`
-  - **(Centroide) `[-1, 0, -0.5]`**
-  - Noir `[-1, 0, -1]`
-- **Cluster de _Turquoise `[0.4, -0.7, 0.1]`_** :
   - Blanc `[-1, 0, 1]`
+- **Cluster du centroïde final : `[-1, 0, -0.5]`)** :
+  - Gris `[-1, 0, 0]`
+  - Noir `[-1, 0, -1]`
+- **Cluster du centroïde final : `[0.88, -0.66, -0.28]`)** :
   - Violet `[1, -0.3, -0.5]`
   - Vert `[1, -0.5, -0.5]`
   - Turquoise `[0.4, -0.7, 0.1]`
-  - **(Centroide) `[0.57, -0.55, -0.07]`**
   - Bleu `[1, -0.9, 0]`
   - Bleu marine `[1, -0.9, -0.5]`
-- **Cluster de _Doré `[1, 0.6, 0]`_** :
+- **Cluster du centroïde final : `[0.93, 0.63, -0.01]`)** :
   - Rouge `[1, 1, 0]`
   - Orange `[1, 0.8, 0]`
   - Jaune `[1, 0.6, 0]`
   - Doré `[1, 0.6, 0]`
-  - **(Centroide) `[0.92, 0.67, -0.15]`**
   - Bordeaux `[1, 0.5, -0.5]`
   - Marron `[0.5, 0.5, -0.4]`
+  - Rose `[1, 0.4, 0.8]`
+
+On observe que les clusters n'ont pas finis avec un nombre environ égal de données. En fait, ce n'est pas le but de l'algorithme IVF. Son but est de regrouper les vecteurs les plus proches ensemble. Tout simplement. Et en observant les données, le résultat est effectivement cela, les couleurs qui se ressemblent le plus entre elles, sont regroupées ensemble, avec le nombre de cluster défini précédemment, soit de `4`.
+
+Ainsi, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnés associées aux chunks. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
+
+- Vecteur : `[-0.1, 0.2, 0.8]` | Chunk : `"Beige (#F5F5DC)"` | Métadonnée : `température=chaude`, `saturation=faible`, `clarté=élevée`, `teinte=jaune-orangée`
+- Vecteur : `[-1, 0, 1]` | Chunk : `"Blanc (#FFFFFF)"` | Métadonnée : `température=neutre`, `saturation=nulle`, `clarté=élevée`, `teinte=aucune`
 
 #### Les recherches dans la base de données
 
