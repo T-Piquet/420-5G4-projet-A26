@@ -35,3 +35,7 @@ Vous aurez un serveur web de test disponible à l'adresse http://127.0.0.1:1313/
 > [!TIP]
 > Le script `start_hugo.sh` peut vous servir d'inspiration si vous souhaitez exécuter votre container manuellement (hors de vscode).
 > L'image du script à été construite avec `docker build -t hugo_relearn .`
+
+Pour partir container: docker run -d --name hugo-container -p 1313:1313 -v "$(pwd)":/src -w /src hugo-image hugo server --bind 0.0.0.0 --source /src
+
+Utiliser LOVE (windows): & "C:\Program Files\LOVE\love.exe" "C:\Program Files\LOVE\projet"
