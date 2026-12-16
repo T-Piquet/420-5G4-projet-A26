@@ -206,13 +206,16 @@ https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 Le _embedding_ est un processus impliqué dans la représentation de toutes les données de la base de données et dans la représentation des requêtes faites auprès des bases de données.
 
 Nous savons que le _embedding_ vectoriel est le processus de transformer une donnée compréhensible à l'humain en un vecteur multidimensionnel compréhensible pour une machine. Généralement, la valeur de chaque dimension pour un vecteur est un nombre à virgule flottante (soit `float`) se trouvant entre `-1` et `1` ou `0` et `1`. Donc, après avoir séparé nos données en _chunks_, l'on passe chacun de nos _chunks_ dans notre embeddeur.
-Mais pourquoi plusieurs dimensions? Pourquoi représenter chaque _chunk_ en _liste_ de `float` plutôt qu'en un seul float? Car plus on a de dimensions, plus on peut plus précisément définir notre morceau de donnée auprès de la machine. Illustrons.
-Si l'on vous décrit selon vos qualités et défauts en français, s'il faut vous représenter auprès d'une personne qui ne comprend que le japonais, on doit garder la même précision pour vos décrire. Si l'on ne vout décrit que par un seul de vos défaut en japonais, cela sera a poor representation of who you are. Ainsi, serait-il logique de seulement définir des couleurs que par leur température? Sur un échelle de chaud à froid, l'on placerait toutes le couleurs en rangée. Si l'on souhaite connaître qu'elles couleurs de notre nuancier sont les plus sombres qu'à partir de cette échelle, on ne n'y arrivera pas. D'ou la nécessité de donner plusieurs dimensions à nos vecteurs.
+Mais pourquoi représenter chaque _chunk_ en _liste_ de `float` plutôt qu'en un seul float? Car plus on a de dimensions, plus on peut plus précisément définir notre morceau de donnée auprès de la machine.
+
+Illustrons.
+
+Serait-il logique de seulement définir des couleurs que par leur température? Sur un échelle de chaud à froid, l'on placerait toutes le couleurs en rangée. Cependant, si l'on souhaite connaître quelles couleurs de notre nuancier sont les plus sombres qu'à partir de cette échelle, on ne n'y arrivera pas. D'ouè la nécessité de donner plusieurs dimensions à nos vecteurs.
 
 > [!IMPORTANT]
-> À titre illustratif, nous représenterons les dimensions des vecteurs avec des caractéristiques coompréhensibles à l'humain. Toutefois, sachez que les dimensions de nos vecteurs ne sont pas aussi explicites que des défauts, qualités, température, clarté, comme pour les métadonnées. **_Les dimensions des vecteurs ne sont compréhensibles qu'à la machine_**. Le seul rôle de la personne qui crée le embedding, est de définir le nombre de dimension (typiquement 256, 512, ou 1 024 dimensions) désiré dans l'espace d'embedding ouè se retrouveront chacun des vecteurs.
+> À titre illustratif, nous représenterons les dimensions des vecteurs avec des caractéristiques coompréhensibles à l'humain. Toutefois, sachez que les dimensions de nos vecteurs ne sont pas aussi explicites que ''température'', ''clarté'' ou ''teint'', comme pour les métadonnées. **_Les dimensions des vecteurs ne sont compréhensibles qu'à la machine_**. Le seul rôle de la personne qui crée le embedding, est de définir le nombre de dimension (typiquement 256, 512, ou 1 024 dimensions) désiré dans l'espace d'embedding ouè se retrouveront chacun des vecteurs.
 
-Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiques. Disons que nous avons un axe dans notre espace vectoriel pour la température, la clarté, la saturation. Donc nous aurions un axe qui va de chaud à froid, un autre qui va de sombre à clair, puis un autre qui va de terne à vif. Le fait que nous avons plusieurs axes pour définir nos données, il y a plus d'éléments par lesquels distinguer les données entre elle. Donc, plus on a de de dimension dans notre espace vectoriel plus l'on a une séparation fine entre les éléments. Et des éléments proche les uns des autres dans cet espace sont reconnu comme étant similaires.
+Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiques. Disons que nous avons un axe dans notre espace vectoriel pour la température, la clarté et la saturation. Donc nous aurions un axe qui va de chaud à froid, un autre qui va de sombre à clair, puis un autre qui va de terne à vif. Le fait que nous avons plusieurs axes pour définir nos données, il y a plus d'éléments par lesquels distinguer les données entre elle. Donc, plus on a de de dimension dans notre espace vectoriel, plus l'on a une séparation fine entre les éléments. Et des éléments proche les uns des autres dans cet espace sont reconnus comme étant similaires.
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <div id="color-space-3d" style="width: 100%; height: 520px;"></div>
@@ -264,9 +267,24 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
 
 _Script généré par l'IA_
 
-En effet, le jaune et le doré sont prêts l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires.
+En effet, regardez le graphique ci-dessus. le jaune et le doré sont prêts l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois le jaune et le bleu marine sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
 
-Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns ne seraient assez distants dans un espace
+Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte ouè l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le bruns seraient proches dans leur espace vectoriel. Cependant, dans un contexte ouè l'on les classifie plutôt selon leur température, le vert et le bruns seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes de l'espace vectoriel ouè il traduira les _chunks_ en vecteurs.
+
+Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforme pas les données en vecteur de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel ouè les axes sont clarté, température et saturation puis un autre espace vectoriel ou les axes sont teinte, ''primarité'' (proximité aux couleurs primaires) et reflectivité. Ainsi deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient [equipollents](https://dictionnaire.lerobert.com/definition/equipollent). Alors que la donnée qu'ils représentent est identique. D'ouè l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être ''_embeddée_'' afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est ''couleur de la chair d'un saumon'', la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elles. Le modèle d'embedding par les connaissances avec lesquels il a été entraîné sait que la couleur de la chair du saumon est plutôt chaude, assez terne et assez clair. Le vecteur de la requête serait donc `[0.6, 0.4, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
+
+- Liste de nombres (souvent des _floats_ entre -1 et 1 ou 0 et 1)
+- Représente une donnée dans un espace d'embedding
+- Compresse un espace de grande dimension en plus petit
+- Dimensions souvent pas compréhensibles pour un humain
+- Proximité dans l'espace = ressemblance selon le modèle
+- Passer de 1D à 2D, 3D, puis _d_ dimensions (ex. 256, 512, 1 024)
+- Plus de dimensions = séparation plus fine entre éléments
+- Dépend de la tâche (ex. petit-déjeuner vs végétarien)
+- Dépend des données d'entraînement
+- _Embedding_ statique : un seul vecteur par mot/item (ex. _word2vec_)
+- Mots dans des contextes similaires = sens proches (ex. âne et cheval)
+- Sert ensuite à calculer distances et similarités
 
 #### Le stockage dans la base de données
 
