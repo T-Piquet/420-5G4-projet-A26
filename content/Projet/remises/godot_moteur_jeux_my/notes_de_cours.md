@@ -6,6 +6,13 @@ weight = 2
 </br>
 </br>
 
+Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu les plus populaires.
+
+Tout d'abord, commençons avec un peu d'histoire sur les moteurs de jeu.
+
+![Photo](/420-5G4/images/Godot_logo.svg)
+
+
 ## Introduction sur les moteurs de jeu
 > Logiciel qui regroupe et gère en temps réel les fonctionnalités principales d'un jeu vidéo liées au graphisme, au son, à la simulation physique, à l'intelligence artificielle et à la communication réseau, et qui est conçu spécifiquement pour la création et le développement de jeux vidéo. </br>
 > Source : [Vitrine linguistique du OQLF](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/39373/moteur-de-jeu)
@@ -64,9 +71,9 @@ Les redevances, qui sont appelées « royalties » en anglais, sont des revenus 
 </br>
 
 ## Qu'est-ce que Godot?
-Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu les plus populaires.
+![Photo](/420-5G4/images/Godot_logo.svg)
 
-Godot est un moteur de jeu qui sert à développer des jeux vidéos 2D et 3D. Les jeux développés avec Godot peuvent être joués sur n'importe quelle plateforme (ex. Linux, macOS, Windows, Android, iOS, web HTML5).
+Godot est un moteur de jeu qui sert principalement à développer des jeux vidéos (2D, 3D). Il peut même être utilisé pour créer des applications de bureau, mobile ou web. Ce qui est développé peut donc être sur n'importe quelle plateforme (ex. Linux, macOS, Windows, Android, iOS, web HTML5).
 
 Godot est open source sous la [licence MIT](https://docs.godotengine.org/fr/4.x/about/complying_with_licenses.html#doc-complying-with-licenses) sans conditions et sans redevances. Les utilisateurs de Godot sont donc propriétaires de leurs propres jeux. S'ils décident de vendre leurs jeux, Godot ne reçoit aucun revenus.
 
@@ -76,7 +83,7 @@ Les utilisateurs peuvent aussi modifier à leur guise le moteur de jeu Godot pou
 </br>
 
 ## Qui a développé Godot
-Godot a été développé par Juan Linietsky et Ariel Manzur, des développeurs logiciels situés à Buenos Aires en Argentine. 
+Le moteur de jeu Godot a été développé par Juan Linietsky et Ariel Manzur, des développeurs logiciels situés à Buenos Aires en Argentine en 2001. Il a été initialement conçu pour des compagnies. Ensuite, en 2014, il a été réécrit et a été publié en logiciel libre.
 
 </br>
 </br>
@@ -93,11 +100,10 @@ Ce sont les langages de programmation les plus utilisées et les plus supportée
 ## Pré-connaissances avant d'utiliser?
 Pas besoin de connaissances avant d'utiliser Godot. 
 
-Par contre, si l'envie de développer des jeux plus complexes est dans tes plans ou que tu ne connais pas de langages de programmation, c'est recommandé de t'initier à GDScript. Voici [un cours interactive](https://school.gdquest.com/courses/learn_2d_gamedev_godot_4/learn_gdscript/learn_gdscript_app#lets-get-started ) créé par GDQuest, une entreprise sociale regroupant des personnes qui crééent des tutoriels informatifs pour bien apprendre Godot aux utilisateurs.
+Par contre, si l'envie de développer des jeux plus complexes est dans tes plans ou que tu ne connais pas de langages de programmation, c'est recommandé de t'initier à GDScript. Voici [un cours interactive](https://school.gdquest.com/courses/learn_2d_gamedev_godot_4/learn_gdscript/learn_gdscript_app#lets-get-started ) créé par GDQuest, une entreprise sociale regroupant des personnes qui crééent des tutoriels informatifs pour bien apprendre Godot aux utilisateurs. Les initiés peuvent également débuter avec des tutoriels offerts sur le site officiel de Godot ou même sur Youtube qui en a pleins.
 
-Si tu connais les langages de programmation tels que C++ ou/et C#, tu auras un gros avantage si tu veux aller plus loin que le moteur de jeu offre. Il peut être plus simple de coder soi-même les actions. Tu peux utiliser les trois langages de programmation dans le développement de ton jeu.
+Si tu connais des langages de programmation tels que C++ ou/et C#, il est également recommendé de commencer à apprendre GDScript pour comprendre comment fonctionne Godot, puisqu'il y a pleins de tutoriels avec Godot comprativement aux autres langages de programmation. Ensuite, si tu veux aller plus loin que le langage du moteur de jeu offre, tu pourras intégrer le C++ ou le C#. Il peut être plus simple de coder soi-même les actions. Les trois langages de programmation peuvent être utiliser simultanément dans le développement de ton jeu.
 
-Si tu n'as pas de connaissance en code, il n'y a pas d'inquiétude, il est recommandé de commencer d'apprendre par GDScript. Sur le site de , les initiés peuvent débuter par des tutoriels offerts sur le site officiel de Godot ou sur le site de GDQuest. [INSÉRER LIENS]
 
 </br>
 </br>
@@ -111,19 +117,78 @@ https://godotengine.org/showcase/
 </br>
 </br>
 
+## Installer Godot
+
+Plusieurs types de plateformes acceptent le téléchargement de Godot telles que :
+- Windows
+- MacOs
+- Linux
+- Navigateur Web (Godot Editor)
+
+</br>
+
+###### __Plusieurs choix de versions à télécharger__ </br>
+
+Tu peux aussi télécharger Godot sur itch.io, Steam et Epic Games si tu as déjà des libraries de jeux.
+
+Sur la plateforme officielle de Godot, tu peux choisir n'importe quelle version à télécharger, des anciennes versions au plus récente. Tu peux même télécharger plusieurs. Dans chaque version, on voit deux types de versions à télécharger. La première est la version standard de Godot avec GDScript. La deuxième est une version avec GDScript et C#. Cette version prend un peu plus d'espaces sur ton disque.
+
+![Photo](/420-5G4/images/telechargements_godot.png)
+
+
+</br>
+</br>
+
+
+## Vocabulaires Godot
+
+__Noeud__
+
+__Scène__
+
+__Arbre de scène__
+
+__Enfants__
+
+__Sprite2D__
+
+__Texture__
+
+__TileMap__
+
+__TileSet__
+
+__Tiles__
+
+__CollisionShape__
+2D ou 3D
+
+__Camera__
+2D ou 3D
+
+__Scripts__
+
+
+__Signal__
+
+__GDScript__
+
+__Palyer__
+
+
+
+
+
+
+</br>
+</br>
+
+
 ## Principales sections du moteur de jeu Godot
 Voici un aperçu du moteur de jeu Godot après avoir l'installer sur notre ordinateur : 
 
 [INSÉRER IMAGE] - Sections encardés en rouge avec des chiffres (en-bas va expliquer c'est quoi l'encadré)
 
-__Quelques vocabulaires à retenir__
-- Scene
-- Sprite2D
-- TileMap
-- TileSet
-- Tiles
-- CollisionShape
-- Camera2D
 
 </br>
 </br>
@@ -156,6 +221,8 @@ Contributeurs aux projets Wikimedia. (2026, août 7). Moteur de jeu. https://fr.
 
 Documentation Godot – branche master. (s. d.). Godot Engine Documentation. https://docs.godotengine.org/fr/4.x/
 
+Godot 4.0 (regular vs. .NET version) Pros & Cons of each version ?  (2023, 1 mai). GameDev.tv. https://community.gamedev.tv/t/godot-4-0-regular-vs-net-version-pros-cons-of-each-version/225424
+
 ispmanager.com. (2024, 17 décembre). The history of game engines — from assembly coding to photorealism and AI. DEV Community. https://dev.to/ispmanager/the-history-of-game-engines-from-assembly-coding-to-photorealism-and-ai-d9h
 
 Office québécois de la langue française. (2009). moteur de jeu. Vitreine Linguistique. Consulté le 9 décembre 2026, à l’adresse https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/39373/moteur-de-jeu
@@ -164,4 +231,8 @@ Perplexity. (s. d.). Perplexity AI. https://www.perplexity.ai/
 
 Wikipedia contributors. (2026, 10 décembre). Godot (game engine). Wikipedia. https://en.wikipedia.org/wiki/Godot_(game_engine)
 
-__Images__ 
+__Images__  </br>
+Contributeurs aux projets Wikimedia. (2026b, décembre 11). Godot (moteur de jeu). https://fr.wikipedia.org/wiki/Godot_(moteur_de_jeu)#/media/Fichier:Godot_logo.svg
+
+Engine, G. (s. d.). Download for Windows – Godot Engine. Godot Engine. https://godotengine.org/download/windows/
+
