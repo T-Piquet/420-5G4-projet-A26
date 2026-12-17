@@ -230,7 +230,7 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
     { name: "Bordeaux",    hex: "#800020", sat:  1.0, temp:  0.5, clarity: -0.5 },
     { name: "Marron",      hex: "#8B4513", sat:  0.5, temp:  0.5, clarity: -0.4 },
     { name: "Rose",        hex: "#FFC0CB", sat:  1.0, temp:  0.4, clarity:  0.8 },
-    { name: "Beige",       hex: "#F5F5DC", sat: -0.1, temp:  0.2, clarity:  0.8 },
+    { name: "Beige",       hex: "#e4e4c3", sat: -0.1, temp:  0.2, clarity:  0.8 },
 
     // Couleurs neutres (temp = 0, exactement entre chaud et froid)
     { name: "Blanc",       hex: "#FFFFFF", sat: -1.0, temp:  0.0, clarity:  1.0 },
