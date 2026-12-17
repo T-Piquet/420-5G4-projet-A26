@@ -89,6 +89,8 @@ D'autres fonctions utilisées pour travailler les textures sont `thresh()`, `pos
 
 La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en haut à gauche, `o1` en bas à gauche, `o2` en haut à droite et `o3` en bas à droite.
 
+* `.kaleid(nSides)` : Effet Kaléiscope effect avec répétition `nSides`
+
 ### [Geometry](#geometry)
 
 #### Formes (shapes)
