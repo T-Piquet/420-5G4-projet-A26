@@ -63,8 +63,8 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 
 ## Pipelines de synthèse d'Hydra
 
-* Texture
-* Geometry
+* [Textures](#textures)
+* [Geometry](#geometry)
 * Modulation
 * Colors
 * Layers
@@ -73,7 +73,7 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 * Feedback
 * Custom GLSL
 
-### Textures
+### [Textures](#textures)
 
 #### Oscillator
 
@@ -86,6 +86,10 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 D'autres fonctions utilisées pour travailler les textures sont `thresh()`, `posterize(bins, gamma)` et `pixelate()`
 
 La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en haut à gauche, `o1` en bas à gauche, `o2` en haut à droite et `o3` en bas à droite.
+
+### [Geometry](#geometry)
+
+
 
 ## Sources
 
