@@ -446,11 +446,28 @@ Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec
 ##### Calculs - Produit scalaire (_Dot product_)
 
 > [!TIP] Formules
-><span><b>a</b> &sdot; <b>b</b> = a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + &hellip; + a<sub>n</sub>b<sub>n</sub></span>
+> <span><b>a</b> &sdot; <b>b</b> = a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + &hellip; + a<sub>n</sub>b<sub>n</sub></span>
 >
->ou
+> ou
 >
-><span><b>a</b> &sdot; <b>b</b> = &parallel;<b>a</b>&parallel; &parallel;<b>b</b>&parallel; cos(&theta;)</span>
+> <math display="inline">
+>   <mi mathvariant="bold">a</mi>
+>   <mo>&sdot;</mo>
+>   <mi mathvariant="bold">b</mi>
+>   <mo>=</mo>
+>   <mo>&parallel;</mo>
+>   <mi mathvariant="bold">a</mi>
+>   <mo>&parallel;</mo>
+>   <mo>&parallel;</mo>
+>   <mi mathvariant="bold">b</mi>
+>   <mo>&parallel;</mo>
+>   <mi>cos</mi>
+>   <mo>(</mo>
+>   <mi>&theta;</mi>
+>   <mo>)</mo>
+> </math>
+
+
 
 Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous des vecteurs de _n_ dimensions, où
 
@@ -476,16 +493,59 @@ https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivari
 ##### Calculs - Similarité cosinus
 
 > [!TIP] Formule
->cos(&theta;) = (<b>A</b> &middot; <b>B</b>) / (&#8214;<b>A</b>&#8214; &#8214;<b>B</b>&#8214;)
+><math display="inline">
+>  <mi>cos</mi>
+>  <mo>(</mo>
+>  <mi>&theta;</mi>
+>  <mo>)</mo>
+>  <mo>=</mo>
+>  <mfrac>
+>    <mrow>
+>      <mi mathvariant="bold">A</mi>
+>      <mo>&middot;</mo>
+>      <mi mathvariant="bold">B</mi>
+>    </mrow>
+>    <mrow>
+>      <mo>&Vert;</mo>
+>     <mi mathvariant="bold">A</mi>
+>      <mo>&Vert;</mo>
+>      <mo>&Vert;</mo>
+>      <mi mathvariant="bold">B</mi>
+>      <mo>&Vert;</mo>
+>    </mrow>
+>  </mfrac>
+></math>
+
+
 
 - <b>A</b> &middot; <b>B</b> = produit scalaire entre les `vecteurA` et `vecteurB`
 - cos(&theta;) = valeur cosinale de l'angle entre les vecteurs
 
 Le résultat de l'opération représente la valeur cosinale de l'angle qui sépare les deux vecteurs. Le résultat de cette opération peut se trouver entre 0 et 2. Plus notre résultat s'approche de 0, plus l'on peut dire que les vecteurs sont proches. Le résultat de cette opération ne prend en compte que l'angle qui sépare les deux vecteurs.
 
+https://www.geeksforgeeks.org/dbms/cosine-similarity/
 /_Formule + explication du calcul + quand utilisé_/
 
 ##### Calculs - Distance euclidienne
+
+> [!TIP] Formule
+> <math display="inline">
+>   <mi>d</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo>
+>   <mo>=</mo>
+>   <msqrt>
+>     <munderover>
+>       <mo>&sum;</mo>
+>       <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+>       <mi>n</mi>
+>     </munderover>
+>     <msup>
+>       <mrow><mo>(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>)</mo></mrow>
+>       <mn>2</mn>
+>     </msup>
+>   </msqrt>
+> </math>
+
+
 
 /_Formule + explication du calcul + quand utilisé_/
 
