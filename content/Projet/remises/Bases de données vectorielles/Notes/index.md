@@ -377,19 +377,19 @@ Par la suite, l'algorithme fait la moyenne des vecteurs par cluster. Cette moyen
 
 Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs par rapport aux centroides, l'on crée les clusters à partir de ces résultats encore une fois, puis on fait une moyenne de chaque clusters. Ces étapes sont répétées jusqu'à qu'il n'y ai plus trop de différence entre les centroides trouvés. C'est la convergence. Nos vecteurs couleurs atteindent la convergence à la 4e itération :
 
-- **Cluster du centroïde final : `[-0.55, 0.1, 0.9]`)** :
+- **Cluster du centroïde final : `[-0.55, 0.1, 0.9]`** :
   - Beige `[-0.1, 0.2, 0.8]`
   - Blanc `[-1, 0, 1]`
-- **Cluster du centroïde final : `[-1, 0, -0.5]`)** :
+- **Cluster du centroïde final : `[-1, 0, -0.5]`** :
   - Gris `[-1, 0, 0]`
   - Noir `[-1, 0, -1]`
-- **Cluster du centroïde final : `[0.88, -0.66, -0.28]`)** :
+- **Cluster du centroïde final : `[0.88, -0.66, -0.28]`** :
   - Violet `[1, -0.3, -0.5]`
   - Vert `[1, -0.5, -0.5]`
   - Turquoise `[0.4, -0.7, 0.1]`
   - Bleu `[1, -0.9, 0]`
   - Bleu marine `[1, -0.9, -0.5]`
-- **Cluster du centroïde final : `[0.93, 0.63, -0.01]`)** :
+- **Cluster du centroïde final : `[0.93, 0.63, -0.01]`** :
   - Rouge `[1, 1, 0]`
   - Orange `[1, 0.8, 0]`
   - Jaune `[1, 0.6, 0]`
@@ -419,7 +419,15 @@ https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-t
 
 #### Les recherches dans la base de données
 
-/_Expliquer en quelques phrases comment se passe une requête : (prompt --> embedding)_/
+Vous avez peut-être remarqué que dans le contexte de ces notes de cours, les expression recherche sémantique et recherche vectorielle ont été utilisés, semble-t-il, de manière interchangeable. Cependant, est-ce qu'ils veulent dire la même chose ?
+
+En réalité, **non**.
+
+La **recherche _sémantique_** fait référence à la recherche par _sens_ tel que nous l'avions vu plus haut. C'est un description d'expérience utilisateur où un utilisateur cherche des informations qui entourent un terme plutôt que le terme lui-même.
+
+Alors que la **recherche _vectorielle_** fait référence au classement de vecteurs par ordre de proximité à un vecteur défini selon un calcul de distance entre vecteurs.
+
+Pourquoi donc utiliser ces expressions de manière interchangeable ? Car dans une base de données vectorielle, la recherche sémantique implique la recherche vectorielle. Autrement dit, la recherche sémantique se fait _grâce à_ la recherche vectorielle.
 
 ##### Calculs - Produit scalaire
 
