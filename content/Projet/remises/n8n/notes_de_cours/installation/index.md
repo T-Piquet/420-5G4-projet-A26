@@ -84,9 +84,21 @@ Quand Ollama est installé directement sur la machine et que n8n est dans Docker
 
 ## 5.3 Quelle base de données : SQLite ou PostgreSQL
 
+Par défaut, n8n utilise SQLite pour sauvegarder les workflows, les identifiants et l’historique des exécutions. Dans notre atelier, SQLite est suffisant puisque la base de données est directement conservée dans le volume `n8n_data` et ne nécessite aucune installation supplémentaire. PostgreSQL est recommandé pour les environnements de production plus importants, notamment pour le mode file d’attente.
+
 ## 5.4 Redis et le mode file d'attente
 
+Lorsqu’une seule instance de n8n ne suffit plus à gérer le nombre d’exécutions, il est possible d’utiliser le Queue Mode. Redis permet de mettre les exécutions en file d’attente, tandis que les workers se chargent de les exécuter. Cette architecture permet d’ajouter ou de retirer des workers selon la charge de travail. Dans notre atelier, une seule instance sera suffisante.
+
 ## 5.5 Les fichiers et les images (binary data)
+
+Dans n8n, les fichiers, les images et les documents sont transmis dans une clé `binary`, séparément des données JSON. Par défaut, ces fichiers sont sauvegardés sur le disque avec la configuration suivante :
+
+```bash
+N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+```
+
+En mode file d’attente, les fichiers sont sauvegardés par défaut dans la base de données. Il est également possible d’utiliser un service de stockage externe comme Amazon S3 avec une licence compatible.
 
 ## Sources
 

@@ -29,7 +29,7 @@ Le Structured Output Parser permet de définir la structure dans laquelle le LLM
 
 ## 4.5 LLM local ou cloud
 
-Un LLM local s’exécute directement sur notre machine, tandis qu’un LLM cloud utilise les ressources d’un serveur distant. L’exécution locale permet de conserver ses données sur sa machine, mais nécessite davantage de ressources matérielles. Dans notre atelier, nous utiliserons le nœud Ollama Chat Model pour connecter n8n à Ollama.
+Un LLM local s’exécute directement sur notre machine, tandis qu’un LLM cloud utilise les ressources de serveurs distants. L’exécution locale permet de garder le contrôle sur ses données, mais nécessite davantage de ressources matérielles. Lors de nos tests, DeepSeek V4.1 Flash s’est montré particulièrement rapide en utilisant le cloud, tandis que le premier lancement de Llama 3.2 en local a pris environ 70 secondes, notamment en raison du chargement du modèle. Dans notre atelier, nous utiliserons le nœud Ollama Chat Model pour connecter n8n à notre modèle local.
 
 ## Sources
 

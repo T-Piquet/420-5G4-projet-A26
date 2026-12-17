@@ -1,0 +1,268 @@
+{
+  "name": "Veille techno (corrigé)",
+  "description": null,
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2bb0b304-07f3-4cad-84cb-bcff52e7589d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://news.ycombinator.com/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1a3a09f5-869c-4cae-8190-a8cbf3c03c92",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu notes des articles pour des étudiants en informatique.\nRéponds SEULEMENT avec un objet JSON. Pas de texte avant ou après. Ne recopie pas le schéma.\n\nExemple de réponse :\n{\"output\": {\"note\": 7, \"resume\": \"Google présente un nouveau modèle d'IA pour générer des images.\"}}\n\nTitre : {{ $json.title }}\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        704,
+        -144
+      ],
+      "id": "d37382fb-cea2-4917-bd6c-44794a7f8bf4",
+      "name": "Basic LLM Chain",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:latest",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        304,
+        208
+      ],
+      "id": "9d935a53-1eb9-4596-85c4-f38aa28fc371",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"note\": 7,\n  \"resume\": \"Résumé de l'article en une phrase.\"\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        704,
+        224
+      ],
+      "id": "d95fee29-05ac-4046-bb48-7981cf2aaf7d",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "de30baeb-ed1d-4c37-830d-52b4e038118c",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d69d1456-b40b-46a7-b0a8-a2bf75010913",
+              "leftValue": "={{ $json.output.note }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        64
+      ],
+      "id": "612f6bbc-cbd6-4d81-993e-0c1f7783c039",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fromEmail": "votre.adresse@gmail.com",
+        "toEmail": "votre.adresse@gmail.com",
+        "subject": "=Veille Technologique : {{ $json.title }}",
+        "emailFormat": "text",
+        "text": "=Note : {{ $json.output.note }} / 10\nRésumé : {{ $json.output.resume }}\nLien : {{ $json.link }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1536,
+        -160
+      ],
+      "id": "4a40fdf0-3bd1-4297-aaf2-a7cbeb3325c7",
+      "name": "Send Email"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1024,
+        16
+      ],
+      "id": "b8479c14-5897-4d35-a3cb-d68ff3994cb8",
+      "name": "Merge"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionCounter": 131,
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}
