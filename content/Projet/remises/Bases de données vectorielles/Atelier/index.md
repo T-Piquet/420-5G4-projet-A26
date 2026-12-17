@@ -29,7 +29,7 @@ Pour suivre cet atelier vous devrez coder le tout dans un fichier jupyter Notebo
 Vous allez faire un fork du projet, sans oublier de décocher la case _**Copy the `main` branch only**_.
 
 <div style="text-align: center; font-size: 28px; font-weight: bold;">
-  <a href="https://github.com/nbc-ctrl/activite-bd-vect.git" target="_blank"><i class="fa-brands fa-github"></i> Dépot Github du projet</a>
+  <a href="https://github.com/nbc-ctrl/activite-bd-vect.git" target="_blank"><i class="fa-brands fa-github"></i> Dépot Github du projet <sup>1</sup></a>
 </div>
 
 ## Étape 1 : Préparation de vos ressources
@@ -322,3 +322,7 @@ Si vous avez utilisé Jupyter Notebook, dans la barre du haut cliquez :
 Puis enregistrez votre fichier. Et poussez vos changements. Faites un pull request pour remettre le tout.
 
 Si vous avez utilisé un fichier `.py`, dans un dossier nommé `sortie`, ajoutez des captures d'écrans de toutes les sorties de terminal résultant de votre code.
+
+------
+
+<sup>1</sup>_Vous avez été [invité](https://github.com/nbc-ctrl/activite-bd-vect/invitations) comme collaborateur avec le compte de collaborateur `T-Piquet`_
