@@ -343,6 +343,54 @@ func on_direction_change(direction: String): #Nouveau
     texture = direction_lookup_table[direction]
 ```
 
+Modifie le script du fantôme pour ajouter l'état de chasse du fantôme. Ajoute un nœud Timer à côté des deux Sprite2D pour le corps et les yeux du fantôme. Mets-le à 8 secondes. Ce nœud permet de changer le temps qu'il prend pour que le fantôme change d'état. Dans l'inspecteur, connecte la méthode timeout() au script du fantôme. Ajoute un nouveau Timer pour mettre à jour la position de la cible de chasse. Mets-le à 0,2 seconde. Connecte la méthode timeout pour ce Timer aussi. Avec inspecteur, attache Player comme cible de chasse.
+```gdscript
+enum GhostState {
+	SCATTER,
+	CHASE
+}
+
+var current_state: GhostState
+
+@onready var scatter_timer = $ScatterTimer
+@export var chasing_target: Node2D
+
+func scatter():
+    scatter_timer.start()
+    navigation_agent_2d.target_position = movement_targets.scatter_targets[current_scatter_index].position
+    current_state = GhostState.SCATTER
+
+func _on_scatter_timer_timeout():
+    start_chasing_pacman()
+
+func _on_update_chasing_target_position_timer_timeout():
+	navigation_agent_2d.target_position = chasing_target.position
+
+func start_chasing_pacman():
+	if chasing_target == null:
+		print("NO CHASING TARGET. CHASING WILL NOT WORK!!!")
+	current_state = GhostState.CHASE
+	update_chasing_target_position_timer.start()
+	navigation_agent_2d.target_position = chasing_target.position
+
+func on_position_reached():
+    if current_state == GhostState.SCATTER:
+		scatter_position_reached()
+	elif current_state == GhostState.CHASE:
+		chase_position_reached()
+
+func scatter_position_reached():
+	if current_scatter_index < 3:
+		current_scatter_index += 1
+	else:
+		current_scatter_index = 0
+		
+	navigation_agent_2d.target_position = movement_targets.scatter_targets[current_scatter_index].position
+
+func chase_position_reached():
+	print("KILL PACMAN")
+```
+
 ### Corrigé des exercices
 
 Text + code + images
