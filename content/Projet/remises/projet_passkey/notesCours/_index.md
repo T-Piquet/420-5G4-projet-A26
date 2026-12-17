@@ -44,7 +44,7 @@ Pour les passkeys, la cryptographie asymétrique est utilisée de la manière su
 4.	Le site reçoit la réponse. Il vérifie la valeur attendue du challenge et si l’origine de la réponse a le même RP ID. Si toute la réponse est valide, il crée un compte dont la clé publique est associée.
 5.	La clé privée reste avec l’utilisateur de manière encryptée et n’est pas partagée.
 
-![alt text](passkey-connexion.png)
+![Création d'un compte avec passkey](passkey-creation.png)
 
 Cette procédure se répète pour chaque site Web et par conséquent, toutes les paires de clés sont uniques. Il est aussi possible de créer plusieurs comptes sur une plateforme et si c’est le cas, celles-ci auront chacune des paires de clés différentes. Il est également possible d’associer plusieurs passkeys à un même compte comme méthode de sauvegarde si jamais l’accès à une clé d’accès est perdu et les supprimer selon les besoins.
 
@@ -56,7 +56,7 @@ Pour se connecter à un site dont une clé d’accès a déjà été générée,
 3.	Après cela, la clé privée sera utilisée pour créer une assertion digitale en incluant le challenge signé, le RP ID comme origine et envoie une réponse à la requête initiale.
 4.	Le site reçoit l’assertion et valide la signature avec la clé publique ainsi que l’origine. Si la vérification est réussite, l’utilisateur peut se connecter.
 
-![alt text](passkey-connexion.png)
+![Connexion à un compte avec passkey](passkey-connexion.png)
 
 ## Types de passkey
 
