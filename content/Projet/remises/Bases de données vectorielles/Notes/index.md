@@ -563,7 +563,9 @@ Le résultat de l'opération représente la distance en ligne droite qui sépare
 https://weaviate.io/blog/distance-metrics-in-vector-search
 
 
-Ayant maintenant compris les calculs der
+Vous avez maintenant compris les différents calculs qui peuvent être utilisés pour calculer la distance entre le vecteur requête et les vecteurs représentant les chunks. Cependant, sachez qu'il n'y a pas un calcul meilleur que l'autre, ou qui offre un résultat plus « juste » que l'autre. L'on conseille généralement d'utiliser le calcul de distance qui correspond au modèle d'embedding utilisé. 
+
+!["Produit scalaire, similarité cosinus, distance euclidienne"](https://media.licdn.com/dms/image/v2/D4E22AQENy-yxNdoUUg/feedshare-shrink_800/B4EZtKgxVwIMAk-/0/1766481664650?e=2147483647&v=beta&t=f5HPdBAbdpog52105M-IZMw8e33TtXLNujWkrkDilVA "Produit scalaire, similarité cosinus, distance euclidienne")
 
 ---
 
