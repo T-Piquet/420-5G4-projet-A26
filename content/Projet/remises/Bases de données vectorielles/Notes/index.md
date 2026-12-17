@@ -421,17 +421,17 @@ https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-t
 
 #### Les recherches dans la base de données
 
-Vous avez peut-être remarqué que dans le contexte de ces notes de cours, les expression recherche sémantique et recherche vectorielle ont été utilisés, semble-t-il, de manière interchangeable. Cependant, est-ce qu'ils veulent dire la même chose ?
+Vous avez peut-être remarqué que dans le contexte de ces notes de cours, les expressions recherche sémantique et recherche vectorielle ont été utilisées, semble-t-il, de manière interchangeable. Cependant, est-ce qu'elles veulent dire la même chose ?
 
 En réalité, **non**.
 
-La **recherche _sémantique_** fait référence à la recherche par _sens_ tel que nous l'avions vu plus haut. C'est un description d'expérience utilisateur où un utilisateur cherche des informations qui entourent un terme plutôt que le terme lui-même.
+La **recherche _sémantique_** fait référence à la recherche par _sens_ tel que nous l'avions vu plus haut. C'est une description d'expérience utilisateur où un utilisateur cherche des informations qui entourent un terme plutôt que le terme lui-même.
 
 Alors que la **recherche _vectorielle_** fait référence au classement de vecteurs par ordre de proximité à un vecteur défini selon un calcul de distance entre vecteurs.
 
 Pourquoi donc utiliser ces expressions de manière interchangeable ? Car dans une base de données vectorielle, la recherche sémantique implique la recherche vectorielle. Autrement dit, la recherche sémantique se fait _grâce à_ la recherche vectorielle.
 
-Cependant, il peut être utile de combiner la recherche sémantique avec la recherche par mots-clés. À ne pas confondre avec la recherche par filtres. En effet, typiquement, avec la recherche par filtre, les filtres sont explicitement définis du côté utilisateur. Par exemple, si nous reprenons notre exemple de plateforme de streaming de séries, nous avions filtré par langue d'origine française grâce à un menu déroulant, ou bien peut-être en cochant une case nommée « Français ». C'est à l'étape de filtrage que l'on s'occupe de ces filtres. 
+Cependant, il peut être utile de combiner la recherche sémantique avec la recherche par mots-clés. À ne pas confondre avec la recherche par filtres. En effet, typiquement, avec la recherche par filtre, les filtres sont explicitement définis du côté utilisateur. Par exemple, si nous reprenons notre exemple de plateforme de streaming de séries, nous avions filtré par langue d'origine française grâce à un menu déroulant, ou bien peut-être en cochant une case nommée « Français ». C'est à l'étape de filtrage que l'on s'occupe de ces filtres.
 
 | !["Filtre, barre de recherche"](filtre-searchbar.png "Filtre vs barre de recherche") | 
 | ------------------------------------------------------------------- | 
@@ -439,9 +439,9 @@ Cependant, il peut être utile de combiner la recherche sémantique avec la rech
 
 https://www.justinmind.com/fr/ui-design/filtres-recherche-page-resultats
 
-Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mot-clés de la requête et l'on cherche leur correspondance dans les _chunks_ non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. Ce n'est pas nécessairement 50% de la recherche par mots-clés et 50% de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètres pour donner plus de poids à l'un des types de recherche. Par exemple, avec le _Weaviate Hybrid Search_ le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur de alpha peut donc être n'importe quel `float` se trouvant entre `0` et `1` pour faire la balance.
+Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mots-clés de la requête et l'on cherche leur correspondance dans les _chunks_ non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. Ce n'est pas nécessairement 50 % de la recherche par mots-clés et 50 % de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètres pour donner plus de poids à l'un des types de recherche. Par exemple, avec le _Weaviate Hybrid Search_, le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur d'alpha peut donc être n'importe quel `float` se trouvant entre `0` et `1` pour faire la balance.
 
-À travers les différentes sections de ce chapitre, vous avez compris que les _chunks_ **et** la requête sont embeddés en vecteurs. Donc, à la recherche vectorielle, le calcul de distance se fait entre les vecteurs des _chunks_ et le vecteur de la requête. Nous avons vu dans la section précédente que cela ne se fait pas nécessairement avec chacun de vecteurs dans la base de données, mais comment le calcul de distance se fait-il? Eh bien sachez qu'ils existent des opérations mathématiques pour calculer la distance entre deux vecteurs. Nous en analyserons trois.
+À travers les différentes sections de ce chapitre, vous avez compris que les _chunks_ **et** la requête sont embeddés en vecteurs. Donc, à la recherche vectorielle, le calcul de distance se fait entre les vecteurs des _chunks_ et le vecteur de la requête. Nous avons vu dans la section précédente que cela ne se fait pas nécessairement avec chacun des vecteurs dans la base de données, mais comment le calcul de distance se fait-il ? Eh bien sachez qu'il existe des opérations mathématiques pour calculer la distance entre deux vecteurs. Nous en analyserons trois.
 
 ##### Calculs - Produit scalaire (_Dot product_)
 
@@ -467,7 +467,7 @@ Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec
 >   <mo>)</mo>
 > </math>
 
-Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous des vecteurs de _n_ dimensions, où
+Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous deux des vecteurs de _n_ dimensions, où :
 
 - `vecteurA` = <span><i>a&#8407;</i> = (<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, .... <i>a</i><sub>3</sub>)
 
@@ -479,16 +479,16 @@ Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous d
 
 - &parallel;<b>B&parallel; </b> = Norme (longueur) du `vecteurB`
 
-La première formule décrit la somme des produits des composantes correspondantes du `vecteurA` et `vecteurB`.
+La première formule décrit la somme des produits des composantes correspondantes du `vecteurA` et de `vecteurB`.
 
-La deuxième formule décrit le produit de la norme de chacun des vecteurs avec la valeur cosinale de l'angle qui les séparent.
+La deuxième formule décrit le produit de la norme de chacun des vecteurs avec la valeur cosinale de l'angle qui les sépare.
 
-Avec l'opération de produit scalaire, on peut avoir des résultats positifs ou négatifs. Plus le résultat est large (positivement ou négativement), plus les vecteurs sont dit similaires. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare pour retourner une valeur qui représente leur alignement.
+Avec l'opération de produit scalaire, on peut avoir des résultats positifs ou négatifs. Plus le résultat est large (positivement ou négativement), plus les vecteurs sont dits similaires. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare pour retourner une valeur qui représente leur alignement.
 
-Puisque le résultat de cette opération prend en compte la longueur du vecteur, elle se révèle inutile si les vecteurs ont été normalisés. On ne considère donc que le produit scalaire que lorsque l'on veut prendre en considération la longueur des vecteurs, soit la popularité d'un même vecteur parmi l'ensemble des vecteurs.
+Puisque le résultat de cette opération prend en compte la longueur du vecteur, elle se révèle inutile si les vecteurs ont été normalisés. On ne considère donc le produit scalaire que lorsque l'on veut prendre en considération la longueur des vecteurs, soit la popularité d'un même vecteur parmi l'ensemble des vecteurs.
 
 > [!TIP]- Ça veut dire quoi _normalisé_ ?
-> Un vecteur normalisé est simplement un vecteur dont la longueur est ajustée à une longueur définie comme standard. Typiquement cette longueur standard est de `1` unité. Le vecteur préserve tout de même son orientation et son sens. https://www.khanacademy.org/computing/computer-programming/programming-natural-simulations/programming-vectors/a/vector-magnitude-normalization
+> Un vecteur normalisé est simplement un vecteur dont la longueur est ajustée à une longueur définie comme standard. Typiquement, cette longueur standard est de `1` unité. Le vecteur préserve tout de même son orientation et son sens. https://www.khanacademy.org/computing/computer-programming/programming-natural-simulations/programming-vectors/a/vector-magnitude-normalization
 
 
 https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc
@@ -520,16 +520,14 @@ https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivari
 >  </mfrac>
 ></math>
 
-
-
 - <b>A</b> &middot; <b>B</b> = produit scalaire entre les `vecteurA` et `vecteurB`
 - cos(&theta;) = valeur cosinale de l'angle entre les vecteurs
 
 Le résultat de l'opération représente la valeur cosinale de l'angle qui sépare les deux vecteurs. Le résultat de cette opération peut se trouver entre 0 et 2. Plus notre résultat s'approche de 0, plus l'on peut dire que les vecteurs sont proches. Le résultat de cette opération ne prend en compte que l'angle qui sépare les deux vecteurs.
 
-Puisque le résultat ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. La longueur d'un vecteur représente le nombre de fois qu'un même vecteur se retrouve dans un espace vectoriel, soit le nombre de fois qu'on chunk se répète dans nos données.
+Puisque le résultat ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. La longueur d'un vecteur représente le nombre de fois qu'un même vecteur se retrouve dans un espace vectoriel, soit le nombre de fois qu'un _chunk_ se répète dans nos données.
 
-Ainsi, on considère la similarité cosinus que lorsque l'on ne veut pas prendre en considération la a popularité d'un même vecteur parmi l'ensemble des vecteurs.
+Ainsi, on ne considère la similarité cosinus que lorsque l'on ne veut pas prendre en considération la popularité d'un même vecteur parmi l'ensemble des vecteurs.
 
 https://www.geeksforgeeks.org/dbms/cosine-similarity/
 /_Formule + explication du calcul + quand utilisé_/
@@ -558,7 +556,7 @@ https://www.geeksforgeeks.org/dbms/cosine-similarity/
 - <span>&sum;<sub><i>i</i> = 1</sub><sup><i>n</i></sup> (<i>b</i><sub><i>i</i></sub> &minus; <i>a</i><sub><i>i</i></sub>)<sup>2</sup></span> =
 la somme de toutes les différences au carré des composantes qui se correspondent.
 
-Le résultat de l'opération représente la distance en ligne droite qui sépare les deux vecteurs. plus le résultat est petit, plus ont peut dire que les vecteurs sont proches. Le résultat prend en compte l'angle qui sépare les vecteurs et la longueur de chacuns des vecteurs. Ainsi, le résultat peut varier entre des vecteurs normalisés et non-normalisés.
+Le résultat de l'opération représente la distance en ligne droite qui sépare les deux vecteurs. Plus le résultat est petit, plus on peut dire que les vecteurs sont proches. Le résultat prend en compte l'angle qui sépare les vecteurs et la longueur de chacun des vecteurs. Ainsi, le résultat peut varier entre des vecteurs normalisés et non-normalisés.
 
 https://weaviate.io/blog/distance-metrics-in-vector-search
 
@@ -567,10 +565,12 @@ Vous avez maintenant compris les différents calculs qui peuvent être utilisés
 
 !["Produit scalaire, similarité cosinus, distance euclidienne"](https://media.licdn.com/dms/image/v2/D4E22AQENy-yxNdoUUg/feedshare-shrink_800/B4EZtKgxVwIMAk-/0/1766481664650?e=2147483647&v=beta&t=f5HPdBAbdpog52105M-IZMw8e33TtXLNujWkrkDilVA "Produit scalaire, similarité cosinus, distance euclidienne")
 
+
+### Conclusion
+
+Les bases de données vectorielles 
+
 ---
 
 ### Bibliographie
 
-```
-
-```
