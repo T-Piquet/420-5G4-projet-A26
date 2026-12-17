@@ -5,7 +5,9 @@ weight = 3
 
 ## Les bases de données vectorielles
 
-### Introduction aux bases de données vectorielles
+### Introduction aux bases de données vectorielles <sup>1</sup> https://www.forbes.com/sites/adrianbridgwater/2023/05/19/the-rise-of-vector-databases/
+<sup>2</sup> https://67ailab.com/posts/vector-databases-explained-history-implementation-agentic-ai/
+<sup>3</sup> https://weaviate.io/blog/what-is-a-vector-database
 
 Les bases de données vectorielles prédatent l'éclosion en popularité de l'IA générative. Contrairement à ce que l'on pourrait penser, c'est une technologie qui n'est pas dépendante de l'IA. Cependant, l'IA rend cette technologie significativement plus efficace, ce qui explique son essor dans le domaine de la science des données depuis quelques années. Sans oublier son expansion commerciale (Pinecone, Weaviate, Qdrant, Milvus, ...).
 
@@ -20,7 +22,7 @@ Pour pouvoir bien comprendre les bases de données vectorielles, il est impérat
 > [!TIP] Un vecteur
 > Grandeur orientée caractérisée par sa _**norme**_ (longueur), son _**orientation**_ (direction) ainsi que son _**sens**_ (où est la pointe de la flèche du vecteur).
 
-| Vecteur 2D                                                              | Vecteur 3D                                                               |
+| Vecteur 2D<sup>4</sup>  https://ena.etsmtl.ca/pluginfile.php/2003890/mod_resource/content/0/Chapitre%201%20-%20Vecteurs.pdf                                | Vecteur 3D<sup>4</sup>                                                               |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | !["vecteur 2D"](visualiser-vecteur-2d.png "Vecteur de deux dimensions") | !["vecteur 3D"](visualiser-vecteur-3d.png "Vecteur de trois dimensions") |
 
@@ -30,8 +32,6 @@ Sachez bien ceci : un vecteur peut avoir **beaucoup plus** de 3 dimensions. Lors
 vecteurA = [2, 3] # [valeur axe X, valeur axe Y]
 vecteurV = [2, 4, 3] # [valeur axe X, valeur axe Y, valeur axe Z]
 ```
-
-https://ena.etsmtl.ca/pluginfile.php/2003890/mod_resource/content/0/Chapitre%201%20-%20Vecteurs.pdf
 
 #### Les définitions
 
@@ -43,24 +43,18 @@ https://ena.etsmtl.ca/pluginfile.php/2003890/mod_resource/content/0/Chapitre%201
 | RAG agentique       | _Retrieval augmented generation_ : Récupération des données pertinentes pour ajouter du contexte à un agent IA. |
 | Mesures de distance | En calcul vectoriel, c'est un calcul qui permet de déterminer la distance qui sépare deux vecteurs.             |
 
----
-
-sources chapitre 1
-https://www.forbes.com/sites/adrianbridgwater/2023/05/19/the-rise-of-vector-databases/
-https://67ailab.com/posts/vector-databases-explained-history-implementation-agentic-ai/
-https://weaviate.io/blog/what-is-a-vector-database
 
 ---
 
 ### Les bases de données traditionnelles et les bases de données vectorielles
 
-#### Quelle est la différence ?
+#### Quelle est la différence ?<sup>3</sup>
 
 Vous êtes déjà familiers avec les bases de données et vous savez déjà comment y stocker des données ainsi que comment y faire des requêtes. Cependant, vous ne travaillez probablement pas avec des bases de données vectorielles dans le cadre de vos projets dans ce programme. Vous travaillez sur des bases de données traditionnelles, où les données sont typiquement stockées telles qu'elles ont été entrées (selon le type défini de chaque colonne), sauf dans certains cas comme les mots de passe ou les images, où l'on utilise respectivement le hachage ou des données binaires. Vos données sont alors stockées selon une structure bien précise avec des colonnes définies. Puis, lorsque vous faites des requêtes, vous entrez des critères spécifiques et, en retour, vous obtenez des données qui y correspondent strictement.
 
 En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données vectorielle va aussi stocker le embedding des données entrées. Ainsi, la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
 
-!["Types de recherche"](https://weaviate.io/assets/images/Traditional_Search_X_Vector_Search-ec0fdcddf8c7b8d155fc28abd0399a72.jpg "Recherche sémantique vs recherche traditionnelle")
+!["Types de recherche"](https://weaviate.io/assets/images/Traditional_Search_X_Vector_Search-ec0fdcddf8c7b8d155fc28abd0399a72.jpg "Recherche sémantique vs recherche traditionnelle") 
 
 Prenons un exemple afin que vous puissiez faire la distinction entre la recherche par similarité et la recherche par mot-clé. La recherche par similarité s'apparente aux recherches que vous faites sur _Google_. Si vous tapez « école francophone », vous n'obtiendrez pas uniquement des pages contenant exactement ces deux mots, mais aussi des résultats évoquant « lycée », « collège », « français », « établissement » ou « enseignement ». On cherche ici par sens, par similarité. Tandis qu'une recherche par mot-clé ressemble davantage à lorsque vous faites `ctrl+F` sur une page où vous tapez « école » : seuls les extraits contenant explicitement ce mot ressortiront.
 
@@ -117,7 +111,8 @@ Nous verrons à présent quels sont les processus impliqués dans les bases de d
 
 À travers l'explication de toutes ces étapes, nous utiliserons un type de données pour illustrer le tout : _des couleurs_.
 
-#### La préparation des données
+#### La préparation des données <sup>5</sup>https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance
+<sup>6</sup>https://unstructured.io/blog/chunking-for-rag-best-practices
 
 Pour faire une base de données vectorielles, il nous faut, de toute évidence, des données. Cependant, ces données ne peuvent pas être entrées n'importe comment. Il faut les préparer. Voyons comment.
 
@@ -146,7 +141,7 @@ Dans notre cas, chaque couleur de notre nuancier représenterait un _chunk._
 
 Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver, l'on peut définir un nombre de caractères de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
 
-> [!tip]- Je n'ai pas compris le principe de chevauchement
+> [!info]- Je n'ai pas compris le principe de chevauchement
 > Illustration de découpage avec et sans chevauchement (découpage effectué par une IA selon le nombre de caractères que j'ai défini) :
 > | Sans chevauchement (60 `char` par _chunk_) | Avec chevauchement (60 `char` par _chunk_, chevauchement de 10 `char`)  |
 > | -------------------------- | -------------------------- |
@@ -156,10 +151,7 @@ Par ailleurs, en créant nos _chunks_, il faut prendre en considération la limi
 
 Ainsi, la taille minimale de nos _chunks_ doit être telle qu'ils demeurent compréhensibles pris seuls. Et la taille maximale de nos _chunks_ ne doit pas dépasser la limite de tokens imposée par le modèle d'embedding choisi. On vise la taille minimale par _chunk_.
 
-https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance
-https://unstructured.io/blog/chunking-for-rag-best-practices
-
-#### Le _filtering_
+#### Le _filtering_ <sup>8</sup> https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
 
 Nous avions précédemment vu le concept de filtrer des données de manière complémentaire à la recherche sémantique. Soit de prendre les données d'un ensemble qui ne correspondent qu'à des caractéristiques bien définies. Souvenez-vous de l'exemple où l'on filtrait une liste de séries pour que ne nous soient retournées que des séries dont la colonne « langue » est égale à français. Sachez que l'on considère chaque caractéristique de chaque donnée comme étant une métadonnée. Ainsi, lorsque l'on filtre un ensemble de données, on les filtre selon les métadonnées qui correspondent à nos données. Ainsi, nous pourrions dire que les caractéristiques de nos couleurs sont leur température, leur saturation, leur clarté et leur teinte. Chacune de nos couleurs (soit de nos _chunks_) contient des valeurs pour ces caractéristiques : ces valeurs sont leurs métadonnées.
 
@@ -192,8 +184,7 @@ Toutefois, il faut savoir que le filtrage peut se faire avant ou après la reche
 Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage**. Ainsi, l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas du tout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on ne fait donc la recherche que sur ces couleurs. On garantit donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
 
 > [!TIP] ANN (recherche approximative des plus proches voisins)
-> Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.
-> https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor
+> Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.<sup>7</sup> https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor
 
 En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme si le rouge était relié au violet par ANN et qu'en retirant le rouge avec notre filtre `température = froide`, on a cassé le raccourci vers violet ; ainsi le violet, bien qu'étant une couleur froide, ne sera pas considéré lors de la recherche sémantique (ou forcera la recherche vecteur à vecteur pour assurer la précision).
 
@@ -208,9 +199,7 @@ Il y a-t-il une autre solution?
 
 Vous avez peut-être remarqué que les filtres jusqu'à présent ne touchaient qu'aux métadonnées. Ainsi, pour toucher aux métadonnées, il faut observer les données avant ou après la recherche vectorielle, qui agit sur la représentation vectorielle de ces données. Donc, il semblerait que le filtrage soit toujours une étape distincte. Cependant, il existe ce que l'on appelle le _Single-Stage Filtering_, développé par _Pinecone_, où l'on combine les index de métadonnées avec les index des vecteurs. Ainsi, l'on passe le filtre durant la recherche sémantique. Il n'est donc plus question d'étape distincte pour le filtrage. On ne casse plus l'algorithme ANN et on évite le retour de données inférieur au `k` défini.
 
-https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering
-
-#### Le _embedding_
+#### Le _embedding_ <sup>9</sup> https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=fr
 
 Le _embedding_ est un processus impliqué dans la représentation de toutes les données de la base de données et dans la représentation des requêtes faites auprès des bases de données.
 
@@ -332,9 +321,7 @@ Sachez que les modèles d'embedding ne traduisent pas de la même façon les mê
 
 Sachez aussi que les modèles d'embedding, pour les mêmes données dans un même contexte, ne transforment pas les données en vecteurs de la même façon. Les définitions d'axes peuvent être assez différentes. C'est comme si nous avions un espace vectoriel où les axes sont clarté, température et saturation, puis un autre espace vectoriel où les axes sont teinte, « primarité » (proximité aux couleurs primaires) et réflectivité. Ainsi, deux vecteurs, dans deux espaces vectoriels différents, représentant la même donnée, ne seraient pas [équipollents](https://dictionnaire.lerobert.com/definition/equipollent), alors que la donnée qu'ils représentent est identique. D'où l'importance d'**utiliser le même modèle d'embedding pour les _chunks_ et la requête**. En effet, la requête doit aussi être « _embeddée_ » afin qu'elle puisse être un vecteur avec lequel comparer les données de la BD transformées en vecteurs. Disons que notre requête est « couleur de la chair d'un saumon » : la requête doit être placée dans notre espace vectoriel (transformée en vecteur) afin que l'on puisse voir quels autres vecteurs sont proches d'elle. Le modèle d'embedding, par les connaissances avec lesquelles il a été entraîné, sait que la couleur de la chair du saumon est assez terne, plutôt chaude et assez claire. Le vecteur de la requête serait donc `[-0.3, 0.6, 0.4]`. Il ne resterait plus qu'à chercher quels vecteurs sont les plus près de celui-ci.
 
-https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=fr
-
-#### Le stockage dans la base de données
+#### Le stockage dans la base de données <sup>10</sup> https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-to-choose-it-over-hnsw.md
 
 Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, oèu ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
 
@@ -417,9 +404,7 @@ On obtient alors que le vecteur le plus proche dans le cluster du centroide le p
 
 Comment obtient-on ces résultats, comment calcule-t-on les distances entre vecteur pour faire la recherche sémantique? C'est ce que nous verrons dans la prochaine section.
 
-https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-to-choose-it-over-hnsw.md
-
-#### Les recherches dans la base de données
+#### Les recherches dans la base de données <sup>15</sup>https://weaviate.io/blog/distance-metrics-in-vector-search <sup>3</sup> <sup>16</sup> https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance
 
 Vous avez peut-être remarqué que dans le contexte de ces notes de cours, les expressions recherche sémantique et recherche vectorielle ont été utilisées, semble-t-il, de manière interchangeable. Cependant, est-ce qu'elles veulent dire la même chose ?
 
@@ -435,15 +420,13 @@ Cependant, il peut être utile de combiner la recherche sémantique avec la rech
 
 | !["Filtre, barre de recherche"](filtre-searchbar.png "Filtre vs barre de recherche") | 
 | ------------------------------------------------------------------- | 
-| _La requête représente ce qui se trouverait dans la barre de recherches, et les filtres, les cases à cocher._ |
-
-https://www.justinmind.com/fr/ui-design/filtres-recherche-page-resultats
+| _<sup>11</sup>https://www.justinmind.com/fr/ui-design/filtres-recherche-page-resultats La requête représente ce qui se trouverait dans la barre de recherches, et les filtres, les cases à cocher._ |
 
 Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mots-clés de la requête et l'on cherche leur correspondance dans les _chunks_ non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. Ce n'est pas nécessairement 50 % de la recherche par mots-clés et 50 % de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètres pour donner plus de poids à l'un des types de recherche. Par exemple, avec le _Weaviate Hybrid Search_, le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur d'alpha peut donc être n'importe quel `float` se trouvant entre `0` et `1` pour faire la balance.
 
 À travers les différentes sections de ce chapitre, vous avez compris que les _chunks_ **et** la requête sont embeddés en vecteurs. Donc, à la recherche vectorielle, le calcul de distance se fait entre les vecteurs des _chunks_ et le vecteur de la requête. Nous avons vu dans la section précédente que cela ne se fait pas nécessairement avec chacun des vecteurs dans la base de données, mais comment le calcul de distance se fait-il ? Eh bien sachez qu'il existe des opérations mathématiques pour calculer la distance entre deux vecteurs. Nous en analyserons trois.
 
-##### Calculs - Produit scalaire (_Dot product_)
+##### Calculs - Produit scalaire (_Dot product_) <sup>13</sup>https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc
 
 > [!TIP] Formules
 > <span><b>a</b> &sdot; <b>b</b> = a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + &hellip; + a<sub>n</sub>b<sub>n</sub></span>
@@ -483,18 +466,14 @@ La première formule décrit la somme des produits des composantes correspondant
 
 La deuxième formule décrit le produit de la norme de chacun des vecteurs avec la valeur cosinale de l'angle qui les sépare.
 
-Avec l'opération de produit scalaire, on peut avoir des résultats positifs ou négatifs. Plus le résultat est large (positivement ou négativement), plus les vecteurs sont dits similaires. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare pour retourner une valeur qui représente leur alignement.
+Avec l'opération de produit scalaire, on peut avoir des résultats positifs ou négatifs. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare pour retourner une valeur qui représente leur alignement. Plus le résultat est large (positivement ou négativement), plus les vecteurs sont dits alignés. Cependant, plus le résultat est négatif, plus l'on peut dire que les vecteurs sont de sens opposés.
 
-Puisque le résultat de cette opération prend en compte la longueur du vecteur, elle se révèle inutile si les vecteurs ont été normalisés. On ne considère donc le produit scalaire que lorsque l'on veut prendre en considération la longueur des vecteurs, soit la popularité d'un même vecteur parmi l'ensemble des vecteurs.
+Puisque le résultat de cette opération prend en compte la longueur du vecteur, elle se révèle inutile si les vecteurs ont été normalisés. On ne considère donc le produit scalaire que lorsque l'on veut prendre en considération la longueur des vecteurs.
 
-> [!TIP]- Ça veut dire quoi _normalisé_ ?
-> Un vecteur normalisé est simplement un vecteur dont la longueur est ajustée à une longueur définie comme standard. Typiquement, cette longueur standard est de `1` unité. Le vecteur préserve tout de même son orientation et son sens. https://www.khanacademy.org/computing/computer-programming/programming-natural-simulations/programming-vectors/a/vector-magnitude-normalization
+> [!info]- Ça veut dire quoi _normalisé_ ?
+> Un vecteur normalisé est simplement un vecteur dont la longueur est ajustée à une longueur définie comme standard. Typiquement, cette longueur standard est de `1` unité. Le vecteur préserve tout de même son orientation et son sens. <sup>12</sup>https://www.khanacademy.org/computing/computer-programming/programming-natural-simulations/programming-vectors/a/vector-magnitude-normalization
 
-
-https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc
-/_Formule + explication du calcul + quand utilisé_/
-
-##### Calculs - Similarité cosinus
+##### Calculs - Similarité cosinus <sup>14</sup>https://www.geeksforgeeks.org/dbms/cosine-similarity/
 
 > [!TIP] Formule
 ><math display="inline">
@@ -527,12 +506,7 @@ Le résultat de l'opération représente la valeur cosinale de l'angle qui sépa
 
 Puisque le résultat ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. La longueur d'un vecteur représente le nombre de fois qu'un même vecteur se retrouve dans un espace vectoriel, soit le nombre de fois qu'un _chunk_ se répète dans nos données.
 
-Ainsi, on ne considère la similarité cosinus que lorsque l'on ne veut pas prendre en considération la popularité d'un même vecteur parmi l'ensemble des vecteurs.
-
-https://www.geeksforgeeks.org/dbms/cosine-similarity/
-/_Formule + explication du calcul + quand utilisé_/
-
-##### Calculs - Distance euclidienne
+##### Calculs - Distance euclidienne<sup>15</sup>
 
 > [!TIP] Formule
 > <math display="inline">
@@ -558,17 +532,14 @@ la somme de toutes les différences au carré des composantes qui se corresponde
 
 Le résultat de l'opération représente la distance en ligne droite qui sépare les deux vecteurs. Plus le résultat est petit, plus on peut dire que les vecteurs sont proches. Le résultat prend en compte l'angle qui sépare les vecteurs et la longueur de chacun des vecteurs. Ainsi, le résultat peut varier entre des vecteurs normalisés et non-normalisés.
 
-https://weaviate.io/blog/distance-metrics-in-vector-search
-
-
 Vous avez maintenant compris les différents calculs qui peuvent être utilisés pour calculer la distance entre le vecteur requête et les vecteurs représentant les chunks. Cependant, sachez qu'il n'y a pas un calcul meilleur que l'autre, ou qui offre un résultat plus « juste » que l'autre. L'on conseille généralement d'utiliser le calcul de distance qui correspond au modèle d'embedding utilisé. 
 
 !["Produit scalaire, similarité cosinus, distance euclidienne"](https://media.licdn.com/dms/image/v2/D4E22AQENy-yxNdoUUg/feedshare-shrink_800/B4EZtKgxVwIMAk-/0/1766481664650?e=2147483647&v=beta&t=f5HPdBAbdpog52105M-IZMw8e33TtXLNujWkrkDilVA "Produit scalaire, similarité cosinus, distance euclidienne")
-
+<sup>17</sup> https://media.licdn.com/dms/image/v2/D4E22AQENy-yxNdoUUg/feedshare-shrink_800/B4EZtKgxVwIMAk-/0/1766481664650?e=2147483647&v=beta&t=f5HPdBAbdpog52105M-IZMw8e33TtXLNujWkrkDilVA
 
 ### Conclusion
 
-Les bases de données vectorielles 
+Les bases de données vectorielles contiennent des données, les vecteurs qui représentent ces données ainsi que les métadonnées des données. On ajoute une représentation vectorielle des données afin que la machine puisse comprendre et différencier les données qui lui sont affectées. C'est par l'embedding qu'on arrive à « traduire » ces données en vecteurs. Ce qui permet d'effectuer une recherche sémantique sur notre base de donnée grâce à la recherche vectorielle qui calcul la distance de notre requête avec les vecteurs de la base de données pour nous indiquer quels vecteurs sont les plus proches de notre vecteur requête.
 
 ---
 
