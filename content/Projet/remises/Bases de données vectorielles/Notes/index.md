@@ -47,7 +47,7 @@ vecteurV = [2, 4, 3] # [valeur axe X, valeur axe Y, valeur axe Z]
 
 Vous êtes déjà familiers avec les bases de données et vous savez déjà comment y stocker des données ainsi que comment y faire des requêtes. Cependant, vous ne travaillez probablement pas avec des bases de données vectorielles dans le cadre de vos projets dans ce programme. Vous travaillez sur des bases de données traditionnelles, où les données sont typiquement stockées telles qu'elles ont été entrées (selon le type défini de chaque colonne), sauf dans certains cas comme les mots de passe ou les images, où l'on utilise respectivement le hachage ou des données binaires. Vos données sont alors stockées selon une structure bien précise avec des colonnes définies. Puis, lorsque vous faites des requêtes, vous entrez des critères spécifiques et, en retour, vous obtenez des données qui y correspondent strictement.
 
-En revanche, une base de données vectorielles ne stocke typiquement pas des données structurées et ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Une base de données vectorielle va aussi stocker le embedding des données entrées. Ainsi, la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
+En revanche, une base de données vectorielles ne se limite pas à stocker les données telles qu'elles ont été entrées seulement. Elle va aussi stocker le embedding des données entrées. Ainsi, la base de données vectorielle stocke des vecteurs, et pas n'importe lesquels, mais plutôt ceux qui représentent les données qui ont été insérées dans la base de données. Mais pourquoi faire ? Pourquoi y stocker des vecteurs ? En fait, cela permet de faire des recherches par similarité, plutôt que par mot-clé.
 
 !["Types de recherche"](https://weaviate.io/assets/images/Traditional_Search_X_Vector_Search-ec0fdcddf8c7b8d155fc28abd0399a72.jpg "Recherche sémantique vs recherche traditionnelle") 
 <sup>3</sup>
@@ -60,7 +60,7 @@ Maintenant, comment savoir quand utiliser la base de données vectorielle plutô
 
 Pour savoir quand utiliser une base de données vectorielle plutôt qu'une base de données traditionnelle, il faut tout simplement se demander ce que l'on veut faire avec les données qui y seront stockées.
 
-Si vous avez besoin que votre base de données vous retourne des données spécifiques lorsque vous l'interrogez, comme nous l'avons vu précédemment, il n'est pas nécessaire d'envisager une base de données vectorielle. Par ailleurs, si vos données doivent être stockées selon une structure bien précise, il vaut mieux utiliser une base de données traditionnelle. Par contre, **si vous avez besoin que votre base de données vous retourne des données qui sont dans la même veine que votre requête, sans y correspondre exactement**, la base de données vectorielle peut être pertinente dans votre cas. _Surtout si vous voulez stocker un volume important de données_. C'en est par exemple souvent le cas dans les systèmes RAG.
+Si vous avez besoin que votre base de données vous retourne des données spécifiques lorsque vous l'interrogez, comme nous l'avons vu précédemment, il n'est pas nécessaire d'envisager une base de données vectorielle. Par ailleurs, si vos données doivent être stockées selon une structure bien précise, il vaut mieux utiliser une base de données traditionnelle. Par contre, **si vous avez besoin que votre base de données vous retourne des données qui sont dans la même veine que votre requête, sans y correspondre exactement**, la base de données vectorielle peut être pertinente dans votre cas. _**Surtout si vous voulez stocker un volume important de données**_. C'en est par exemple souvent le cas dans les systèmes RAG.
 
 Cependant, si vous choisissez d'utiliser une base de données vectorielle, assurez-vous que vous en avez absolument besoin, car, comme nous le verrons dans le chapitre suivant, c'est une base de données parfois plus complexe et qui demande _généralement_ plus de ressources qu'une base de données traditionnelle.
 
@@ -99,13 +99,13 @@ Ainsi, lorsque l'on veut **filtrer des données selon des caractéristiques bien
 
 Nous verrons à présent quels sont les processus impliqués dans les bases de données vectorielles. Voici les étapes que nous verrons en détails :
 
-> 1. La préparation des données
-> 1. Le filtering
-> 1. Le embedding
-> 1. Le stockage dans la base de données
-> 1. La recherche
+> - La préparation des données
+> - Le filtering
+> - Le embedding
+> - Le stockage dans la base de données
+> - La recherche
 
-À travers l'explication de toutes ces étapes, nous utiliserons un type de données pour illustrer le tout : _des couleurs_.
+À travers l'explication des étapes, nous utiliserons un type de données pour illustrer le tout : _des couleurs_.
 
 #### La préparation des données <sup>5</sup> <sup>6</sup>
 
@@ -122,7 +122,7 @@ Nous devrons convertir nos documents de données en _chunk_.
 
 Si nous passons cette liste de couleurs telle quelle à notre embeddeur, nous n'aurons qu'un seul vecteur représentatif de toutes ces données. Ainsi, notre base de données n'aurait qu'un seul vecteur, soit un seul vecteur à comparer à notre vecteur de requête. Ceci rendrait notre base de données inutile. Il nous faut donc diviser notre nuancier en _chunks_.
 
-Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois chunks à embedder. On aurait alors 3 vecteurs.
+Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid et neutre. Ainsi trois _chunks_ à embedder. On aurait alors 3 vecteurs.
 
 | Couleurs chaudes                                                                                                                            | Couleurs neutres                                  | Couleurs froides                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -130,11 +130,11 @@ Nous pouvons diviser notre nuancier selon leur température : soit chaud, froid 
 
 Cela ne nous donnera pas de résultats très précis lorsque nous ferons des requêtes auprès de notre base de données. Si l'on décide de rechercher `magenta`, notre base de données ne pourra nous retourner rien de plus précis que la liste de couleurs dans les couleurs chaudes. Voilà pourquoi il est mieux de diviser les documents en les _chunks_ les plus petits possibles. Il faut se demander :
 
-> Quelle est la plus petite fraction de mon document que je peux créer **sans perdre le sens de l’information** ?
+> Quelle est la plus petite fraction de mon document que je peux créer **sans perdre le sens de l’information**?
 
 Dans notre cas, chaque couleur de notre nuancier représenterait un _chunk._
 
-Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver, l'on peut définir un nombre de caractères de notre document par chunk. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
+Lorsqu'il s'agit de textes complets, tels que des textes de littérature, le découpage de document n'est pas toujours aussi évident. Toutefois, l'objectif reste le même : diviser le document en petites fractions individuellement compréhensibles. Pour y arriver, l'on peut définir un nombre de caractères de notre document par _chunk_. Cependant, avec cette approche, il faut spécifier le nombre de caractères qui devront se chevaucher entre _chunks_. Pourquoi? Pour éviter le plus possible des morceaux de documents qui sont coupés trop tôt, _qui n'ont plus de sens_.
 
 > [!info]- Je n'ai pas compris le principe de chevauchement
 > Illustration de découpage avec et sans chevauchement (_découpage effectué par une IA selon le nombre de caractères que j'ai défini_) :
@@ -310,7 +310,7 @@ Ainsi, il serait mieux de représenter nos couleurs par plusieurs caractéristiq
 
 _Script généré par l'IA_
 
-En effet, regardez le graphique ci-dessus : le jaune et le doré sont près l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois, le jaune et le bleu marine sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
+En effet, regardez le graphique ci-dessus : le jaune et le doré sont près l'un de l'autre et l'on peut effectivement dire que ces couleurs sont similaires. Toutefois, le jaune et le noir sont à deux coins opposés, car ils ne se ressemblent sur aucun point.
 
 Sachez que les modèles d'embedding ne traduisent pas de la même façon les mêmes données en vecteurs. Dans un contexte où l'embedding classifie les couleurs selon leur présence dans la nature, le vert et le brun seraient proches dans leur espace vectoriel. Cependant, dans un contexte où l'on les classifie plutôt selon leur température, le vert et le brun seraient assez distants. Ainsi, le modèle d'embedding prend en compte le contexte pour définir les axes (avec des définitions qui nous sont abstraites) de l'espace vectoriel où il traduira les _chunks_ en vecteurs.
 
@@ -320,7 +320,7 @@ Sachez aussi que les modèles d'embedding, pour les mêmes données dans un mêm
 
 Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, où ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
 
-En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les chunks qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
+En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les vecteurs des _chunks_ qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
 
 - Rose `[1, 0.4, 0.8]`
 - Noir `[-1, 0, -1]`
@@ -359,7 +359,7 @@ Par la suite, l'algorithme fait la moyenne des vecteurs par cluster. Cette moyen
 - `[0.57, -0.55, -0.07]` (obtenu du cluster de Turquoise)
 - `[0.92, 0.67, -0.15]` (obtenu du cluster de Doré)
 
-Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs par rapport aux centroides, l'on crée les clusters à partir de ces résultats encore une fois, puis on fait une moyenne de chaque clusters. Ces étapes sont répétées jusqu'à qu'il n'y ai plus trop de différence entre les centroides trouvés. C'est la convergence. Nos vecteurs couleurs atteindent la convergence à la 4e itération :
+Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs par rapport aux nouveaux centroides, l'on crée les clusters à partir de ces résultats encore une fois, puis on fait une moyenne de chaque clusters. Ces étapes sont répétées jusqu'à qu'il n'y ai plus trop de différence entre les centroides trouvés. C'est la convergence. Nos vecteurs couleurs atteindent la convergence à la 4e itération :
 
 - **Cluster du centroïde final : `[-0.55, 0.1, 0.9]`** :
   - Beige `[-0.1, 0.2, 0.8]`
@@ -384,13 +384,13 @@ Et ensuite, l'on répète le calcul de distance de chaque vecteur de couleurs pa
 
 On observe que les clusters n'ont pas finis avec un nombre environ égal de données. En fait, ce n'est pas le but de l'algorithme IVF. Son but est de regrouper les vecteurs les plus proches ensemble. Tout simplement. Et en observant les données, le résultat est effectivement cela, les couleurs qui se ressemblent le plus entre elles, sont regroupées ensemble, avec le nombre de cluster défini précédemment, soit de `4`.
 
-Qu'en est-il des _chunks_ et métadonnées dont nous avions parlées plus haut? Eh bien, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le chunk qui leur est associé et les métadonnées associées aux chunks. Ceci permettra de toujours savoir à quel chunk appartient nos vecteurs, et de filtrer les données selon les métadonnées. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
+Qu'en est-il des _chunks_ et métadonnées dont nous avions parlées plus haut? Eh bien, chaque cluster comprendra l'identifiant de chacun de ses vecteurs ainsi que le _chunk_ qui leur est associé et les métadonnées associées aux _chunks_. Ceci permettra de toujours savoir à quel _chunk_ appartient nos vecteurs, et de filtrer les données selon les métadonnées. Ainsi le cluster du centroïde final : `[-0.55, 0.1, 0.9]` serait stocké avec les informations suivantes :
 
 - id : `07` | Vecteur : `[-0.1, 0.2, 0.8]` | Chunk : `"Beige (#F5F5DC)"` | Métadonnée : `température=chaude`, `saturation=faible`, `clarté=élevée`, `teinte=jaune-orangée`
 - id : `02` | Vecteur : `[-1, 0, 1]` | Chunk : `"Blanc (#FFFFFF)"` | Métadonnée : `température=neutre`, `saturation=nulle`, `clarté=élevée`, `teinte=aucune`
 
 Pourquoi indexer les vecteurs ainsi? Car cela évite de comparer chaque vecteur à notre vecteur de requête lors de la recherche. Cela devient rapidement très long si notre BD vectorielle contient des millions de vecteurs. En créant des clusters, l'on peut plutôt comparer notre requête à chacun des _centroides_ de notre requête, choisir un nombre `x` des centroides les plus proches, et ensuite faire la comparaison de la requête avec chacun des vecteurs du top `x` de clusters dont le centroide est le plus proche de la requête.
-Par exemple, on peut choisir de chercher un seul centroide le plus proche de notre requête « couleur de la chair d'un saumon » `[-0.3, 0.6, 0.4]`. C'est le centroide [-0.55, 0.1, 0.9]. Nous comparons donc notre requête avec tous les vecteurs appartenant au cluster de ce centroide soit :
+Par exemple, on peut choisir de chercher un seul centroide le plus proche de notre requête « couleur de la chair d'un saumon » `[-0.3, 0.6, 0.4]`. C'est le centroide `[-0.55, 0.1, 0.9]`. Nous comparons donc notre requête avec tous les vecteurs appartenant au cluster de ce centroide soit :
 
 - Beige `[-0.1, 0.2, 0.8]`
 - Blanc `[-1, 0, 1]`
@@ -417,7 +417,7 @@ Cependant, il peut être utile de combiner la recherche sémantique avec la rech
 | ------------------------------------------------------------------- | 
 | _<sup>11</sup> La requête représente ce qui se trouverait dans la barre de recherches, et les filtres, les cases à cocher._ |
 
-Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mots-clés de la requête et l'on cherche leur correspondance dans les _chunks_ non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. Ce n'est pas nécessairement 50 % de la recherche par mots-clés et 50 % de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètres pour donner plus de poids à l'un des types de recherche. Par exemple, avec le _Weaviate Hybrid Search_, le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur d'alpha peut donc être n'importe quel `float` se trouvant entre `0` et `1` pour faire la balance.
+Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mots-clés de la requête et l'on cherche leur correspondance dans les _chunks_ non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. Ce n'est pas nécessairement 50 % de la recherche par mots-clés et 50 % de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètres pour donner plus de poids à l'un des types de recherche. Par exemple, avec le _Weaviate Hybrid Search_, le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur d'`alpha` peut donc être n'importe quel `float` se trouvant entre `0` et `1` pour faire la balance.
 
 À travers les différentes sections de ce chapitre, vous avez compris que les _chunks_ **et** la requête sont embeddés en vecteurs. Donc, à la recherche vectorielle, le calcul de distance se fait entre les vecteurs des _chunks_ et le vecteur de la requête. Nous avons vu dans la section précédente que cela ne se fait pas nécessairement avec chacun des vecteurs dans la base de données, mais comment le calcul de distance se fait-il ? Eh bien sachez qu'il existe des opérations mathématiques pour calculer la distance entre deux vecteurs. Nous en analyserons trois.
 
@@ -445,7 +445,7 @@ Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec
 >   <mo>)</mo>
 > </math>
 
-(_Mise en forme de formules par une IA_)
+(_Mise en forme des formules par une IA_)
 
 Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous deux des vecteurs de _n_ dimensions, où :
 
@@ -501,7 +501,7 @@ Puisque le résultat de cette opération prend en compte la longueur du vecteur,
 
 Le résultat de l'opération représente la valeur cosinale de l'angle qui sépare les deux vecteurs. Le résultat de cette opération peut se trouver entre 0 et 2. Plus notre résultat s'approche de 0, plus l'on peut dire que les vecteurs sont proches. Le résultat de cette opération ne prend en compte que l'angle qui sépare les deux vecteurs.
 
-Puisque le résultat ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. La longueur d'un vecteur représente le nombre de fois qu'un même vecteur se retrouve dans un espace vectoriel, soit le nombre de fois qu'un _chunk_ se répète dans nos données.
+Puisque le **résultat** ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. 
 
 ##### Calculs - Distance euclidienne<sup>15</sup>
 
@@ -529,7 +529,7 @@ la somme de toutes les différences au carré des composantes qui se corresponde
 
 Le résultat de l'opération représente la distance en ligne droite qui sépare les deux vecteurs. Plus le résultat est petit, plus on peut dire que les vecteurs sont proches. Le résultat prend en compte l'angle qui sépare les vecteurs et la longueur de chacun des vecteurs. Ainsi, le résultat peut varier entre des vecteurs normalisés et non-normalisés.
 
-Vous avez maintenant compris les différents calculs qui peuvent être utilisés pour calculer la distance entre le vecteur requête et les vecteurs représentant les chunks. Cependant, sachez qu'il n'y a pas un calcul meilleur que l'autre, ou qui offre un résultat plus « juste » que l'autre. L'on conseille généralement d'utiliser le calcul de distance qui correspond au modèle d'embedding utilisé. 
+Vous avez maintenant compris les différents calculs qui peuvent être utilisés pour calculer la distance entre le vecteur requête et les vecteurs représentant les _chunks_. Cependant, sachez qu'il n'y a pas un calcul meilleur que l'autre, ou qui offre un résultat plus « juste » que l'autre. L'on conseille généralement d'utiliser le calcul de distance qui correspond au modèle d'embedding utilisé. 
 
 !["Produit scalaire, similarité cosinus, distance euclidienne"](https://media.licdn.com/dms/image/v2/D4E22AQENy-yxNdoUUg/feedshare-shrink_800/B4EZtKgxVwIMAk-/0/1766481664650?e=2147483647&v=beta&t=f5HPdBAbdpog52105M-IZMw8e33TtXLNujWkrkDilVA "Produit scalaire, similarité cosinus, distance euclidienne")
 <sup>16</sup> 
