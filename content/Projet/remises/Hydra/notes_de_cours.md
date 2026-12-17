@@ -93,7 +93,19 @@ La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en
 
 #### Formes (shapes)
 
-`shape(sides, radius, smoothing)` générer 
+`shape(sides, radius, smoothing)` génère un polygon dont le nombre de côtés est défini par *sides*. *radius* modifie la taille de la forme. *smoothing* définit le dégradé de la forme, où 1 pour des contours flous et proche de 0 pour des contours nets.
+
+> Voici un exemple de shapes
+
+![Image d'un exemple de shapes](../../../../images/shapes.png)
+
+> La répétition :
+
+`.scale(amount, xMult, yMult)`
+
+`.repeat(repeatX, repeatY, offsetX, offsetY)`
+
+![Image d'un exemple de repeat](../../../../images/repeat.png)
 
 ## Sources
 
