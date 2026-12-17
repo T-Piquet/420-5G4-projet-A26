@@ -6,7 +6,7 @@ weight = 1
 +++
 
 > [!info] 
-> Description du projet et de l'equipe.
+> Projet de recherche théorique sur les passkeys fait individuellement par Thomas Vo.
 
 ## Les passkeys.
 
