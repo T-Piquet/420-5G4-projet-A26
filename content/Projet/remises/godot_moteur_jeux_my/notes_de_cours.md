@@ -10,7 +10,7 @@ Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu l
 
 Tout d'abord, commençons avec un peu d'histoire sur les moteurs de jeu.
 
-![Photo](/420-5G4/images/Godot_logo.svg)
+![Photo](/420-5G4/images/NotesCours/Godot_logo.svg)
 
 
 ## Introduction sur les moteurs de jeu
@@ -133,7 +133,7 @@ Tu peux aussi télécharger Godot sur itch.io, Steam et Epic Games si tu as déj
 
 Sur la plateforme officielle de Godot, tu peux choisir n'importe quelle version à télécharger, des anciennes versions au plus récente. Tu peux même télécharger plusieurs. Dans chaque version, on voit deux types de versions à télécharger. La première est la version standard de Godot avec GDScript. La deuxième est une version avec GDScript et C#. Cette version prend un peu plus d'espaces sur ton disque.
 
-![Photo](/420-5G4/images/telechargements_godot.png)
+![Photo](/420-5G4/images/NotesCours/telechargements_godot.png)
 
 
 </br>

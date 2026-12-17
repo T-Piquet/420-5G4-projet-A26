@@ -83,12 +83,12 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 1. Téléchargez le SDK .NET 11.0 pour votre système d'exploitation sur ce site :
 </br> https://dotnet.microsoft.com/fr-fr/download
 
-![Photo](/420-5G4/images/site_telecharger_sdkNET.png)
+![Photo](/420-5G4/images/InstallerSDK/site_telecharger_sdkNET.png)
 
 2. Ouvrez le fichier téléchargé, nommé dotnet-sdk-11.0.101-win-x64.exe
 
 3. Cliquez sur Installer.
-![Photo](/420-5G4/images/ouvrir_sdknet_telecharger.png)
+![Photo](/420-5G4/images/InstallerSDK/ouvrir_sdknet_telecharger.png)
 
 4. Lorsque vous avez fini d'installer, cliquez sur Fermer.
 
@@ -98,21 +98,21 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ## 3. Créer notre projet
 1. Ouvrez le fichier téléchargé de Godot, nommé Godot_v4.5.1-stable_mono_win64.exe.
 
-![Photo](/420-5G4/images/ouvrir_fichier_telecharger_godot.png)
+![Photo](/420-5G4/images/CreerProjet/ouvrir_fichier_telecharger_godot.png)
 
 2. Cliquez sur « +Créer un nouveau projet ».
 
-![Photo](/420-5G4/images/godot_ouvert.png)
+![Photo](/420-5G4/images/CreerProjet/godot_ouvert.png)
 
 3. Écrivez le nom du projet « atelier_debut_godot ».
 
-![Photo](/420-5G4/images/creer_nom_projet.png)
+![Photo](/420-5G4/images/CreerProjet/creer_nom_projet.png)
 
 4. Cliquez sur  « Créer ».
 
-5 L'éditeur Godot s'ouvre immédiatement.
+5. L'éditeur Godot s'ouvre immédiatement.
 
-![Photo](/420-5G4/images/editeur_ouvert.png)
+![Photo](/420-5G4/images/CreerProjet/editeur_ouvert.png)
 
 </br>
 </br>
@@ -120,9 +120,9 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ## 4. Créer la scène de notre jeu
 1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. 
 
-Nous allons utiliser son paquet pour créer la scène de notre jeu.
+    Nous allons utiliser son paquet pour créer la scène de notre jeu.
 
-![Photo](/420-5G4/images/telecharger_paquet.png)
+![Photo](/420-5G4/images/CreerScenes/telecharger_paquet.png)
 
 2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
 
@@ -133,14 +133,14 @@ Nous allons utiliser son paquet pour créer la scène de notre jeu.
 5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
 
 6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
-![Photo](/420-5G4/images/icone_play.png)
+![Photo](/420-5G4/images/CreerScenes/icone_play.png)
 
 7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
 
 8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
 
 9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
-![Photo](/420-5G4/images/chemin_parametres_projet.png)
+![Photo](/420-5G4/images/CreerScenes/chemin_parametres_projet.png)
 
 10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
 
@@ -164,11 +164,11 @@ Nous allons utiliser son paquet pour créer la scène de notre jeu.
 ## 5. Créer notre personnage
 1. Pour commencer, on va créer notre premier noeud. Cliquez droit sur Node2D. Ajoutez un noeud enfant.
 
-![Photo](/420-5G4/images/add_child_node.png)
+![Photo](/420-5G4/images/CreerPersonnage/add_child_node.png)
 
 2. Cherchez dans la barre de recherche « CharacterBody2D ».
 
-![Photo](/420-5G4/images/search_character_body.png)
+![Photo](/420-5G4/images/CreerPersonnage/search_character_body.png)
 
 3. Cliquez sur « Créer ».
 
@@ -178,11 +178,11 @@ Nous allons utiliser son paquet pour créer la scène de notre jeu.
 
 6. Voici ce que vous devriez avoir :
 
-![Photo](/420-5G4/images/resultats_add_nodes.png)
+![Photo](/420-5G4/images/CreerPersonnage/resultats_add_nodes.png)
 
 7. Dans le système de fichiers, dans le dossier téléchargé, cherchez « PlayerType3.png » et glissez dans l'entrecroisé des lignes dans l'interface affichée.
 
-![Photo](/420-5G4/images/add_playertype3.png)
+![Photo](/420-5G4/images/CreerPersonnage/add_playertype3.png)
 
 8. 
 
@@ -201,15 +201,19 @@ Nous allons utiliser son paquet pour créer la scène de notre jeu.
 </br>
 </br>
 
+## 7. Solution
+Voici le repo GitHub où se trouve la solution à l'atetlier : [INSÉRER LIEN]
 
-### BONUS - Si créer des tilemaps vous intéresse
+</br>
+</br>
+
+## BONUS - Si créer des tilemaps vous intéresse
 
 
 
 </br>
 </br>
 
-## 7. Corrigé
 
 
 
