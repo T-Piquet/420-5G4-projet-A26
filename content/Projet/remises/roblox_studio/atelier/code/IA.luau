@@ -123,6 +123,36 @@ local function percevoir(reglages)
 	return cible, distanceMin
 end
 
+-- Débogage : rend visible le mouvement de l'ennemi (exercice 5.3)
+-- Mettez true pour voir les billes : bleues = chemin calculé, rouge = destination actuelle
+local MONTRER_MOUVEMENT = false
+local marqueurs = {}
+
+local function ajouterMarqueur(position, couleur, taille)
+	if not MONTRER_MOUVEMENT then
+		return
+	end
+	local bille = Instance.new("Part")
+	bille.Shape = Enum.PartType.Ball
+	bille.Size = Vector3.one * taille
+	bille.Position = position + Vector3.new(0, 0.5, 0) -- un peu au-dessus du sol
+	bille.Anchored = true
+	bille.CanCollide = false -- ne bloque personne, ni le pathfinding
+	bille.CanQuery = false -- ignorée par les rayons de aLigneDeVue et par les armes
+	bille.CanTouch = false
+	bille.Material = Enum.Material.Neon
+	bille.Color = couleur
+	bille.Parent = ennemi -- dans le modèle : les billes disparaissent avec lui
+	table.insert(marqueurs, bille)
+end
+
+local function effacerMarqueurs()
+	for _, bille in marqueurs do
+		bille:Destroy()
+	end
+	table.clear(marqueurs)
+end
+
 -- Partie 5 : avancer d'un point de passage vers la destination
 local function suivreChemin(destination)
 	local ok = pcall(function()
@@ -135,6 +165,9 @@ local function suivreChemin(destination)
 	end
 
 	local points = chemin:GetWaypoints()
+	for _, point in points do
+		ajouterMarqueur(point.Position, Color3.fromRGB(0, 170, 255), 0.6)
+	end
 	local prochain = points[2] -- points[1] est la position actuelle de l'ennemi
 	if prochain then
 		if prochain.Action == Enum.PathWaypointAction.Jump then
@@ -224,6 +257,7 @@ end)
 
 -- Boucle principale : une machine à états à quatre états
 while humanoid.Health > 0 do
+	effacerMarqueurs() -- efface les billes de la décision précédente
 	local reglages = lireReglages()
 	humanoid.WalkSpeed = reglages.vitesse
 
@@ -254,5 +288,10 @@ while humanoid.Health > 0 do
 		patrouiller()
 	end
 
+	-- Où l'ennemi marche en ce moment (le dernier MoveTo)
+	ajouterMarqueur(humanoid.WalkToPoint, Color3.fromRGB(255, 60, 60), 1.2)
+
 	task.wait(INTERVALLE)
 end
+
+effacerMarqueurs()
