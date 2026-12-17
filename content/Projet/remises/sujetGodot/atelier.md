@@ -50,7 +50,7 @@ Votre arborescence des fichiers devra ressembler a ca:
 
 Dans *Assets/Map*, il y a le fichier *origmaps_2x.png*. Ce fichier contient les 6 cartes du jeu qu'on peut utiliser. On vous conseille d'utiliser la 2ieme, car c'est la plus simple et la plus commune.
 
-Maintenant, creez un Node 2D nomme "Main". Ensuite, ajoutez a celui-ci un noeud enfant de type TileMap et dans Inspecteur a droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
+Maintenant, creez un Node 2D nomme "Main". Ensuite, ajoutez a celui-ci un noeud enfant de type TileMap (sauvegardez le en tant que Scene dans "Scenes") et dans Inspecteur a droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
 
 Pour l'instant, ca vous dit qu'il n'y a pas de Tile Set. Il faudra donc allez dans *Assets/Walls* et mettre *wall_atlas.png* dans le Tile Set en bas.
 
