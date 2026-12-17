@@ -79,6 +79,8 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 
 `ocs(freq, sync, offset)` est l'une des sources de base permettant de créer de la texture. Son premier argument, *freq*, contrôle la densité des bandes (par simplicité, on utilise souvent des entiers naturels, par exemple `osc(40,0)`). Le deuxième, *sync*, règle la vitesse de défilement : comme il est multipliépar `time` et  `freq`, plus la fréquence est élevée, pls le défilement sera rapide même si *sync* reste inchangé. Enfin, le troisième paramètre, *offset*, varie de 0 à PI*2 et applique un décalage de phase qui introduit et fait évoluer la couleur dans le motif.
 
+D'autres types de texture : Noise; Voronoi.
+
 > Voici une image d'un tampon de sortie : `(o0)`
 
 ![Image d'un exemple de oscillator](../../../../images/oscillator.gif)
@@ -89,7 +91,9 @@ La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en
 
 ### [Geometry](#geometry)
 
+#### Formes (shapes)
 
+`shape(sides, radius, smoothing)` générer 
 
 ## Sources
 
