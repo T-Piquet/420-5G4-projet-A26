@@ -165,12 +165,23 @@ Nous avions précédemment vu le concept de filtrer des données de manière com
 
 Valeurs dans le tableau générées par l'IA
 
-| Attribut        | Rouge (`#FF0000`) | Orange (`#FFA500`) | Jaune (`#FFFF00`) | Vert (`#008000`) | Bleu (`#0000FF`) | Turquoise (`#40E0D0`) | Violet (`#800080`) | Rose (`#FFC0CB`) | Marron (`#8B4513`) | Blanc (`#FFFFFF`) | Gris (`#808080`) | Noir (`#000000`) | Beige (`#F5F5DC`) | Bleu marine (`#000080`) | Bordeaux (`#800020`) | Doré (`#FFD700`) |
-| --------------- | ----------------- | ------------------ | ----------------- | ---------------- | ---------------- | --------------------- | ------------------ | ---------------- | ------------------ | ----------------- | ---------------- | ---------------- | ----------------- | ----------------------- | -------------------- | ---------------- |
-| **Température** | Chaude            | Chaude             | Chaude            | Froide           | Froide           | Froide                | Froide             | Chaude           | Chaude             | Neutre            | Neutre           | Neutre           | Chaude            | Froide                  | Chaude               | Chaude           |
-| **Saturation**  | Élevée            | Élevée             | Élevée            | Élevée           | Élevée           | Élevée                | Élevée             | Moyenne          | Moyenne            | Nulle             | Nulle            | Nulle            | Faible            | Élevée                  | Élevée               | Élevée           |
-| **Clarté**      | Moyenne           | Moyenne            | Élevée            | Moyenne          | Faible           | Élevée                | Faible             | Élevée           | Faible             | Élevée            | Moyenne          | Faible           | Élevée            | Faible                  | Faible               | Élevée           |
-| **Teinte**      | Rouge             | Orange             | Jaune             | Vert             | Bleu             | Bleu-vert             | Violet             | Rose             | Brun-orangé        | Aucune            | Aucune           | Aucune           | Jaune-orangé      | Bleu                    | Rouge-violacé        | Jaune-orangé     |
+##### Partie 1 (Rouge à Rose)
+
+| Attribut | Rouge (`#FF0000`) | Orange (`#FFA500`) | Jaune (`#FFFF00`) | Vert (`#008000`) | Bleu (`#0000FF`) | Turquoise (`#40E0D0`) | Violet (`#800080`) | Rose (`#FFC0CB`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Température** | Chaude | Chaude | Chaude | Froide | Froide | Froide | Froide | Chaude |
+| **Saturation** | Élevée | Élevée | Élevée | Élevée | Élevée | Élevée | Élevée | Moyenne |
+| **Clarté** | Moyenne | Moyenne | Élevée | Moyenne | Faible | Élevée | Faible | Élevée |
+| **Teinte** | Rouge | Orange | Jaune | Vert | Bleu | Bleu-vert | Violet | Rose |
+
+##### Partie 2 (Marron à Doré)
+
+| Attribut | Marron (`#8B4513`) | Blanc (`#FFFFFF`) | Gris (`#808080`) | Noir (`#000000`) | Beige (`#F5F5DC`) | Bleu marine (`#000080`) | Bordeaux (`#800020`) | Doré (`#FFD700`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Température** | Chaude | Neutre | Neutre | Neutre | Chaude | Froide | Chaude | Chaude |
+| **Saturation** | Moyenne | Nulle | Nulle | Nulle | Faible | Élevée | Élevée | Élevée |
+| **Clarté** | Faible | Élevée | Moyenne | Faible | Élevée | Faible | Faible | Élevée |
+| **Teinte** | Brun-orangé | Aucune | Aucune | Aucune | Jaune-orangé | Bleu | Rouge-violacé | Jaune-orangé |
 
 Ainsi, l'on comprend que les métadonnées sont structurées.
 
