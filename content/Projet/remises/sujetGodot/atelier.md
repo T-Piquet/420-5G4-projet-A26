@@ -4,79 +4,75 @@ weight = 3
 +++
 
 ### Objectif
-**Créer un jeu Pacman avec Godot**
+**Créer un jeu de type Pacman avec Godot**
 
-Nous allons utiliser le tutoriel de CyberPotato sur Youtube pour l'atelier: https://www.youtube.com/watch?v=CncJvOEM3OA
+### Étape 1 : Installation Godot et Setup
 
-### Étape 1 Installation Godot et Setup.
+Voici le lien pour télécharger Godot sur Windows : https://godotengine.org/download/windows/
 
-Voici le lien pour télécharger Godot sur Windows: https://godotengine.org/download/windows/
+Si vous êtes sur Linux, utilisez ce lien plutôt : https://godotengine.org/download/linux/
 
-Si vous etes sur Linux, utilisez ce lien plutot: https://godotengine.org/download/linux/
-
-Ensuite, extraire le fichier .zip et executer le fichier *Godot_v4.7.2-stable_win64.exe*
+Ensuite, extraire le fichier .zip et exécuter le fichier *Godot_v4.7.2-stable_win64.exe*
 
 Cliquez sur "Créer"
 
-![Creer](../../images/atelier/create-godot.png)
+![Créer](../../images/atelier/create-godot.png)
 
-![Creer](../../images/atelier/creer-godot-2.png)
+![Créer](../../images/atelier/creer-godot-2.png)
 
-On va travailler sur 2D, donc selectionnez ceci
+On va travailler sur 2D, donc sélectionnez ceci
 
-![Creer](../../images/atelier/2d-godot.png)
+![Créer](../../images/atelier/2d-godot.png)
 
-**Il faut maintenant mettre les controles pour le joueur:**
+**Il faut maintenant mettre les contrôles pour le joueur :**
 
-Projet -> Parametres du projet -> Controles -> Ajouter une action
+Projet -> Paramètres du projet -> Contrôles -> Ajouter une action
 
-![Controles](../../images/atelier/controles-godot.png)
+![Contrôles](../../images/atelier/controles-godot.png)
 
-Mettez le nom de la variable (dans ce cas-ci, c'est left right up et down) et appuyez sur ajouter. Ensuite, appuyez sur le plus a droite pour choisir la touche approprie:
+Mettez les actions (dans ce cas-ci, c'est left, right, up et down) et appuyez sur ajouter. Ensuite, appuyez sur le plus à droite pour choisir la touche appropriée :
 
-![Controles](../../images/atelier/controles-2.png)
+![Contrôles](../../images/atelier/controles-2.png)
 
-### Atelier création jeu 2D: Jeu Pacman.
+### Atelier création jeu 2D : Jeu Pacman
 
-#### Création du Tilemap (la carte de Jeu)
+#### Création du Tilemap (la carte de jeu)
 
-Creez les repertoires "Scenes", "Resources" et "Assets" dans la racine. Consultez ce lien [Github](https://github.com/wojciech-bilicki/Pacman_Tutorial) et copiez les dossiers contenant les images dans Assets dans votre projet. 
+Créez les répertoires "Scenes" et "Assets" dans la racine. Consultez ce lien [Github](https://github.com/wojciech-bilicki/Pacman_Tutorial) et copiez les dossiers qui sont à l'intérieur de Assets dans votre projet.
 
-Votre arborescence des fichiers devra ressembler a ca:
+Votre arborescence des fichiers devra ressembler à ça :
 
+![Arborescence](../../images/atelier/worktree.png)
 
+Dans *Assets/Map*, il y a le fichier *origmaps_2x.png*. Ce fichier contient les 6 cartes du jeu qu'on peut utiliser. On vous conseille d'utiliser la 2e, car c'est la plus simple et la plus commune.
 
-![tree](../../images/atelier/worktree.png)
+Maintenant, créez un Node 2D nommé "Main". Ensuite, ajoutez à celui-ci un nœud enfant de type TileMap (sauvegardez-le en tant que Scène dans "Scenes") et dans Inspecteur à droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
 
-Dans *Assets/Map*, il y a le fichier *origmaps_2x.png*. Ce fichier contient les 6 cartes du jeu qu'on peut utiliser. On vous conseille d'utiliser la 2ieme, car c'est la plus simple et la plus commune.
-
-Maintenant, creez un Node 2D nomme "Main". Ensuite, ajoutez a celui-ci un noeud enfant de type TileMap (sauvegardez le en tant que Scene dans "Scenes") et dans Inspecteur a droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
-
-Pour l'instant, ca vous dit qu'il n'y a pas de Tile Set. Il faudra donc allez dans *Assets/Walls* et mettre *wall_atlas.png* dans le Tile Set en bas.
+Pour l'instant, ça vous dit qu'il n'y a pas de Tile Set. Il faudra donc aller dans *Assets/Walls* et mettre *wall_atlas.png* dans le Tile Set en bas.
 
 ![Tileset](../../images/atelier/tileset.png)
 
-Ajustez la taille du Tile de 16px a 24px en x et y dans l'Inspecteur (Cliquez sur TileSet et ensuite Tile Size). Dans le Source tile (Sources de tuile), ajustez la taille de region a 32x32.
+Ajustez la taille du Tile de 16px à 24px en x et y dans l'Inspecteur (cliquez sur TileSet et ensuite Tile Size). Dans le Source tile (Sources de tuile), ajustez la taille de région à 32x32.
 
-Avant de commencer a dessiner, il faudra ajuster la position de la camera. Ajoutez un noeud enfant a main de type Camera2D avec la position (0, 0) et un zoom de (0.81, 0.81)
+Avant de commencer à dessiner, il faudra ajuster la position de la caméra. Ajoutez un nœud enfant à Main de type Camera2D avec la position (0, 0) et un zoom de (0.81, 0.81)
 
-Maintenant vous pouvez dessiner la map Pacman!
+Maintenant vous pouvez dessiner la map Pacman !
 
-![map](../../images/atelier/tilemap.png)
+![Carte](../../images/atelier/tilemap.png)
 
 #### Création du joueur
 
-Creez un CharacterBody2D et nommer le "Player" et sauvegardez-le comme une scene dans "Scenes" Ouvrez maintenant ce noeud en tant que Scene (L'icone de video a cote du nom du node)
+Créez un CharacterBody2D et nommez-le "Player" et sauvegardez-le comme une scène dans "Scenes". Ouvrez maintenant ce nœud en tant que Scène (l'icône de vidéo à côté du nom du nœud)
 
-Ajoutez les enfants suivants:
+Ajoutez les enfants suivants :
 
->Sprite2D: Prenez le PNG de pacman de Pacman/Pacman_02.png et inserez-le dans "Texture" dans l'Inspecteur. Ajustez la taille et le "blur" comme vous le souhaitez. (Texture -> Filter: Nearest)
+>Sprite2D : Prenez le PNG de Pacman de Pacman/Pacman_02.png et insérez-le dans "Texture" dans l'Inspecteur. Ajustez la taille et le "blur" comme vous le souhaitez. (Texture -> Filter: Nearest)
 
->CollisionShape2D: Shape "CircleShape2D" et ajustez la taille
+>CollisionShape2D : Shape "CircleShape2D" et ajustez la taille
 
-Creez un script pour Player, supprimez tout dedans et ajoutez ce code:
+Créez un script pour Player, supprimez tout dedans et ajoutez ce code :
 
-``` 
+```gdscript 
 extends CharacterBody2D
 
 class_name Player
@@ -90,7 +86,6 @@ var shape_query = PhysicsShapeQueryParameters2D.new()
 @export var speed = 300
 
 #onready variables
-@onready var direction_pointer = $DirectionPointer
 @onready var collision_shape_2d = $CollisionShape2D
 
 func _ready():
@@ -138,45 +133,34 @@ func can_move_in_direction(dir: Vector2, delta: float) -> bool:
 
 ```
 
+Glissez Player.tscn dans Main
+
 #### Ajustez la collision du tileset
 
-Il faut maintenant definir les collisions.
+Il faut maintenant définir les collisions.
 
-Premierement, pour TileMap, Choisir Physics Layers et mettre Collision Layer a 2 (pas 1 et 2).
+Premièrement, pour TileMap, choisir Tile Set, ensuite Physics Layers et mettre Collision Layer à 2 (pas 1 et 2).
 
-Maintenant dans Tile Set, choisir "Paint" ou "Peindre" -> Selectionner un editeur de proprietes -> Calque physique 0.
+Maintenant dans Tile Set, choisir "Paint" ou "Peindre" -> Sélectionner un éditeur de propriétés -> Calque physique 0.
 
-Pour chacune des tuiles, il faut ajuster le carre bleu pour qu'il reflete la collision du joueur. Voici un exemple:
+Pour chacune des tuiles, il faut ajuster le carré bleu pour qu'il reflète la collision du joueur. Voici un exemple :
 
-![exemple](../../images/atelier/tile-exemple.png)
+![Exemple](../../images/atelier/tile-exemple.png)
 
-**Attention: quand vous finissez avec une tuile et vous passez a une autre, cliquez sur l'icone que vous avez fini pour sauvegarder et ensuite changez de tuile, sinon ca ne va pas marcher.**
+**Attention : quand vous finissez avec une tuile et vous passez à une autre, cliquez sur l'icône que vous avez finie pour sauvegarder et ensuite changez de tuile, sinon ça ne va pas marcher.**
 
-Pour activer les collisions, allez dans Projet -> Parametres de projet -> General -> Noms des calcques -> Physique 2D -> Layer 1: Player -> Layer 2: Wall -> Layer 3: SmallPellet -> Layer 4: Big Pellet.
+Pour activer les collisions, allez dans Projet -> Paramètres de projet -> Général -> Noms des calques -> Physique 2D -> Layer 1 : Player -> Layer 2 : Wall.
 
-Ensuite dans l'Inspecteur du Player, selectionnez Collision et changez Mask de 1 a 2 3 et 4.
+Ensuite dans l'Inspecteur du Player, sélectionnez Collision et changez Mask de 1 à 2, 3 et 4.
 
->Astuce: Si le Pacman est trop petit, agrandissez-le.
+>Astuce : Si le Pacman est trop petit, agrandissez-le.
 
-Vous pouvez maintenant testez le mouvement dans la carte!
-
-#### Preparer le mouvement des fantômes
-
-Puisque la tuile noire permet le mouvement dans toutes les directions, les fantômes peuvent rentrer dans le mur et rester bloque. On va regler ca en specifiant pour chaque tuile vide (qui ne contient pas de bordures) quel direction le joueur ou le fantôme peut bouger.
-
-Avant de commencer, allez dans l'inspecteur de TileMap -> Navigation Layers -> Ajouter un element. Gardez un layer de 1.
-
-Maintenant dans le meme TileSet qu'on a defini nos collisions, pour l'editeur de proprietes selectionnez Calque de Navigation 0. Ensuite, creez une tuile alternative du carre noir.
-
-Voici a quoi ca a l'air (32x32, 2px de grosseur):
-
-![map](../../images/atelier/tiles.png)
+Vous pouvez maintenant tester le mouvement dans la carte !
 
 
+#### Section fantômes
 
-#### Section fantômes.
-
-Créer un nœud simple pour les fantômes en dessous du nœud principal. Créer une nouvelle scène avec Area2D, puis ajoute deux Sprite2D comme enfant de Area2D pour le corps et les yeux du fantôme, CollisionShape2D pour la collision du fantôme et NavigationAgent2D pour la navigation. Instanter le nœud Area2D des fantômes dans le nœud simple des fantômes. Change la position du fantôme à une place conforme à Pacman.
+Créer un nœud simple pour les fantômes en dessous du nœud principal. Créer une nouvelle scène avec Area2D, puis ajoute deux Sprite2D comme enfant de Area2D pour le corps et les yeux du fantôme, CollisionShape2D pour la collision du fantôme et NavigationAgent2D pour la navigation. Instancier le nœud Area2D des fantômes dans le nœud simple des fantômes. Change la position du fantôme à une place conforme à Pacman.
 
 Créer un nœud simple pour les objectifs de mouvement en dessous du nœud principal. Ajoute un nœud simple en dessous du nœud des objectifs de mouvement pour les fantômes rouges. Ajoute un nœud simple pour les cibles dispersées comme enfant du nœud des fantômes rouges. Utilise le nœud Marker2D comme enfant du nœud des cibles dispersées. Il faut quatre de ces nœuds pour désigner où le fantôme rouge va se naviguer. Placez-les aux quatre coins de la partie supérieure gauche de la carte.
 
@@ -240,7 +224,7 @@ func on_position_reached():
 
 Avec l'inspecteur, attache la ressource des objectifs de mouvement du fantôme rouge sur la section des objectifs de mouvement du script de Area2D. Glisse aussi TileMap sur la section TileMap du script de Area2D.
 
-Renomme Area2D à RedGhost, change sa couleur à rouge avec la nouvelle variable exporte et modifie son script :
+Renomme Area2D à RedGhost, change sa couleur à rouge avec la nouvelle variable exportée et modifie son script :
 ```gdscript
 extends Area2D
 
@@ -254,7 +238,7 @@ var current_scatter_index = 0
 @export var color: Color #Nouveau
 ```
 
-Ajoute un script pour le corps du fantome:
+Ajoute un script pour le corps du fantôme :
 ```gdscript
 extends Sprite2D
 
@@ -275,7 +259,7 @@ func _ready():
     animation_player.play("moving") #Nouveau
 ```
 
-Ajoute un script pour les yeux du fantome:
+Ajoute un script pour les yeux du fantôme :
 ```gdscript
 extends Sprite2D
 
@@ -294,7 +278,7 @@ extends Sprite2D
 }
 ```
 
-N'oublie pas de glisser les yeux du fantôme dans les variables exporte.
+N'oublie pas de glisser les yeux du fantôme dans les variables exportées.
 
 Modifie le script du fantôme pour ajouter les changements de direction.
 ```gdscript
@@ -359,6 +343,6 @@ func on_direction_change(direction: String): #Nouveau
     texture = direction_lookup_table[direction]
 ```
 
-### Corrigé des exercices.
+### Corrigé des exercices
 
 Text + code + images
