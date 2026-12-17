@@ -61,6 +61,25 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 * `inputs` : liste les paramètres d'entrée sous forme d'objets (`name`, `type`, `default`), lesquels sont automatiquement convertis en arguments pour la fonction GLSL finale.
 * `glsl` : contient le bloc de code GLSL correspondant au traitement graphique de la fonction.
 
+## Pipelines de synthèse d'Hydra
+
+* Texture
+* Geometry
+* Modulation
+* Colors
+* Layers
+* Arithmetic
+* MOtions
+* Feedback
+* Custom GLSL
+
+### Textures
+
+#### Oscillator
+
+`ocs(freq, sync, offset)`
+C'est une des sources simples pour créer de la texture. Le premier argument *freq* determines la frequencité comme 
+
 ## Sources
 
 - https://hydra.ojack.xyz/hydra-docs/#/
