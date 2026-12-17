@@ -64,6 +64,116 @@ Maintenant vous pouvez dessiner la map Pacman!
 
 ![map](../../images/atelier/tilemap.png)
 
+#### Création du joueur
+
+Creez un CharacterBody2D et nommer le "Player" et sauvegardez-le comme une scene dans "Scenes" Ouvrez maintenant ce noeud en tant que Scene (L'icone de video a cote du nom du node)
+
+Ajoutez les enfants suivants:
+
+>Sprite2D: Prenez le PNG de pacman de Pacman/Pacman_02.png et inserez-le dans "Texture" dans l'Inspecteur. Ajustez la taille et le "blur" comme vous le souhaitez. (Texture -> Filter: Nearest)
+
+>CollisionShape2D: Shape "CircleShape2D" et ajustez la taille
+
+Creez un script pour Player, supprimez tout dedans et ajoutez ce code:
+
+``` 
+extends CharacterBody2D
+
+class_name Player
+
+#variables
+var next_movement_direction = Vector2.ZERO
+var movement_direction = Vector2.ZERO
+var shape_query = PhysicsShapeQueryParameters2D.new()
+
+#export variables
+@export var speed = 300
+
+#onready variables
+@onready var direction_pointer = $DirectionPointer
+@onready var collision_shape_2d = $CollisionShape2D
+
+func _ready():
+	shape_query.shape = collision_shape_2d.shape
+	shape_query.collision_mask = 2
+	reset_player()
+
+func reset_player():
+	set_physics_process(true)
+	next_movement_direction = Vector2.ZERO
+	movement_direction = Vector2.ZERO
+	
+func _physics_process(delta):
+	get_input()
+	
+	if movement_direction == Vector2.ZERO:
+		movement_direction = next_movement_direction
+	if can_move_in_direction(next_movement_direction, delta):
+		movement_direction = next_movement_direction
+	
+	velocity = movement_direction * speed
+	move_and_slide()
+	
+
+func get_input():
+	
+	if Input.is_action_pressed("left"):
+		next_movement_direction = Vector2.LEFT
+		rotation_degrees = 180
+	elif  Input.is_action_pressed("right"):
+		next_movement_direction = Vector2.RIGHT
+		rotation_degrees = 0
+	elif Input.is_action_pressed("down"):
+		next_movement_direction = Vector2.DOWN
+		rotation_degrees = 90
+	elif Input.is_action_pressed("up"):
+		next_movement_direction = Vector2.UP
+		rotation_degrees = 270
+
+func can_move_in_direction(dir: Vector2, delta: float) -> bool:
+	shape_query.transform = global_transform.translated(dir * speed * delta * 2)
+	var result = get_world_2d().direct_space_state.intersect_shape(shape_query)
+	return result.size() == 0	
+
+
+```
+
+#### Ajustez la collision du tileset
+
+Il faut maintenant definir les collisions.
+
+Premierement, pour TileMap, Choisir Physics Layers et mettre Collision Layer a 2 (pas 1 et 2).
+
+Maintenant dans Tile Set, choisir "Paint" ou "Peindre" -> Selectionner un editeur de proprietes -> Calque physique 0.
+
+Pour chacune des tuiles, il faut ajuster le carre bleu pour qu'il reflete la collision du joueur. Voici un exemple:
+
+![exemple](../../images/atelier/tile-exemple.png)
+
+**Attention: quand vous finissez avec une tuile et vous passez a une autre, cliquez sur l'icone que vous avez fini pour sauvegarder et ensuite changez de tuile, sinon ca ne va pas marcher.**
+
+Pour activer les collisions, allez dans Projet -> Parametres de projet -> General -> Noms des calcques -> Physique 2D -> Layer 1: Player -> Layer 2: Wall -> Layer 3: SmallPellet -> Layer 4: Big Pellet.
+
+Ensuite dans l'Inspecteur du Player, selectionnez Collision et changez Mask de 1 a 2 3 et 4.
+
+>Astuce: Si le Pacman est trop petit, agrandissez-le.
+
+Vous pouvez maintenant testez le mouvement dans la carte!
+
+#### Preparer le mouvement des fantômes
+
+Puisque la tuile noire permet le mouvement dans toutes les directions, les fantômes peuvent rentrer dans le mur et rester bloque. On va regler ca en specifiant pour chaque tuile vide (qui ne contient pas de bordures) quel direction le joueur ou le fantôme peut bouger.
+
+Avant de commencer, allez dans l'inspecteur de TileMap -> Navigation Layers -> Ajouter un element. Gardez un layer de 1.
+
+Maintenant dans le meme TileSet qu'on a defini nos collisions, pour l'editeur de proprietes selectionnez Calque de Navigation 0. Ensuite, creez une tuile alternative du carre noir.
+
+Voici a quoi ca a l'air (32x32, 2px de grosseur):
+
+![map](../../images/atelier/tiles.png)
+
+
+
 #### Section fantômes.
 
 Créer un nœud simple pour les fantômes en dessous du nœud principal. Créer une nouvelle scène avec Area2D, puis ajoute deux Sprite2D comme enfant de Area2D pour le corps et les yeux du fantôme, CollisionShape2D pour la collision du fantôme et NavigationAgent2D pour la navigation. Instanter le nœud Area2D des fantômes dans le nœud simple des fantômes. Change la position du fantôme à une place conforme à Pacman.
