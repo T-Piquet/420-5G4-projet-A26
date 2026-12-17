@@ -536,7 +536,7 @@ Vous avez maintenant compris les différents calculs qui peuvent être utilisés
 
 ### Conclusion
 
-Les bases de données vectorielles contiennent des données, les vecteurs qui représentent ces données ainsi que les métadonnées des données. On ajoute une représentation vectorielle des données afin que la machine puisse comprendre et différencier les données qui lui sont affectées. C'est par l'embedding qu'on arrive à « traduire » ces données en vecteurs. Ce qui permet d'effectuer une recherche sémantique sur notre base de donnée grâce à la recherche vectorielle qui calcul la distance de notre requête avec les vecteurs de la base de données pour nous indiquer quels vecteurs sont les plus proches de notre vecteur requête.
+Les bases de données vectorielles contiennent des données, les vecteurs qui représentent ces données ainsi que les métadonnées des données. On ajoute une représentation vectorielle des données afin que la machine puisse comprendre et différencier les données qui lui sont affectées. C'est par l'embedding qu'on arrive à « traduire » ces données en vecteurs. Ce qui permet d'effectuer une recherche sémantique sur notre base de données grâce à la recherche vectorielle qui calcule la distance de notre requête avec les vecteurs de la base de données pour nous indiquer quels vecteurs sont les plus proches de notre vecteur requête.
 
 ---
 
