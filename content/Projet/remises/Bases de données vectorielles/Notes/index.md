@@ -467,8 +467,6 @@ Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec
 >   <mo>)</mo>
 > </math>
 
-
-
 Sachant que l'on compare 2 vecteurs, nous avons `vecteurA` et `vecteurB`, tous des vecteurs de _n_ dimensions, où
 
 - `vecteurA` = <span><i>a&#8407;</i> = (<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, .... <i>a</i><sub>3</sub>)
@@ -485,7 +483,13 @@ La première formule décrit la somme des produits des composantes correspondant
 
 La deuxième formule décrit le produit de la norme de chacun des vecteurs avec la valeur cosinale de l'angle qui les séparent.
 
-Avec l'opération de produit scalaire, plus le résultat est grand, plus les vecteurs sont dit similaires. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare. 
+Avec l'opération de produit scalaire, on peut avoir des résultats positifs ou négatifs. Plus le résultat est large (positivement ou négativement), plus les vecteurs sont dit similaires. Le **résultat** prend en compte la longueur des vecteurs **et** l'angle qui les sépare pour retourner une valeur qui représente leur alignement.
+
+Puisque le résultat de cette opération prend en compte la longueur du vecteur, elle se révèle inutile si les vecteurs ont été normalisés. On ne considère donc que le produit scalaire que lorsque l'on veut prendre en considération la longueur des vecteurs, soit la popularité d'un même vecteur parmi l'ensemble des vecteurs.
+
+> [!TIP]- Ça veut dire quoi _normalisé_ ?
+> Un vecteur normalisé est simplement un vecteur dont la longueur est ajustée à une longueur définie comme standard. Typiquement cette longueur standard est de `1` unité. Le vecteur préserve tout de même son orientation et son sens. https://www.khanacademy.org/computing/computer-programming/programming-natural-simulations/programming-vectors/a/vector-magnitude-normalization
+
 
 https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivariable-function/x786f2022:vectors-and-matrices/a/dot-products-mvc
 /_Formule + explication du calcul + quand utilisé_/
@@ -523,6 +527,10 @@ https://www.khanacademy.org/math/multivariable-calculus/thinking-about-multivari
 
 Le résultat de l'opération représente la valeur cosinale de l'angle qui sépare les deux vecteurs. Le résultat de cette opération peut se trouver entre 0 et 2. Plus notre résultat s'approche de 0, plus l'on peut dire que les vecteurs sont proches. Le résultat de cette opération ne prend en compte que l'angle qui sépare les deux vecteurs.
 
+Puisque le résultat ne prend en compte que l'angle qui sépare les deux vecteurs, la longueur des vecteurs n'a pas d'importance. La longueur d'un vecteur représente le nombre de fois qu'un même vecteur se retrouve dans un espace vectoriel, soit le nombre de fois qu'on chunk se répète dans nos données.
+
+Ainsi, on considère la similarité cosinus que lorsque l'on ne veut pas prendre en considération la a popularité d'un même vecteur parmi l'ensemble des vecteurs.
+
 https://www.geeksforgeeks.org/dbms/cosine-similarity/
 /_Formule + explication du calcul + quand utilisé_/
 
@@ -530,7 +538,7 @@ https://www.geeksforgeeks.org/dbms/cosine-similarity/
 
 > [!TIP] Formule
 > <math display="inline">
->   <mi>d</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo>
+>   <mi>d</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo>
 >   <mo>=</mo>
 >   <msqrt>
 >     <munderover>
@@ -539,21 +547,23 @@ https://www.geeksforgeeks.org/dbms/cosine-similarity/
 >       <mi>n</mi>
 >     </munderover>
 >     <msup>
->       <mrow><mo>(</mo><msub><mi>q</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>)</mo></mrow>
+>       <mrow><mo>(</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>)</mo></mrow>
 >       <mn>2</mn>
 >     </msup>
 >   </msqrt>
 > </math>
 
+- <mi>d</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo> = distance en ligne droite entre les `vecteurA` et `vecteurB`
+- n = le nombre de dimension des vecteurs
+- <span>&sum;<sub><i>i</i> = 1</sub><sup><i>n</i></sup> (<i>b</i><sub><i>i</i></sub> &minus; <i>a</i><sub><i>i</i></sub>)<sup>2</sup></span> =
+la somme de toutes les différences au carré des composantes qui se correspondent.
+
+Le résultat de l'opération représente la distance en ligne droite qui sépare les deux vecteurs. plus le résultat est petit, plus ont peut dire que les vecteurs sont proches. Le résultat prend en compte l'angle qui sépare les vecteurs et la longueur de chacuns des vecteurs. Ainsi, le résultat peut varier entre des vecteurs normalisés et non-normalisés.
+
+https://weaviate.io/blog/distance-metrics-in-vector-search
 
 
-/_Formule + explication du calcul + quand utilisé_/
-
----
-
-### Est-il possible d'introduire des biais lors du _embedding_ ?
-
-/_expliquer_/
+Ayant maintenant compris les calculs der
 
 ---
 
