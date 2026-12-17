@@ -873,7 +873,7 @@ Un tricheur peut appeler `FireServer` avec n'importe quoi (`"Impossible"`, un no
 
 ### Le projet complet {#corrige-complet}
 
-- **Le projet Studio terminé :** [AtelierFPS_corrige.rbxl](code/AtelierFPS_corrige.rbxl). Double-cliquez pour l'ouvrir dans Studio.
+- **Le projet Studio terminé :** [AtelierFPS_corrige.rbxl](https://drive.google.com/file/d/1UdtdfEH2xz0EyXcbzra5k5RELUVCxW_Q/view?usp=sharing) (Google Drive). Téléchargez-le, puis double-cliquez dessus pour l'ouvrir dans Studio.
 - **Les scripts :** [IA.luau](code/IA.luau) (dans `Ennemi`), [Reapparition.luau](code/Reapparition.luau) et [GestionDifficulte.luau](code/GestionDifficulte.luau) (dans `ServerScriptService`), [Difficulte.luau](code/Difficulte.luau) (dans `ReplicatedStorage`), [InterfaceDifficulte.luau](code/InterfaceDifficulte.luau) (dans `StarterPlayerScripts`) et [Score.luau](code/Score.luau).
 
 Ces fichiers sont aussi dans le dépôt Git, dans `content/Projet/remises/roblox_studio/atelier/code/`.
