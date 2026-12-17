@@ -66,80 +66,87 @@ Parmi les deux types de téléchargement Standard et .NET, nous allons télécha
 
 Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'installation et de configuration à faire.
 
-1.1. Allez sur le site de Godot : https://godotengine.org/download/archive/
+1. Allez sur le site de Godot : https://godotengine.org/download/archive/
 
-1.2. Cherchez Godot 4.5.1-stable.
+2. Cherchez Godot 4.5.1-stable.
 
-1.3. Cliquez sur Download (Télécharger).
+3. Cliquez sur Download (Télécharger).
 
-1.4. Repérez votre système d'exploitation et cliquez sur  « .NET » afin de pouvoir coder avec C#.
+4. Repérez votre système d'exploitation et cliquez sur  « .NET » afin de pouvoir coder avec C#.
 
-1.5. Extraire le fichier zip.
+5. Extraire le fichier zip.
 
 </br>
 </br>
 
 ## 2. Installer SDK .NET
-2.1. Téléchargez le SDK .NET 11.0 pour votre système d'exploitation sur ce site :
+1. Téléchargez le SDK .NET 11.0 pour votre système d'exploitation sur ce site :
 </br> https://dotnet.microsoft.com/fr-fr/download
 
 ![Photo](/420-5G4/images/site_telecharger_sdkNET.png)
 
-2.2. Ouvrez le fichier téléchargé, nommé dotnet-sdk-11.0.101-win-x64.exe
+2. Ouvrez le fichier téléchargé, nommé dotnet-sdk-11.0.101-win-x64.exe
 
-2.3. Cliquez sur Installer.
+3. Cliquez sur Installer.
 ![Photo](/420-5G4/images/ouvrir_sdknet_telecharger.png)
 
-2.4. Lorsque vous avez fini d'installer, cliquez sur Fermer.
+4. Lorsque vous avez fini d'installer, cliquez sur Fermer.
 
 </br>
 </br>
 
 ## 3. Créer notre projet
-3.1. Ouvrez le fichier téléchargé de Godot, nommé Godot_v4.5.1-stable_mono_win64.exe.
+1. Ouvrez le fichier téléchargé de Godot, nommé Godot_v4.5.1-stable_mono_win64.exe.
+
 ![Photo](/420-5G4/images/ouvrir_fichier_telecharger_godot.png)
 
-3.2. Cliquez sur « +Créer un nouveau projet ».
+2. Cliquez sur « +Créer un nouveau projet ».
+
 ![Photo](/420-5G4/images/godot_ouvert.png)
 
-3.3. Écrivez le nom du projet « atelier_debut_godot ».
+3. Écrivez le nom du projet « atelier_debut_godot ».
+
 ![Photo](/420-5G4/images/creer_nom_projet.png)
 
-3.4. Cliquez sur  « Créer ».
+4. Cliquez sur  « Créer ».
 
-3.5 L'éditeur Godot s'ouvre immédiatement.
+5 L'éditeur Godot s'ouvre immédiatement.
+
 ![Photo](/420-5G4/images/editeur_ouvert.png)
 
 </br>
 </br>
 
 ## 4. Créer la scène de notre jeu
-4.1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. Nous allons utiliser son paquet pour créer la scène de notre jeu.
+1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. 
+
+Nous allons utiliser son paquet pour créer la scène de notre jeu.
+
 ![Photo](/420-5G4/images/telecharger_paquet.png)
 
-4.2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
+2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
 
-4.3. Cliquez sur l'onglet en-haut « Scène », et « Enregistrer la scène » (Ctrl + S).
+3. Cliquez sur l'onglet en-haut « Scène », et « Enregistrer la scène » (Raccourci clavier : Ctrl + S).
 
-4.4. Le nom du fichier par défaut est « node_2d.tscn », cliquez sur « Enregistrer ».
+4. Le nom du fichier par défaut est « node_2d.tscn », cliquez sur « Enregistrer ».
 
-4.5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
+5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
 
-4.6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
 ![Photo](/420-5G4/images/icone_play.png)
 
-4.7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
+7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
 
-4.8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
+8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
 
-4.9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
+9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
 ![Photo](/420-5G4/images/chemin_parametres_projet.png)
 
-4.10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
+10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
 
-4.11. En-haut à droite de l'écran, cliquez sur « Paramètres avancées ».
+11. En-haut à droite de l'écran, cliquez sur « Paramètres avancées ».
 
-4.12. Changez ces paramètres : </br>
+12. Changez ces paramètres : </br>
     Largeur de la fenêtre d'affichage : 384 </br>
     Hauteur de la fenêtre d'affichage : 216 </br>
     Redéfinir la largeur de la fenêtre : 1280 </br>
@@ -156,9 +163,11 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 ## 5. Créer notre personnage
 1. Pour commencer, on va créer notre premier noeud. Cliquez droit sur Node2D. Ajoutez un noeud enfant.
+
 ![Photo](/420-5G4/images/add_child_node.png)
 
 2. Cherchez dans la barre de recherche « CharacterBody2D ».
+
 ![Photo](/420-5G4/images/search_character_body.png)
 
 3. Cliquez sur « Créer ».
@@ -168,9 +177,11 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 5. Cherchez dans la barre de recherche « Sprite2D »
 
 6. Voici ce que vous devriez avoir :
+
 ![Photo](/420-5G4/images/resultats_add_nodes.png)
 
 7. Dans le système de fichiers, dans le dossier téléchargé, cherchez « PlayerType3.png » et glissez dans l'entrecroisé des lignes dans l'interface affichée.
+
 ![Photo](/420-5G4/images/add_playertype3.png)
 
 8. 
