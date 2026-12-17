@@ -22,7 +22,7 @@ Cette page présente notre veille technologique : notre plan de recherche, nos p
 | Modèle client-serveur (survol) | Autorité serveur et prédiction côté client |
 | Publication d'un jeu | Publicité et analytique |
 
-**Profondeur :** suffisante pour qu'un étudiant de cinquième session puisse créer un petit parcours d'obstacles.
+**Profondeur :** suffisante pour qu'un étudiant de cinquième session puisse créer un petit jeu de tir contre un ennemi contrôlé par une IA.
 
 **Questions de recherche :**
 
