@@ -429,6 +429,15 @@ Alors que la **recherche _vectorielle_** fait référence au classement de vecte
 
 Pourquoi donc utiliser ces expressions de manière interchangeable ? Car dans une base de données vectorielle, la recherche sémantique implique la recherche vectorielle. Autrement dit, la recherche sémantique se fait _grâce à_ la recherche vectorielle.
 
+Cependant, il peut-être utile de combiner la recherche sémantique avec la recherche par mots-clés. À ne pas confondre avec la recherche par filtres. En effet, typiquement, avec la recherche par filtre, les filtres sont explicitement définis du côté utilisateur. Par exemple, si nous reprenons notre exemple de plateforme de streaming de série, nous avions filtré par langue d'origine française grâce à un menu déroulant, ou bien peut-être en cochant une case nommée « Français ». C'est à l'étape de filtrage que l'on s'occupe de ces données. Toutefois, lorsque l'on parle de la combinaison de la recherche sémantique avec la recherche par mots-clés, on parle de recherche hybride, où l'on prend des mot-clés de la requête et l'on cherche leur correspandance des les chunks non-embeddés tout en appliquant la recherche vectorielle avec notre vecteur requête. 
+Il ce n'est pas nécessairement 50% de la recherche par mots-clés et 50% de la recherche sémantique dans la recherche hybride. On peut jouer avec les paramètre pour donner plus de poids à l'un des types de recherche. Par exemple, avec le weaviate hybrid search le paramètre de balance dans la recherche hybride est le `alpha`, où `alpha=0` signifie une recherche par mots-clés exclusive et où `alpha=1` signifie une recherche sémantique exclusive. La valeur de alpha peut donc être n'importe quel float se trouvant entre `0` et `1` pour faire la balance.
+
+| !["Filtre, barre de recherche"](filtre-searchbar.png "Filtre vs barre de recherche") | 
+| ------------------------------------------------------------------- | 
+| La requête représente ce qui se trouverait dans la barre de recherches, et les filtres, les cases à cocher. |
+
+https://www.justinmind.com/fr/ui-design/filtres-recherche-page-resultats
+
 ##### Calculs - Produit scalaire
 
 /_Formule + explication du calcul + quand utilisé_/
