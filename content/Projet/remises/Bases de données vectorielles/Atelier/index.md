@@ -20,7 +20,7 @@ Vous devrez créer une mini base de données vectorielle qui sera utilisée dans
 
 ## Votre rôle
 
-Pour suivre cet atelier vous devrez coder le tout dans un fichier jupyter Notebook (vous pouvez consulter les [notes sur Jupyter Notebook](https://coursinfo.ca/420-5G4/base-de-connaissances/python/notebook/index.html)) ou tout simplement dans un fichier `.py` que vous pousserez sur la branche main`main`. Toutefois, dans les deux cas, vous devrez commenter chaque bloque de code et l'expliquer. Vous pouvez regarder le corrigé (**qui se trouve dans la branche `corrige`**) dans le répertoire github pour savoir à quoi devrait ressembler vos sorties de code, mais les explications des blocs de code doivent être dans vos mots.
+Pour suivre cet atelier vous devrez coder le tout dans un fichier jupyter Notebook (vous pouvez consulter les [notes sur Jupyter Notebook](https://coursinfo.ca/420-5G4/base-de-connaissances/python/notebook/index.html)) ou tout simplement dans un fichier `.py` que vous pousserez sur la branche `main`. Toutefois, dans les deux cas, vous devrez commenter chaque bloque de code et l'expliquer. Vous pouvez regarder le corrigé (**qui se trouve dans la branche `corrige`**) dans le répertoire github pour savoir à quoi devrait ressembler vos sorties de code, mais les explications des blocs de code doivent être dans vos mots.
 
 ![cliquer fork](cliquer-fork.png "Cliquer fork")
 
@@ -193,7 +193,7 @@ def ingerer_docs_pour_embedding(self, docs):
 
 ### 4.3 Créez la fonction de recherche sémantique
 
-**Dans le même bloc de code où vous avez créé votre classe, et au même niveau que votre constructeur,** créez la fonction qui s'occupera d'encoder un requête **avec le _même_ modèle d'embedding** utilisé pour transformer nos données en vecteur.
+**Dans le même bloc de code où vous avez créé votre classe, et au même niveau que votre constructeur,** créez la fonction qui s'occupera d'encoder une requête **avec le _même_ modèle d'embedding** utilisé pour transformer nos données en vecteur.
 
 ```python
 def recherche_semantique(self, requete, top_k=3):
@@ -251,7 +251,7 @@ def generer_reponse(prompt):
 
 Vous allez à présent ingérer le document texte d'information que vous aviez créé. Il devrait se trouver sous le répertoire `exemple` de votre projet.
 
-Ensuite nous précisez à notre modèle llama comment répondre aux prompt entrés par l'utilisateur.
+Ensuite vous précisez à votre modèle llama comment répondre aux prompt entrés par l'utilisateur.
 
 Vous allez solliciter par terminal l'insertion d'une requête que vous enregistrerez dans une variable. Puis, par recherche sémantique, cherchez dans l'entrepôt les données semblables à la requête entrée et stockez les données trouvées dans un tableau. Imprimez à l'écran ces données trouvées.
 
@@ -325,4 +325,4 @@ Si vous avez utilisé un fichier `.py`, dans un dossier nommé `sortie`, ajoutez
 
 ------
 
-<sup>1</sup>_Vous avez été [invité](https://github.com/nbc-ctrl/activite-bd-vect/invitations) comme collaborateur avec le compte de collaborateur `T-Piquet`_
+<sup>1</sup>_Vous avez été [invité](https://github.com/nbc-ctrl/activite-bd-vect/invitations) comme collaborateur avec le compte `T-Piquet`_
