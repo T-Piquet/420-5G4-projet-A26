@@ -26,7 +26,7 @@ Pour suivre cet atelier vous devrez coder le tout dans un fichier jupyter Notebo
 
 ![créer fork](creer-fork.png "Créer fork")
 
-Vous allez faire un fork du projet, sans oublier de décocher la case _**Copy the `main` branch only**_.
+Vous allez faire un fork du projet, _sans oublier de **décocher**_ la case _**Copy the `main` branch only**_.
 
 <div style="text-align: center; font-size: 28px; font-weight: bold;">
   <a href="https://github.com/nbc-ctrl/activite-bd-vect.git" target="_blank"><i class="fa-brands fa-github"></i> Dépot Github du projet <sup>1</sup></a>
@@ -131,7 +131,7 @@ pip freeze > requirements.txt
 
 ### Kernel et environnement python
 
-Ensuite, lorsque vous allez rouler votre premier bloc de code de python, vous serez sollicités à sélectionner un environnement oèu rouler python. Sélectionnez _Python Environments..._ et ensuite l'environnement recommandé (avec une ★).
+Ensuite, lorsque vous allez rouler votre premier bloc de code de python, vous serez sollicités à sélectionner un environnement où rouler python. Sélectionnez _Python Environments..._ et ensuite l'environnement recommandé (avec une ★).
 
 | !["Kernel"](select-kernel.png "Select kernel") | !["Python environment"](select-pyenv.png "Select python environment") |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |

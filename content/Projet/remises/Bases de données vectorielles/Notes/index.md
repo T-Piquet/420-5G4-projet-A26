@@ -152,7 +152,7 @@ Nous avions précédemment vu le concept de filtrer des données de manière com
 
 _Valeurs dans le tableau générées par l'IA_
 
-##### Partie 1 (Rouge à Rose)
+##### Partie 1/2 du tableau (Rouge à Rose)
 
 | Attribut | Rouge (`#FF0000`) | Orange (`#FFA500`) | Jaune (`#FFFF00`) | Vert (`#008000`) | Bleu (`#0000FF`) | Turquoise (`#40E0D0`) | Violet (`#800080`) | Rose (`#FFC0CB`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -161,7 +161,7 @@ _Valeurs dans le tableau générées par l'IA_
 | **Clarté** | Moyenne | Moyenne | Élevée | Moyenne | Faible | Élevée | Faible | Élevée |
 | **Teinte** | Rouge | Orange | Jaune | Vert | Bleu | Bleu-vert | Violet | Rose |
 
-##### Partie 2 (Marron à Doré)
+##### Partie 2/2 du tableau (Marron à Doré)
 
 | Attribut | Marron (`#8B4513`) | Blanc (`#FFFFFF`) | Gris (`#808080`) | Noir (`#000000`) | Beige (`#F5F5DC`) | Bleu marine (`#000080`) | Bordeaux (`#800020`) | Doré (`#FFD700`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ Toutefois, il faut savoir que le filtrage peut se faire avant ou après la reche
 
 !["Filtrage avant ou après recherche"](pre-post-filtrage.webp "Filtrage avant ou après recherche")
 
-Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage**. Ainsi, l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas du tout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on ne fait donc la recherche que sur ces couleurs. On garantit donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
+Lorsque l'on parle de filtrage avant la recherche vectorielle, on parle de **pré-filtrage** ([visualiser le pré-filtrage](https://d33wubrfki0l68.cloudfront.net/02243b29f03d52bf16fbc8a8d9e1a6e6e659b0f4/d9b99/images/vector-search-filtering-4.mp4)). Ainsi, l'on filtre les données de notre base de données selon leurs **métadonnées**. Il n'est pas du tout encore question de vecteurs. Cela est pratique car, lors de la recherche sémantique, on n'analysera pas toutes les données de la BD, mais seulement celles qui ont passé le pré-filtrage. Par exemple, disons que notre condition de filtrage pour nos couleurs est `température = froide`. Si vous regardez le dernier tableau, les données correspondant à ce filtre sont : Bleu marine (#000080), Vert (#008000), Bleu (#0000FF), Turquoise (#40E0D0), Violet (#800080). Pour la recherche sémantique, on ne fait donc la recherche que sur ces couleurs. On garantit donc qu'aucune couleur chaude ne puisse possiblement être retournée. Cependant, cela nuit à l'efficacité ou au rappel de l'index ANN (recherche approximative des plus proches voisins).
 
 > [!TIP] ANN (recherche approximative des plus proches voisins)
 > Algorithme qui, dans un grand espace, trouve des raccourcis pour la comparaison avec le vecteur requête, afin qu'il ne soit pas nécessaire de comparer vecteur à vecteur.<sup>7</sup>
@@ -185,7 +185,7 @@ En effet, en préfiltrant, on casse des raccourcis de l'index ANN. C'est comme s
 
 Faudrait-il donc filtrer après la recherche vectorielle?
 
-Lorsque l'on parle de filtrage après la recherche vectorielle, on parle de **post-filtrage**. Ainsi, l'algorithme ANN ne peut être cassé.
+Lorsque l'on parle de filtrage après la recherche vectorielle, on parle de (**post-filtrage** [visualiser le post-filtrage](https://d33wubrfki0l68.cloudfront.net/1099c77e842ba6c1740923fe896d8c17807f5573/fcba3/images/vector-search-filtering-6.mp4)). Ainsi, l'algorithme ANN ne peut être cassé.
 Toutefois, il faut savoir qu'avant de faire une recherche vectorielle, l'on définit généralement le nombre de résultats que l'on souhaiterait qui nous soient retournés. On parle du `top-k`. Ainsi, si l'on définit notre nombre de résultats à disons 10, la recherche vectorielle nous retournera 10 résultats. Cependant, ces 10 résultats ne sont pas encore filtrés ! Ainsi, lorsque l'on filtre les métadonnées de nos résultats après la recherche, l'on obtient souvent moins de résultats que ce qui était attendu.
 
 Par exemple, disons que nous voulions que notre recherche vectorielle nous retourne 3 couleurs (`k = 3`). Disons qu'elle nous retourne Jaune, Turquoise et Orange. Ce n'est pas le résultat final, car nous n'avons pas encore passé notre filtre `température = froide`. Une fois ce filtre appliqué, notre résultat final n'est qu'une seule couleur, le turquoise, alors que nous en voulions 3.
@@ -318,7 +318,7 @@ Sachez aussi que les modèles d'embedding, pour les mêmes données dans un mêm
 
 #### Le stockage dans la base de données <sup>10</sup>
 
-Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, oèu ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
+Nous avons parlé d'ensemble de données, de _chunks_, de métadonnées, de dimensions et vecteurs et de données. Mais, où ses données sont-elles stockées ? La base de données _vectorielle_ ne contient-elle pas que des _vecteurs_ ?
 
 En fait, la base de données vectorielles stocke aussi les _chunks_ ainsi que les métadonnées, pas que les vecteurs. Mais toutes ces informations ne sont pas pêles-mêles dans la base de données. Elles sont organisées grâce à des indexes. Plusieurs algorithmes d'indexes existent pour les vecteurs comme le IVF (_Inverted File_) et le HNSW (_Hierarchical Navigable Small World_). Le IVF est le plus communément utilisé dans le ANN. Il consiste à créer des _clusters_ parmi les chunks qui se retrouvent dans la base de donnée. Cet algorithme commence par choisir au au hasard des vecteurs selon un nombre déterminé de clusters. Par exemple, disons que nous voulons 4 clusters, l'algorithme choisira au hasard quatre vecteurs de couleurs :
 
@@ -549,7 +549,7 @@ Les bases de données vectorielles contiennent des données, les vecteurs qui re
 5. « Vector Embeddings: The Key to Better Search Relevance. » _Unstructured_, 5 mars 2026, https://unstructured.io/insights/vector-embeddings-the-key-to-better-search-relevance.
 6.  Khalusova, Maria. « Chunking Strategies for RAG: Best Practices and Key Methods. » _Unstructured_, 16 juill. 2024, https://unstructured.io/blog/chunking-for-rag-best-practices.
 7. « Qu'est-ce que l'ANN en IA financière. » _Finatune_, https://www.finatune.com/fr/glossary/fintech/approximate-nearest-neighbor. 
-8. Briggs, James. « The Missing WHERE Clause in Vector Search. » _Pinecone_, 30 juin 2023, https://www.pinecone.io/learn/vector-search-filtering/#Single-Stage-Filtering.
+8. Briggs, James. « The Missing WHERE Clause in Vector Search. » _Pinecone_, 30 juin 2023, https://www.pinecone.io/learn/vector-search-filtering/.
 9. « Embedding Space and Static Embeddings. » _Google for Developers (Machine Learning Crash Course)_, 25 août 2025, https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=fr.
 10. Li, Jack. « Understanding IVF Vector Index: How It Works and When to Choose It Over HNSW. » _Milvus_, https://milvus.io/fr/blog/understanding-ivf-vector-index-how-It-works-and-when-to-choose-it-over-hnsw.md.
 11. « UI de recherche : design des boîtes de recherche, des filtres et des pages de résultats. » [image] _Justinmind_, 4 févr. 2025, https://www.justinmind.com/fr/ui-design/filtres-recherche-page-resultats.
