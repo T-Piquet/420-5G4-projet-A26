@@ -5,10 +5,10 @@ weight = 3
 
 <!-- Votre atelier, avec un éventuelle lien vers un repos git. -->
 
-Dans cet atelier, vous allez installer Godot 4.5.1, le configurer et créer un petit jeu 2D simple.
+Dans cet atelier, vous allez télécharger Godot 4.5.1 avec C# et installer SDK .NET. Ensuite, on va créer un petit jeu 2D simple.
 
 ## Prérequis
-Avant d'installer Godot, assurez-vous que votre ordinateur ou votre portable a ces critères au minimum : 
+Avant de télécharger Godot, assurez-vous que votre ordinateur ou votre portable a ces critères au minimum : 
 
 >[!tip]- Windows
 >
@@ -61,63 +61,85 @@ Avant d'installer Godot, assurez-vous que votre ordinateur ou votre portable a c
 </br>
 </br>
 
-## 1. Installation et configuration du projet
-Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
+## 1. Télécharger Godot
+Parmi les deux types de téléchargement Standard et .NET, nous allons télécharger le moteur de jeu Godot .NET (C#), version 4.5.1. La version standard inclut seulement le language de programmation de Godot, GDScript. Dans cet atelier, on va apprendre à utiliser C# avec GDScript.
 
-1. Allez sur le site de Godot : https://godotengine.org/download/archive/
+Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'installation et de configuration à faire.
 
-2. Cherchez Godot 4.5.1-stable.
+1.1. Allez sur le site de Godot : https://godotengine.org/download/archive/
 
-3. Cliquez sur Download (Télécharger).
+1.2. Cherchez Godot 4.5.1-stable.
 
-4. Repérez votre système d'exploitation et cliquez sur  « Standard ».
+1.3. Cliquez sur Download (Télécharger).
 
-5. Extraire le fichier zip.
+1.4. Repérez votre système d'exploitation et cliquez sur  « .NET » afin de pouvoir coder avec C#.
 
-6. Ouvrez le fichier Godot_v4.5.1-stable_win64.exe.
-![Photo](/420-5G4/images/ouvrir_fichier_telechargement.png)
+1.5. Extraire le fichier zip.
 
-7. Cliquez sur « +Créer un nouveau projet ».
+</br>
+</br>
+
+## 2. Installer SDK .NET
+2.1. Téléchargez le SDK .NET 11.0 pour votre système d'exploitation sur ce site :
+</br> https://dotnet.microsoft.com/fr-fr/download
+
+![Photo](/420-5G4/images/site_telecharger_sdkNET.png)
+
+2.2. Ouvrez le fichier téléchargé, nommé dotnet-sdk-11.0.101-win-x64.exe
+
+2.3. Cliquez sur Installer.
+![Photo](/420-5G4/images/ouvrir_sdknet_telecharger.png)
+
+2.4. Lorsque vous avez fini d'installer, cliquez sur Fermer.
+
+</br>
+</br>
+
+## 3. Créer notre projet
+3.1. Ouvrez le fichier téléchargé de Godot, nommé Godot_v4.5.1-stable_mono_win64.exe.
+![Photo](/420-5G4/images/ouvrir_fichier_telecharger_godot.png)
+
+3.2. Cliquez sur « +Créer un nouveau projet ».
 ![Photo](/420-5G4/images/godot_ouvert.png)
 
-8. Écrivez le nom du projet « atelier_debut_godot ».
+3.3. Écrivez le nom du projet « atelier_debut_godot ».
 ![Photo](/420-5G4/images/creer_nom_projet.png)
 
-9. Cliquez sur  « Créer ».
+3.4. Cliquez sur  « Créer ».
 
-10. L'éditeur Godot s'ouvre immédiatement.
+3.5 L'éditeur Godot s'ouvre immédiatement.
 ![Photo](/420-5G4/images/editeur_ouvert.png)
 
 </br>
 </br>
 
-## 2. Créer la scène de notre jeu
-1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. Nous allons utiliser son paquet pour créer la scène de notre jeu.
+## 4. Créer la scène de notre jeu
+4.1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. Nous allons utiliser son paquet pour créer la scène de notre jeu.
 ![Photo](/420-5G4/images/telecharger_paquet.png)
 
-2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
+4.2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
 
-3. Cliquez sur l'onglet en-haut « Scène », et « Enregistrer la scène » (Ctrl + S).
+4.3. Cliquez sur l'onglet en-haut « Scène », et « Enregistrer la scène » (Ctrl + S).
 
-4. Le nom du fichier par défaut est « node_2d.tscn », cliquez sur « Enregistrer ».
+4.4. Le nom du fichier par défaut est « node_2d.tscn », cliquez sur « Enregistrer ».
 
-5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
+4.5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
 
-6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+4.6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
 ![Photo](/420-5G4/images/icone_play.png)
 
-7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
+4.7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
 
-8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
+4.8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
 
-9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
+4.9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
 ![Photo](/420-5G4/images/chemin_parametres_projet.png)
 
-10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
+4.10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
 
-11. En-haut à droite de l'écran, cliquez sur « Paramètres avancées ».
+4.11. En-haut à droite de l'écran, cliquez sur « Paramètres avancées ».
 
-12. Changez ces paramètres : </br>
+4.12. Changez ces paramètres : </br>
     Largeur de la fenêtre d'affichage : 384 </br>
     Hauteur de la fenêtre d'affichage : 216 </br>
     Redéfinir la largeur de la fenêtre : 1280 </br>
@@ -132,7 +154,7 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 </br>
 
-## 3. Créer notre personnage
+## 5. Créer notre personnage
 1. Pour commencer, on va créer notre premier noeud. Cliquez droit sur Node2D. Ajoutez un noeud enfant.
 ![Photo](/420-5G4/images/add_child_node.png)
 
@@ -161,7 +183,7 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 </br>
 
-## 4. Ajouter des actions
+## 6. Ajouter des actions
 
 
 
@@ -176,7 +198,7 @@ Nous allons faire l'installation du moteur de jeu Godot, version 4.5.1.
 </br>
 </br>
 
-## 4. Corrigé
+## 7. Corrigé
 
 
 
@@ -186,3 +208,6 @@ ChimmyChim. (2026, 17 février). How to start making games with Godot 4 !  [Vid�
 Configuration requise. (s. d.). Godot Engine Documentation. https://docs.godotengine.org/fr/4.x/about/system_requirements.html#exported-godot-project
 
 Mina Pêcheux. (2023, 20 septembre). Et si on parlait. . . des *bases des tilemaps* en Godot 4/C #  ?  [Vidéo]. YouTube. https://www.youtube.com/watch?v=vFhg3nwwsWw
+
+__Images__ </br>
+Télécharger .NET (Linux, MacOS et Windows) | .NET. (s. d.). Microsoft. https://dotnet.microsoft.com/fr-fr/download
