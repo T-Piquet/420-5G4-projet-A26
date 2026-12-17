@@ -248,7 +248,7 @@ L'éditeur peut alors détecter certaines erreurs avant l'exécution, comme en T
 | Tableau | `string[] armes` | `local armes = {}` |
 | Affichage | `Console.WriteLine()` | `print()` |
 
-> 💡 Dans l'atelier, les réglages de l'ennemi sont stockés dans une table (`REGLAGES`), et la partie 3 utilise une boucle `for` sur `Players:GetPlayers()` pour trouver le joueur le plus proche. À la partie 4, l'ordre des conditions dans un `and` évite de lancer un rayon inutile.
+> 💡 Dans l'atelier, les réglages de chaque niveau de difficulté sont stockés dans une table (`Difficulte.NIVEAUX`) du module `Difficulte`, et la partie 3 utilise une boucle `for` sur `Players:GetPlayers()` pour trouver le joueur le plus proche. À la partie 4, l'ordre des conditions dans un `and` évite de lancer un rayon inutile.
 
 ## 5. Les scripts
 
@@ -307,7 +307,7 @@ print("Dégâts de l'arme : " .. Config.DEGATS_ARME)
 
 Ainsi, pour changer les dégâts de l'arme, on modifie une seule valeur au lieu de chercher dans tous les scripts.
 
-> 💡 À la partie 3 de l'atelier, l'intelligence de l'ennemi est un `Script` nommé `IA` placé dans le modèle `Ennemi`. Comme son `RunContext` est `Legacy` et qu'il se trouve dans le `Workspace`, il s'exécute sur le serveur. À la partie 9, un `ModuleScript` regroupe les réglages de chaque niveau de difficulté.
+> 💡 À la partie 2 de l'atelier, l'intelligence de l'ennemi est un `Script` nommé `IA` placé dans le modèle `Ennemi`. Comme son `RunContext` est `Legacy` et qu'il se trouve dans le `Workspace`, il s'exécute sur le serveur. Toujours à la partie 2, le `ModuleScript` `Difficulte`, dans `ReplicatedStorage`, regroupe les réglages de chaque niveau de difficulté; la partie 9 ajoute seulement le menu pour choisir le niveau.
 
 ## 6. Les événements
 
