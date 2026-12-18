@@ -15,7 +15,7 @@ Il existe trois niveaux d’automatisation qui se distinguent principalement par
 
 Le nœud AI Agent permet de connecter un modèle de langage à différents outils que celui-ci peut utiliser selon la tâche à réaliser. Contrairement au nœud AI Agent, le Basic LLM Chain exécute une consigne précise sans avoir à déterminer les prochaines actions. C’est ce deuxième nœud que nous utiliserons dans notre atelier.
 
-![Basic LLM Chain connecté à un modèle Ollama](basic-llm-chain.png)
+![Basic LLM Chain connecté à un modèle Ollama](basic-llm-chain.webp)
 
 ## 4.3 Consignes et prompts
 
@@ -25,7 +25,7 @@ Le prompt représente l’ensemble des consignes transmises au modèle de langag
 
 Le Structured Output Parser permet de définir la structure dans laquelle le LLM doit retourner sa réponse en utilisant un JSON Schema. Cela facilite l’exploitation des données par les nœuds suivants. Dans notre atelier, cette fonctionnalité permettra de récupérer une note et un résumé, puis de filtrer les articles selon leur note.
 
-![Structured Output Parser avec un exemple JSON](structured-output-parser.png)
+![Structured Output Parser avec un exemple JSON](structured-output-parser.webp)
 
 ## 4.5 LLM local ou cloud
 

@@ -28,7 +28,7 @@ Nous allons connecter le nœud Send Email à la branche True du nœud If. Ce nœ
 | Port | `465` |
 | SSL/TLS | Activé |
 
-![Identifiants SMTP à remplir dans n8n](credential-smtp.png)
+![Identifiants SMTP à remplir dans n8n](credential-smtp.webp)
 
 **Subject :**
 
@@ -50,7 +50,7 @@ Lien : {{ $json.link }}
 
 Il faudra passer les champs **Subject** et **Text** en mode **Expression** afin que n8n puisse récupérer les données des nœuds précédents.
 
-![Nœud Send Email](send-email.png)
+![Nœud Send Email](send-email.webp)
 
 ## 4.3 Résoudre les problèmes de connexion
 

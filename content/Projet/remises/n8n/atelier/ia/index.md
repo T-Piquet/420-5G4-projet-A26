@@ -15,7 +15,7 @@ Nous allons ajouter le nœud Basic LLM Chain et y connecter un Ollama Chat Model
 
 Une température de 0 permet de limiter la variation des réponses du modèle et de favoriser un format de sortie plus stable.
 
-![Nœud Ollama Chat Model](ollama-chat-model.png)
+![Nœud Ollama Chat Model](ollama-chat-model.webp)
 
 ## 3.2 Configurer le prompt et le format de sortie
 
@@ -44,9 +44,9 @@ Activer l’option **Require Specific Output Format**, puis ajouter un Structure
 
 Activer également la correction automatique du format, si l’option Auto-Fix est disponible, ou utiliser le nœud Auto-fixing Output Parser avec un modèle connecté. Dans les paramètres du Basic LLM Chain, sélectionner **On Error → Continue** pour éviter d’interrompre complètement le workflow en cas d’erreur.
 
-![Basic LLM Chain : prompt et sortie](basic-llm-chain.png)
+![Basic LLM Chain : prompt et sortie](basic-llm-chain.webp)
 
-![Structured Output Parser](structured-output-parser.png)
+![Structured Output Parser](structured-output-parser.webp)
 
 ## 3.3 Récupérer les données originales avec Merge
 
@@ -59,7 +59,7 @@ Le Basic LLM Chain retourne principalement les données générées par le modè
 - Mode : Combine
 - Combine By : Position
 
-![Regroupement des données originales et des résultats du LLM](merge.png)
+![Regroupement des données originales et des résultats du LLM](merge.webp)
 
 Il faudra vérifier que les deux branches conservent le même nombre d’éléments et le même ordre avant la fusion.
 
@@ -74,4 +74,4 @@ Nous allons ajouter un nœud If afin de sélectionner uniquement les articles ay
 - Condition : Is greater than or equal to
 - Value 2 : `7`
 
-![Nœud If](if.png)
+![Nœud If](if.webp)

@@ -7,13 +7,13 @@ weight = 1
 
 Un workflow est un ensemble de nœuds reliés entre eux dans le but d’automatiser un processus. Le déclencheur permet de démarrer le workflow, tandis que les autres nœuds exécutent des tâches spécifiques. Dans le cadre de notre atelier, nous utiliserons différents nœuds pour récupérer des articles RSS, filtrer les données et envoyer des courriels.
 
-![Exemple de workflow dans n8n](workflow.png)
+![Exemple de workflow dans n8n](workflow.webp)
 
 ## 3.2 Les données entre les nœuds (JSON)
 
 Dans n8n, les données sont transmises entre les nœuds sous forme de tableaux d’objets JSON. Chaque élément peut être traité individuellement par les différents nœuds. Il est également possible de récupérer une donnée précise à l’aide d’une expression comme `{{ $json.title }}`.
 
-![Données JSON et expressions dans n8n](donnees-json.png)
+![Données JSON et expressions dans n8n](donnees-json.webp)
 
 ## 3.3 Sans n8n : la même chose en Python et JSON
 

@@ -5,7 +5,7 @@ weight = 7
 
 Workflow complet à importer dans n8n : [veille-techno.json](veille-techno.json)
 
-![Workflow complet exécuté](workflow-complet.png)
+![Workflow complet exécuté](workflow-complet.webp)
 
 ## Parties 1 et 2 : Installation et récupération des données
 
@@ -50,7 +50,7 @@ Un courriel contenant les informations de l’article doit être reçu pour chaq
 
 ## Partie 5 : Protection contre le Prompt Injection
 
-![Résultat de l'article piégé](article-piege-resultat.png)
+![Résultat de l'article piégé](article-piege-resultat.webp)
 
 Pour limiter les risques liés au Prompt Injection, plusieurs solutions peuvent être mises en place :
 
