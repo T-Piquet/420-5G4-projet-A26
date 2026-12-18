@@ -1,7 +1,5 @@
 {
   "name": "Veille techno (corrigé)",
-  "description": null,
-  "active": false,
   "nodes": [
     {
       "parameters": {},
@@ -31,7 +29,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Tu notes des articles pour des étudiants en informatique.\nRéponds SEULEMENT avec un objet JSON. Pas de texte avant ou après. Ne recopie pas le schéma.\n\nExemple de réponse :\n{\"output\": {\"note\": 7, \"resume\": \"Google présente un nouveau modèle d'IA pour générer des images.\"}}\n\nTitre : {{ $json.title }}\n",
+        "text": "=Tu notes des articles pour des étudiants en informatique.\nRéponds SEULEMENT avec un objet JSON. Pas de texte avant ou après. Ne recopie pas le schéma.\n\nExemple de format :\n{\"output\": {\"note\": 7, \"resume\": \"Une phrase qui résume le sujet de l'article.\"}}\n\nTitre : {{ $json.title }}",
         "hasOutputParser": true,
         "batching": {}
       },
@@ -63,7 +61,7 @@
     },
     {
       "parameters": {
-        "jsonSchemaExample": "{\n  \"note\": 7,\n  \"resume\": \"Résumé de l'article en une phrase.\"\n}\n",
+        "jsonSchemaExample": "{\n  \"note\": 7,\n  \"resume\": \"Résumé de l'article.\"\n}",
         "autoFix": true
       },
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
@@ -104,7 +102,7 @@
               "rightValue": 7,
               "operator": {
                 "type": "number",
-                "operation": "gt"
+                "operation": "gte"
               }
             }
           ],
@@ -125,9 +123,9 @@
       "parameters": {
         "fromEmail": "votre.adresse@gmail.com",
         "toEmail": "votre.adresse@gmail.com",
-        "subject": "=Veille Technologique : {{ $json.title }}",
+        "subject": "=Veille technologique : {{ $json.title }}",
         "emailFormat": "text",
-        "text": "=Note : {{ $json.output.note }} / 10\nRésumé : {{ $json.output.resume }}\nLien : {{ $json.link }}",
+        "text": "=Titre : {{ $json.title }}\n\nNote : {{ $json.output.note }}/10\n\nRésumé : {{ $json.output.resume }}\n\nLien : {{ $json.link }}",
         "options": {}
       },
       "type": "n8n-nodes-base.emailSend",
@@ -260,9 +258,5 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionCounter": 131,
-  "versionMetadata": {
-    "name": null,
-    "description": null
-  }
+  "active": false
 }

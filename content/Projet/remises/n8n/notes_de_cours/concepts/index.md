@@ -11,7 +11,7 @@ Un workflow est un ensemble de nœuds reliés entre eux dans le but d’automati
 
 ## 3.2 Les données entre les nœuds (JSON)
 
-Dans n8n, les données sont transmises entre les nœuds sous forme de tableaux d’objets JSON. Chaque élément peut être traité individuellement par les différents nœuds. Il est également possible de récupérer une donnée précise à l’aide d’une expression comme {{ $json.title }}.
+Dans n8n, les données sont transmises entre les nœuds sous forme de tableaux d’objets JSON. Chaque élément peut être traité individuellement par les différents nœuds. Il est également possible de récupérer une donnée précise à l’aide d’une expression comme `{{ $json.title }}`.
 
 ![Données JSON et expressions dans n8n](donnees-json.png)
 

@@ -23,6 +23,12 @@ docker run -it --add-host host.docker.internal:host-gateway --name n8n -p 5678:5
 
 Une fois le conteneur démarré, nous pouvons accéder à n8n depuis `http://localhost:5678`.
 
+Si le terminal est fermé ou si on appuie sur Ctrl+C, n8n s’arrête. Pour le relancer :
+
+```bash
+docker start n8n
+```
+
 ## 1.2 Installer Ollama
 
 Nous allons maintenant installer Ollama directement sur notre machine afin de pouvoir télécharger et exécuter des modèles de langage localement.

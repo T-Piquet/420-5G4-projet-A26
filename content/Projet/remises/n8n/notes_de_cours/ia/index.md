@@ -13,7 +13,7 @@ Il existe trois niveaux d’automatisation qui se distinguent principalement par
 
 ## 4.2 Le nœud AI Agent et ses outils
 
-Le nœud AI Agent permet de connecter un modèle de langage à différents outils que celui-ci peut utiliser selon la tâche à réaliser. Contrairement à ce dernier, le Basic LLM Chain exécute une consigne précise sans avoir à déterminer les prochaines actions. C’est ce deuxième nœud que nous utiliserons dans notre atelier.
+Le nœud AI Agent permet de connecter un modèle de langage à différents outils que celui-ci peut utiliser selon la tâche à réaliser. Contrairement au nœud AI Agent, le Basic LLM Chain exécute une consigne précise sans avoir à déterminer les prochaines actions. C’est ce deuxième nœud que nous utiliserons dans notre atelier.
 
 ![Basic LLM Chain connecté à un modèle Ollama](basic-llm-chain.png)
 

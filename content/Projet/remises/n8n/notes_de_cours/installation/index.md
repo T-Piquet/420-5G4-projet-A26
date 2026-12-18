@@ -25,12 +25,12 @@ docker run -it --add-host host.docker.internal:host-gateway --name n8n -p 5678:5
 
 | Morceau | Ce que ça fait |
 |---|---|
-| `docker volume create n8n_data` | Crée un « disque » Docker pour garder tes données |
+| `docker volume create n8n_data` | Crée un « disque » Docker pour conserver les données |
 | `docker run` | Démarre un conteneur à partir d'une image |
-| `-it` | Affiche les logs dans ton terminal (Ctrl+C pour arrêter) |
+| `-it` | Affiche les logs dans le terminal (Ctrl+C pour arrêter) |
 | `--name n8n` | Donne le nom « n8n » au conteneur |
-| `-p 5678:5678` | Ton `localhost:5678` mène au n8n du conteneur |
-| `-v n8n_data:/home/node/.n8n` | Branche le volume là où n8n sauvegarde ses affaires |
+| `-p 5678:5678` | L’adresse `localhost:5678` mène au n8n du conteneur |
+| `-v n8n_data:/home/node/.n8n` | Branche le volume là où n8n sauvegarde ses données |
 | `n8nio/n8n` | L'image à utiliser (téléchargée de Docker Hub) |
 
 {{% /expand %}}
@@ -78,7 +78,7 @@ ollama run llama3.2
 | Installé sur Windows | Directement sur la machine | Oui, utilisée automatiquement | `http://host.docker.internal:11434` | Le plus simple sur Windows (choix de l'atelier) |
 | Installé sur Linux | Directement sur la machine (service) | Oui, si les pilotes sont installés | `http://host.docker.internal:11434` + `--add-host` au lancement de n8n | Le plus simple sur Linux |
 
-Quand Ollama est installé directement sur la machine et que n8n est dans Docker, Ollama doit écouter sur `0.0.0.0` et pas seulement sur `localhost`, sinon le conteneur de n8n ne peut pas le joindre.
+Sur Linux, quand Ollama est installé directement sur la machine et que n8n est dans Docker, Ollama doit écouter sur `0.0.0.0` et pas seulement sur `localhost`, sinon le conteneur de n8n ne peut pas le joindre. Sur Windows, Docker Desktop fait le lien automatiquement avec `host.docker.internal`.
 
 {{% /expand %}}
 
@@ -98,7 +98,7 @@ Dans n8n, les fichiers, les images et les documents sont transmis dans une clé 
 N8N_DEFAULT_BINARY_DATA_MODE=filesystem
 ```
 
-En mode file d’attente, les fichiers sont sauvegardés par défaut dans la base de données. Il est également possible d’utiliser un service de stockage externe comme Amazon S3 avec une licence compatible.
+En mode file d’attente, les fichiers sont sauvegardés par défaut dans la base de données. Il est également possible d’utiliser un service de stockage externe comme Amazon S3.
 
 ## Sources
 

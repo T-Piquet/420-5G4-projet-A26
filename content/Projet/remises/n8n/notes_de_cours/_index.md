@@ -3,9 +3,6 @@ title = "Notes de cours"
 weight = 2
 +++
 
-> [!info] Info
-> Plan des notes de cours (en cours de rédaction).
-
 ## 1. Introduction
 
 L’automatisation consiste à utiliser un logiciel pour exécuter des tâches normalement réalisées manuellement. Elle permet de réduire les erreurs et de gagner du temps, notamment sur les tâches répétitives. Dans n8n, un processus automatisé commence par un déclencheur, puis s’exécute étape par étape à travers différents nœuds. L’idée de créer n8n est née d’un problème concret : son fondateur pouvait passer une demi-journée à mettre en place un simple script.

@@ -5,7 +5,7 @@ weight = 4
 
 ## 6.1 Exemples de workflows
 
-n8n permet d’automatiser différents processus, allant de la simple transmission de données à l’utilisation d’agents IA. Il est notamment possible de créer des points d’accès API, d’extraire et de résumer des pages web ou de connecter plusieurs bases de données. Dans notre atelier, nous utiliserons n8n pour automatiser un processus de veille technologique.
+n8n permet d’automatiser différents processus, allant de la simple transmission de données à l’utilisation d’agents IA. Il est notamment possible de créer des points d’accès API, d’extraire et de résumer des pages web ou de connecter plusieurs bases de données.
 
 Dans notre atelier, nous automatisons un processus de veille technologique. Le workflow récupère les articles d’un flux RSS, utilise un LLM pour les évaluer et les résumer, puis filtre les articles pertinents avant de les envoyer par courriel. Cette automatisation permet de gagner du temps en évitant de rechercher, de lire et de sélectionner manuellement les articles chaque semaine.
 
