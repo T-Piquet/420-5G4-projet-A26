@@ -13,7 +13,11 @@ Vous êtes de nouveaux programmeurs dans une entreprise de jeux vidéo spéciali
 Votre tâche consiste à terminer un jeu RPG déjà commencé par l'un de vos collègues.
 
 Voici le code qu'il a réalisé :
-(fichier ZIP)
+- [**Projet_RPG**](fichier/projet-rpg-1.zip)
+
+
+>[!Tip]-Solution de l'exercice
+> - [**Projet_RPG_Complèter**](fichier/projet-rpg-1_complèter.zip)
 
 ### Importer le projet
 
@@ -143,6 +147,8 @@ Ensuite, dans le script `monde.gd`, nous allons émettre le signal lorsque le jo
 
 ```gdscript
 func _on_exit_plage_body_entered(body: Node2D) -> void:
+    Global.cur_position.x = 18
+	Global.cur_position.y = 160
     Global.ver_plage.emit()
 ```
 
@@ -153,7 +159,7 @@ func _on_exit_plage_body_entered(body: Node2D) -> void:
 
 Nous devons maintenant faire le chemin inverse afin que le joueur puisse retourner dans le monde.
 
-Pour cela, nous allons émettre le signal `ver_monde` lorsque le joueur entre dans la zone `exit_monde`.
+Pour cela, nous allons lier un nouveau script `plage.gd`, puis nous allons émettre le signal `ver_monde` lorsque le joueur entre dans la zone `exit_monde`.
 
 ```gdscript
 func _on_exit_monde_body_entered(body: Node2D) -> void:
@@ -163,6 +169,7 @@ func _on_exit_monde_body_entered(body: Node2D) -> void:
 ```
 
 Ajouter également l'interface utilisateur (UI) du joueur dans la scène `monde` en effectuant un copier-coller depuis la scène `plage`.
+![alt text](ui.png)
 
 >[!caution]
 > Testez votre jeu après chaque étape en cliquant sur **Play** pour lancer le jeu complet ou sur **Play Scene** pour lancer uniquement la scène en cours. Pensez également à **enregistrer** régulièrement votre projet.
@@ -173,40 +180,241 @@ Ajouter également l'interface utilisateur (UI) du joueur dans la scène `monde`
 
 ![alt text](ajout6.png)
 
-### Creation d'ennemie
+### Création d'un ennemi
 
-#### Étape 1: creation de l'ennemie
-pour la creation de de l'ennemie nous commeçons par créer une nouvelle nodes
-ennemey 
+#### Étape 1 : Création de l'ennemi
+
+Pour créer un nouvel ennemi, nous commençons par créer un nouveau nœud nommé `Enemy`.
+
+Copier tous les éléments du premier ennemi et les ajouter au nouveau nœud.
+
+![alt text](ennemi1.png)
+
+Connecter les `Area2D` aux signaux déjà existants.
+
+![alt text](ennemi2.png)
+
+#### Étape 2 : Configurer les sprites
+
+Cliquer sur le nœud `Sprite`, puis sur `SpriteFrames`.
+
+![alt text](sprite1.png)
+
+Supprimer les animations de base et créer les animations suivantes en cliquant sur la petite icône en forme de fiche avec un signe plus.
+
+![alt text](sprite2.png)
+
+Cliquer sur le bouton en forme de grille pour importer votre spritesheet dans votre `SpriteFrames`. Localiser le fichier `ennemy_sprite`.
+
+![alt text](sprite3.png)
+
+Découper le spritesheet aux bonnes dimensions et importer chaque frame selon les animations suivantes : `idle`, `moving` et `death`.
+
+![alt text](sprite4.png)
+![alt text](sprite5.png)
+![alt text](sprite6.png)
+
+> [!caution]- Désactiver la boucle de l'animation `death`
+> ![alt text](sprite7.png)
+
+**Résultat attendu :**
+
+![alt text](sprite7.png)
+![alt text](sprite8.png)
+![alt text](sprite9.png)
+
+#### Étape 3 : Ajouter une couleur de fond et définir où le joueur réapparaît après le combat
+
+Pour pouvoir personnaliser la couleur de fond en fonction de l'ennemi affronté, nous allons ajouter une couleur spécifique à chaque ennemi. Cela permettra d'obtenir un bonus visuel et de définir l'endroit où le joueur réapparaîtra après un combat.
+
+Déclarer les deux variables suivantes dans le script `ennemie.gd` :
+
+```gdscript
+@export var ver_ou: String
+@export var couleur: Color
+```
+
+> [!info]
+> `@export` permet de rendre les variables accessibles et modifiables directement dans l'interface de Godot.
+
+Ajuster les variables de chaque ennemi.
+
+![alt text](variable.png)
+
+Ensuite, dans le script `Global`, ajouter ces deux lignes à la méthode `ver_combat()` :
+
+```gdscript
+new_combat.ver_ou = enemy.ver_ou
+new_combat.couleur = enemy.couleur
+```
+
+Dans la scène `Combat`, ajouter un nœud `ColorRect` que l'on renomme `Background`. Ensuite, ajouter des ancres rectangulaires afin que le fond prenne toute la place disponible dans la scène.
+
+![alt text](combat1.png)
+![alt text](combat2.png)
+![alt text](combat3.png)
+
+Ensuite, dans le script `combat.gd`, ajouter les variables suivantes :
+
+```gdscript
+var ver_ou: String
+var couleur: Color
+
+func init_combat():
+    $backdround.color = couleur
+```
+
+Remplacer la fonction `_on_attack_pressed()` par celle-ci :
+
+```gdscript
+func _on_attack_pressed():
+    hp_enemy -= Global.player_attack
+    $affichage/enemmie/hpbar.value = hp_enemy
+    $action/Attack.disabled = true
+    $action/Defend.disabled = true
+    $action/Run.disabled = true
+    await get_tree().create_timer(2).timeout
+
+    if hp_enemy <= 0:
+        sprite_enemy.play('death')
+        await sprite_enemy.animation_finished
+        if ver_ou == "m":
+            Global.ver_monde.emit()
+        elif ver_ou == "p":
+            Global.ver_plage.emit()
+    else:
+        enemy_turn = true
+```
+
+**Explication :**
+
+Nous avons modifié la façon dont la mort de l'ennemi est gérée.
+
+Lorsque l'ennemi meurt, au lieu d'utiliser un simple `await get_tree().create_timer(1.5).timeout`, dont la durée peut ne pas correspondre à celle de l'animation, nous jouons directement l'animation de mort (`death`) et attendons qu'elle soit terminée avant de continuer.
+
+Ensuite, grâce à une simple condition, nous pouvons déterminer à quel endroit le joueur doit réapparaître dans le monde.
+
+De plus, nous devons corriger la méthode `vers_la_plage()` afin de supprimer l'ennemi vaincu et de faire réapparaître le joueur au bon endroit.
+
+Remplacer la méthode par celle-ci :
+
+```gdscript
+func vers_la_plage():
+    var new_monde = plage.instantiate()
+    var enemy = new_monde.get_node(cur_enemy)
+    if enemy:
+        enemy.queue_free()
+    var player = new_monde.get_node("player")
+    player.position = cur_position
+    var current = get_tree().current_scene
+    get_tree().root.add_child.call_deferred(new_monde)
+    get_tree().set_deferred("current_scene", new_monde)
+    current.call_deferred("queue_free")
+    Global.update_hp.emit()
+```
+### Création du point de soin
+
+#### Map à créer
+En utilisant ce que vous avez appris, créez cette nouvelle zone avec (`TileMapLayer`) avec les `Area2D` et le joueur.
+
+Résultat attendu :
+![alt text](heal3.png)
+
+> [!Tip]- Détail du résultat (capture)
+> Voici le TileMap attendu.
+> ![alt text](heal1.png)
+>
+> Pour créer le pattern, cliquez sur le dé et choisissez les tiles que vous souhaitez utiliser, puis placez-les aux endroits désirés.
+> ![alt text](heal2.png)
+>
+> La structure attendue :
+> ![alt text](heal4.png)
+> 
+#### Le code à compléter
+
+heal place.gd
+```gdscript
+extends Node2D
+
+func _ready() -> void:
+    # Limites de la caméra
+	$player/Camera2D.limit_right = 441
+	$player/Camera2D.limit_left = 120
+	$player/Camera2D.limit_top = 104
+	$player/Camera2D.limit_bottom = 354
 
 
-copier tout les element du premier ennemie et le mettre dans le nouveau ennemy
+func _on_exit_monde_body_entered(body: Node2D) -> void:
+    # TODO : faire en sorte que le joueur puisse revenir dans le monde
 
-connecter les area2d au signaux deja existant
+func _on_soin_body_entered(body: Node2D) -> void:
+    # TODO : faire en sorte que le joueur puisse se soigner
+```
 
-#### Etape 2: Configurer les sprites
-cliquer sur sprite puis spriteframe 
+monde.gd ajouter
+```gdscript
+func _on_exit_heal_place_body_entered(body: Node2D) -> void:
+	# TODO: Emettre un signal
+```
 
-supprimer les animation de base et créer les animation suivate en cliquant sur la petite fiche avec le plus 
+global.gd ajouter
+```gdscript
+func vers_le_heal():
+    #TODO: importer la nouvelle scene
 
-cliquer sur le bouton en forme de grille pour importer votre spritesheet dans votre sprite frame localiser ennemy_sprite
+    #TODO: créer un nouveau signal
 
-découper le spritesheet dans les bonne mesure et importer chaque frame slon les animation idle, moving, death
+    func _ready():
+        #TODO: connecter le signal a la nouvelle méthode
 
->[!caution]
-> enlever le loop de l'animation death
+    func vers_le_heal():
+        #TODO: configurer le changement de scene
+```
 
-resultat attendue
-
-#### Set changement de scene
-
-#### set couleur ver_ou
-
-### Creation point de soin
-
-#### Map a créer
-
-#### Le code todo
+> [!Tip]- Solution
+> heal place.gd
+> ```gdscript
+> extends Node2D
+>
+> func _ready() -> void:
+>	$player/Camera2D.limit_right = 441
+>	$player/Camera2D.limit_left = 120
+>	$player/Camera2D.limit_top = 104
+>	$player/Camera2D.limit_bottom = 354
+>
+>func _on_exit_monde_body_entered(body: Node2D) -> void:
+>	Global.cur_position.x = 304
+>	Global.cur_position.y = 334
+>	Global.ver_monde.emit()
+>
+>func _on_soin_body_entered(body: Node2D) -> void:
+>	Global.player_hp = 100
+>	Global.update_hp.emit()
+>```
+>
+>monde.gd
+>```gdscript
+>func _on_exit_heal_place_body_entered(body: Node2D) -> void:
+>	Global.ver_heal.emit()
+>```
+> 
+>global.gd
+>```gdscript
+>var heal_place = load("res://Monde/heal_place.tscn")
+>
+>signal ver_heal
+>
+>func _ready():
+>   Global.ver_heal.connect(vers_le_heal)
+>
+>func vers_le_heal():
+>   var new_monde = heal_place.instantiate()
+>   var current = get_tree().current_scene
+>   get_tree().root.add_child.call_deferred(new_monde)
+>   get_tree().set_deferred("current_scene", new_monde)
+>   current.call_deferred("queue_free")
+>   Global.update_hp.emit()
+>```
 
 ### Bonus generation procédural
 
