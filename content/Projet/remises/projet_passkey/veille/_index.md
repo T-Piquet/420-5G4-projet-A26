@@ -22,18 +22,18 @@ Selon le service et l’appareil, une passkey peut être synchronisée entre plu
 
 ## Analyse de la réponse fournie par l'IA
 
-La réponse fournie peut fonctionner comme une introduction aux clés d’accès pour une personne n'ayant aucune expérience avec la technologie. Les deux sources fournies, [fidoalliance.org](https://fidoalliance.org/) et [passkeycentral.org](https://www.passkeycentral.org/), sont légitimes, car Fido Alliance est l’organisation qui crée les standards pour les passkeys et passkeycentral est la section de leur site Web qui explique les bases des clés d’accès.
+La réponse fournie peut fonctionner comme une introduction aux clés d’accès pour une personne n'ayant aucune expérience avec la technologie. Les deux sources fournies, [fidoalliance.org](https://fidoalliance.org/) et [passkeycentral.org](https://www.passkeycentral.org/), sont légitimes, car FIDO Alliance est l’organisation qui crée les standards pour les passkeys et passkeycentral est la section de leur site Web qui explique les bases des clés d’accès.
 
 Pour un sujet dont il y une référence principale comme l’organisation responsable des standards, l’IA fonctionne bien, car elle reprend les informations d’un seul site Web, donc il y a peu de conflits d’information parce qu'il n’y pas a plusieurs sources dont certaines expliquent de manières différentes ou il y a des erreurs. GPT-6 Luna résume donc bien les bases d’une clé d’accès.
 
-Par contre, il aurait été facile de simplement aller directement au site de Fido Alliance et simplement lire sur les clés d’accès là-bas. L'IA est une étape supplémentaire qui aurait pu halluciner des informations pour ce sujet. Dans ce cas-ci, le résumé est fidèle aux sources fournies.
+Par contre, il aurait été facile de simplement aller directement au site de Fido Alliance et lire sur les clés d’accès là-bas. L'IA est une étape supplémentaire qui aurait pu halluciner des informations pour ce sujet. Dans ce cas-ci, le résumé est fidèle aux sources fournies.
 
 ## Sources pour une veille technologique des passkeys
 
 * https://fidoalliance.org/
     * Association ouverte qui crée les spécifications afin de maintenir la sécurité des clés d’accès et la certification de l’implémentation de la technologie. Des grandes compagnies comme Microsoft, Amazon, Google et Cisco sont présentes pour maintenir les standards.
 * https://groups.google.com/a/fidoalliance.org/g/fido-dev
-    * Groupe de réseau social présenté par Fido Alliance pour le développement et l’implémentation de clé d’accès.
+    * Groupe de réseau social présenté par FIDO Alliance pour le développement et l’implémentation de clé d’accès.
 * https://passkeys.dev/
     * Site qui se concentre sur l’aspect de développement des passkey en présentant des ressources pour programmer une authentification avec une passkey.
 * https://fosstodon.org/@passkeysdev
