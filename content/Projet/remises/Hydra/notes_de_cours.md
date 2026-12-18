@@ -63,15 +63,17 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 
 ## Pipelines de synthèse d'Hydra
 
-* Textures : Oscillator, Noise, Voronoi
-* Geometry : Shapes, Kaleid, Scaling et Feedback
-* Modulation : Modulate (Luma, Feedback, x et y), ModulateHue, ModulateScale (Basics, Application for Repetition), ModulatePixelate
-* Colors : Gradient, Oscillator, Color Operation (hue, colorama, luma), Color Remapping (Mapping intensity to palette, Using coolors)
-* Layers 
-* Arithmetic : Normalization, Blending
-* Motions : Low Frquency Oscillator
-* Feedback : Layering, Scaling
-* Custom GLSL : setFunction, Scale et Rotate, Chroma Key, Ray Marching
+Les pipelines enchaînent des sources, des transformations et des boucles de rétroaction selon ces axes :
+
+* **Textures** : Oscillator, Noise, Voronoi
+* **Geometry** : Shapes, Kaleid, Scaling et Feedback
+* **Modulation** : Modulate (Luma, Feedback, x et y), ModulateHue, ModulateScale (Basics, Application for Repetition), ModulatePixelate
+* **Colors** : Gradient, Oscillator, Color Operation (hue, colorama, luma), Color Remapping (Mapping intensity to palette, Using coolors)
+* **Layers** 
+* **Arithmetic** : Normalization, Blending
+* **Motions** : Low Frquency Oscillator
+* **Feedback** : Layering, Scaling
+* **Custom GLSL** : setFunction, Scale et Rotate, Chroma Key, Ray Marching
 
 ## Sources
 
