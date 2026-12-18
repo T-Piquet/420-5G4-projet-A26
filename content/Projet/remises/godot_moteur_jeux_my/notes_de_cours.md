@@ -194,6 +194,8 @@ Voici un aperçu du moteur de jeu Godot après avoir l'installer sur notre ordin
 </br>
 
 ## Godot utilise des noeuds
+Noeuds
+Niveaux
 
 
 </br>

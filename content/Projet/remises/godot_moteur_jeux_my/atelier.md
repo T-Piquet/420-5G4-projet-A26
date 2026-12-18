@@ -72,7 +72,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 3. Cliquez sur Download (Télécharger).
 
-4. Repérez votre système d'exploitation et cliquez sur  « .NET » afin de pouvoir coder avec C#.
+4. Repérez votre système d'exploitation et cliquez sur *.NET* afin de pouvoir coder avec C#.
 
 5. Extraire le fichier zip.
 
@@ -100,15 +100,15 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 ![Photo](/420-5G4/images/CreerProjet/ouvrir_fichier_telecharger_godot.png)
 
-2. Cliquez sur « +Créer un nouveau projet ».
+2. Cliquez sur *+Créer un nouveau projet*.
 
 ![Photo](/420-5G4/images/CreerProjet/godot_ouvert.png)
 
-3. Écrivez le nom du projet « atelier_debut_godot ».
+3. Écrivez le nom du projet *atelier_debut_godot*.
 
 ![Photo](/420-5G4/images/CreerProjet/creer_nom_projet.png)
 
-4. Cliquez sur  « Créer ».
+4. Cliquez sur  *Créer*.
 
 5. L'éditeur Godot s'ouvre immédiatement.
 
@@ -118,33 +118,65 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 </br>
 
 ## 4. Créer la scène de notre jeu
-1. Téléchargez le paquet de CHimmyChim https://drive.google.com/drive/folders/1hYfdNzHXwcJ1vfRx159eGt5tt3RrVlKs. 
+1. Téléchargez le paquet de [Brackeys](https://brackeysgames.itch.io/brackeys-platformer-bundle). 
 
-    Nous allons utiliser son paquet pour créer la scène de notre jeu.
+    Nous allons utiliser son paquet pour créer notre jeu. Il est très complémentaire puisqu'il inclut sons, musique, dessins de personnages, et des tuiles pour créer notre paysage du jeu.
 
-![Photo](/420-5G4/images/CreerScenes/telecharger_paquet.png)
+![Photo](/420-5G4/images/CreerScenes/telecharger_paquet_scene.png)
 
-2. À gauche de l'éditeur, dans l'onglet « Scène », double-cliquez sur Scéne 2D.
 
-3. Cliquez sur l'onglet en-haut « Scène », et « Enregistrer la scène » (Raccourci clavier : Ctrl + S).
+2. Pour bien séparer nos fichiers, créer 3 dossiers en-dessous de *res://* dans la section *Système de fichiers* nommés assets, scenes et scripts. Cette section se retrouve tous les fichiers qu'on va créer et utiliser tout au long de notre jeu.
+![Photo](/420-5G4/images/CreerScenes/creer_trois_dossiers.png)
 
-4. Le nom du fichier par défaut est « node_2d.tscn », cliquez sur « Enregistrer ».
 
-5. À gauche et en-bas de l'éditeur, sélectionnez « icon.svg » et glissez l'image à l'intérieur et au milieu de l'écran.
+3. Allez au dossier où le paquet de Brackeys a été téléchargé, sélectionnez tous les sous-dossiers du paquet (fonts, music, sounds et sprites) et glissez-les dans le dossier *assets* dans la section *Système de fichiers*.
+
+
+![Photo](/420-5G4/images/CreerScenes/glisser_paquet_dans_assets.png)
+
+
+4. À gauche de l'éditeur, dans l'onglet *Scène*, double-cliquez sur Scéne 2D.
+
+![Photo](/420-5G4/images/CreerScenes/double_cliquer_scene2D.png)
+
+
+5. Double-cliquez sur *Node2D* dans la section *Scène* pour changer de nom à *Jeu*. Ce noeud principal est notre racine du jeu.
+
+
+6. Cliquez sur l'onglet *Scène* en-haut de l'écran, et sur *Enregistrer la scène* </br> (Raccourci clavier : Ctrl + S).
+
+
+7. Sauvegarder le fichier dans le dossier *scenes* et cliquez sur *Enregistrer*. Dans la section *Système de fichiers*, le fichier apparaît sous *scenes*.
+
+![Photo](/420-5G4/images/CreerScenes/scene_jeu_sous_scenes.png)
+
+
+
+
+
+
+---------------------------------------------------------------------------
+5. À gauche et en-bas de l'éditeur, sélectionnez *icon.svg* et glissez l'image à l'intérieur et au milieu de l'écran.
+
 
 6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+
 ![Photo](/420-5G4/images/CreerScenes/icone_play.png)
 
-7. Une petite fenêtre apparaît. Cliquez sur « Choisir l'actuelle ».
 
-8. Glissez le dossier du paquet téléchargé dans le Système de fichiers.
+7. Une petite fenêtre apparaît. Cliquez sur *Choisir l'actuelle*.
 
-9. En-haut de l'éditeur, sous l'onglet « Projet », cliquez « Paramètres du projet ».
+
+9. En-haut de l'éditeur, sous l'onglet *Projet*, cliquez *Paramètres du projet*.
+
 ![Photo](/420-5G4/images/CreerScenes/chemin_parametres_projet.png)
 
-10. Sous l'onglet « Général », trouvez « Affichage », cliquez sur « Fenêtre ».
 
-11. En-haut à droite de l'écran, cliquez sur « Paramètres avancées ».
+10. Sous l'onglet *Général*, trouvez *Affichage*, cliquez sur *Fenêtre*.
+
+
+11. En-haut à droite de l'écran, cliquez sur *Paramètres avancées*.
+
 
 12. Changez ces paramètres : </br>
     Largeur de la fenêtre d'affichage : 384 </br>
@@ -155,6 +187,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
     Cliquez sur fermer.
 
+
 13. Supprimer l'image.
 
 
@@ -162,34 +195,115 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 </br>
 
 ## 5. Créer notre personnage
-1. Pour commencer, on va créer notre premier noeud. Cliquez droit sur Node2D. Ajoutez un noeud enfant.
+1. Pour créer notre personnage, on va créer une nouvelle scène. Cliquez sur *+* à côté de l'onglet *jeu*.
 
-![Photo](/420-5G4/images/CreerPersonnage/add_child_node.png)
+![Photo](/420-5G4/images/CreerPersonnage/ajouter_scene.png)
 
-2. Cherchez dans la barre de recherche « CharacterBody2D ».
+
+2. Cliquez + dans la section Scène pour ajouter notre noeud principale et pour créer notre personnage. 
+</br> (Raccourci : Ctrl + A)
+
+
+3. Cherchez dans la barre de recherche *CharacterBody2D*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/search_character_body.png)
 
-3. Cliquez sur « Créer ».
 
-4. Cliquez droit sur CharacterBody2D, et ajoutez un autre noeud enfant.
+4. Cliquez sur *Créer*.
 
-5. Cherchez dans la barre de recherche « Sprite2D »
+
+5. Cliquez droit sur *CharacterBody2D*, et ajoutez un noeud enfant afin de l'afficher dans notre scène.
+
+![Photo](/420-5G4/images/CreerPersonnage/ajouter_noeud_enfant.png)
+
+
+5. Cherchez dans la barre de recherche *Sprite2D*
+
+![Photo](/420-5G4/images/CreerPersonnage/ajout_noeud_enfant_animated_sprite2D.png)
+
 
 6. Voici ce que vous devriez avoir :
+![Photo](/420-5G4/images/CreerPersonnage/resultats_ajout_animated_sprite2D.png) 
 
-![Photo](/420-5G4/images/CreerPersonnage/resultats_add_nodes.png)
 
-7. Dans le système de fichiers, dans le dossier téléchargé, cherchez « PlayerType3.png » et glissez dans l'entrecroisé des lignes dans l'interface affichée.
+7. Dans la scène, sélectionnez *AnimatedSprite2D* et ses propriétés vont s'afficher dans la section droite de l'écran sous l'onglet *Inspecteur*.
 
-![Photo](/420-5G4/images/CreerPersonnage/add_playertype3.png)
+8. On va ajouter des animations à notre personnage. Das la section des propriétés, cherchez la propriété *Sprite Frames*. Cliquez sur la petite flèche, un menu apparaît et sélectionnez sous *Nouveau SpriteFrames*.
 
-8. 
+![Photo](/420-5G4/images/CreerPersonnage/proprietes_ajout_spriteframes.png)
 
-9. 
 
-10. 
+9. En-bas de l'écran, une section nommée *Animations / Trames d'animation* apparaît. Cliquez sur l'icône carré avec des trous à côté de l'icône dossier pour ajouter des images à partir d'une feuille de sprite. 
 
+![Photo](/420-5G4/images/CreerPersonnage/cliquer_icone_feuille_sprite.png)
+
+
+10. Une fenêtre apparaît. Ouvrez le dossier *assets* pour ouvrir le sous-dossier *sprites*. Sélectionnez la feuille de sprite *knight.png*. Cliquez *Ouvrir*.
+
+11. La fenêtre des trames apparaît pour afficher la feuille de sprite, qui permet de mettre toutes les images composant les animations d'un personnage dans une seule image. Cela évite d'avoir plusieurs différents fichiers pour un personnage.
+
+![Photo](/420-5G4/images/CreerPersonnage/fenetre_trame_knight.png)
+
+
+12. Avant d'utiliser les trames de la feuille sprite de ce personnage *knight*, on va séparer les dessins dans leur propre case. À droite de la fenêtre, changez ces propriétés :
+
+    Horizontal : 8 
+    </br>
+    Vertical : 8
+
+
+13. On va créer notre première animation de notre personnage. Sur la première ligne horizontale (idle), sélectionnez les quatre premières cases à partir de la gauche. Les chiffres affichés est l'ordre de l'animation. Ensuite, cliquez sur *Ajouter 4 Trame(s)*.
+
+![Photo](/420-5G4/images/CreerPersonnage/ajouter_trames_idle.png)
+
+
+14. L'image du personnage est affichée dans la scène. Utilisez la roue de défilement de votre souris pour défiler afin d'agrandir l'image. 
+
+15. L'image est floue, car par défaut, Godot essait de les rendre plus claires, mais pour les images pixelisées, cela ne fonctionne pas. On va désactiver ce paramètre par défaut. 
+
+    Ouvrez l'onglet de l'écran *Projet*, cliquez sur *Paramètres du projet...*, cherchez sous la section *Rendu* et cliquez sur *Textures*.
+
+
+16. Dans la catégorie *Textures de canvas*, changez la propriété de *Linear* à *Nearest*. L'image sera plus claire. Cliquez sur *Fermer*.
+
+![Photo](/420-5G4/images/CreerPersonnage/changer_texture.png)
+
+
+17. On va rendre l'animation plus vite. Dans la section en-bas de l'écran, changez le IPS à 10.0.
+
+18. Changez le nom de l'animation *default* à *idle* en double-cliquant dessus.
+
+19. Cliquez sur l'icône flèche pointé vers la droite entre l'icône bleue de bouclage et l'icône de poubelle. Il active l'animation dès le chargement du jeu.
+
+20. Sélectionnez l'image du chevalier et déplacez sur l'entrecroisé de la scène.
+
+![Photo](/420-5G4/images/CreerPersonnage/changements_idle_knight.png)
+
+
+21. Pour que le personnage puisse interagir avec l'univers du jeu, on va l'ajouter une collision. Clique-droit sur la souris sur *CharacterBody2D* et cliquez sur *+ Ajouter un noeud enfant*.
+
+22. Cherchez dans la barre de recherche *CollisionShape2D* pour la sélectionner.
+
+23. Cliquez sur *Créer*.
+
+24. Dans la section *Scène*, sélectionnez *CollisionShape2D* pour afficher les propriétés dans l'*Inspecteur* à droite de l'écran.
+
+25. Cliquez la petite flèche à la propriété *Shape* pour afficher son menu. Sélectionnez *CircleShape2D*.
+
+26. Un cercle apparaît sur le personnage. On va le réduire de taille pour l'ajuster à la taille de notre personnage en appuyant avec notre souris sur le point rouge à l'extrémité du cercle.
+
+![Photo](/420-5G4/images/CreerPersonnage/ajuster_collision_knight.png)
+
+
+27. Changer le nom *CharacterBody2D* à *Player* en double-cliquant dessus.
+
+    L'autre alternative est de faire un clique-droit sur votre souris sur *CharacterBody2D*, et sélectionnez *Renommer*.
+
+28. Sauvegarder la scène avec le raccourci Ctrl + S.
+
+29. Cliquez sur *Enregistrer*.
+
+[RENDU VIDÉO À 13:20]
 
 </br>
 </br>
@@ -218,7 +332,7 @@ Voici le repo GitHub où se trouve la solution à l'atetlier : [INSÉRER LIEN]
 
 
 ##### Références
-ChimmyChim. (2026, 17 février). How to start making games with Godot 4 !  [Vidéo]. YouTube. https://www.youtube.com/watch?v=k340oCBXW-0
+Brackeys. (2024, 28 avril). How to make a Video Game - Godot Beginner Tutorial [Vidéo]. YouTube. https://www.youtube.com/watch?v=LOhfqjmasi0
 
 Configuration requise. (s. d.). Godot Engine Documentation. https://docs.godotengine.org/fr/4.x/about/system_requirements.html#exported-godot-project
 
