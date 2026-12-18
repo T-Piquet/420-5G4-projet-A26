@@ -164,63 +164,74 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/DessinerPaysage/chercher_tilemaplayer.png)
 
 
-3. Sélectionnez *TileMapLayer* pour afficher ses propriétés dans la section droite de l'écran dans l'onglet *Inspecteur*.
+3. Sélectionnez *TileMapLayer* (français : Couche de tuiles) pour afficher ses propriétés dans la section droite de l'écran dans l'onglet *Inspecteur*.
 
 4. Cliquez sur la petite flèche pour afficher le menu de la propriété *Tile Set*. Choississez *TileSet* sous *Nouveau*.
 
 ![Photo](/420-5G4/images/DessinerPaysage/tilemaplayer_petite_fleche.png)
 
 
-5. 
+5. Sur la même propriété *Tile Set*, cliquez sur la valeur choisie *TileSet* (français : Ensemble de tuiles) pour apparaître des propriétés cachées. Assurez-vous que les valeurs de *Tile Size* (français : "Taille des tuiles) x et y soient à 16 px.
 
-6. 
-
-7. 
-
-8. 
-
-9. 
-
-10. 
+![Photo](/420-5G4/images/DessinerPaysage/tileset_tilesize.png)
 
 
----------------------------------------------------------------------------
-5. À gauche et en-bas de l'éditeur, sélectionnez *icon.svg* et glissez l'image à l'intérieur et au milieu de l'écran.
+6. Allez dans le panneau inférieur de l'écran, cliquez sur *TileSet* pour l'ouvrir.
+
+7. Pour peinturer notre paysage du jeu, on va insérer des ensembles de tuiles qui se retrouvent déjà dans notre dossier *assets/sprites*. Glissez le fichier *world_tileset.png* dans l'espace foncé sous l'onglet *Sources des tuiles*.
+
+![Photo](/420-5G4/images/DessinerPaysage/inserer_world_tileset.png)
 
 
-6. On va démarrer le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+8. Cliquez *Oui* pour créer automatiquement des tuiles dans l'atlas.
+
+![Photo](/420-5G4/images/DessinerPaysage/cliquer_oui_changer_texture.png)
+
+
+9. Voici ce que votre panneau inférieur devrait ressembler : 
+
+![Photo](/420-5G4/images/DessinerPaysage/resultats_bottom_panel.png)
+
+
+10. Cliquez sur l'onglet *TileMap* en-bas du panneau inférieur. La zone d'affichage va apparaître des grilles rouges où qu'on va mettre les tuiles pour peinturer notre paysage du jeu.
+
+>[!tip]- Tip
+> Dans l'ensemble des tuiles (TileSet), vous allez voir des tuiles grisées. Ce sont des tuiles non utilisées comme des espaces blanches. Les éléments utilisés ont un fond gris.
+> 
+> Si vous devez utiliser un élément qui n'a pas un fond gris, cliquez sur l'icône Efface à côté des trois petits points. Désélectionner les cases du dessin en fond gris que vous avez besoin.
+> 
+> Ensuite, cliquez sur votre clavier Shift et glissez votre souris sur les tuiles pour en composer une.
+
+
+11. Cliquez sur l'icône de crayon pour commencer à peinturer.
+
+![Photo](/420-5G4/images/DessinerPaysage/cliquer_icone_crayon_peinturer.png)
+
+
+12. Sélectionnez des tuiles et glissez-les dans la zone d'affichage pour dessiner le paysage du jeu. Vous pouvez suivre mon dessin ci-dessous ou créer votre propre univers de jeu avec vos propres obstacles.
+
+    Appuyez sur Shift pour sélectionner plusieurs tuiles à la fois dans l'ensemble des tuiles (*TileSet*).
+
+    Cliquez sur l'icône souris pour sélectionner et glissez plusieurs tuiles dans la zone d'affichage (*Viewport*).
+
+![Photo](/420-5G4/images/DessinerPaysage/zone_affichage_jeu.png)
+
+</br>
+
+
+## Étape 6 - Aperçu de notre jeu
+
+1. On va démarrer le jeu pour avoir un aperçu de notre paysage. Cliquez en-haut de l'éditeur l'icône Play.
 
 ![Photo](/420-5G4/images/CreerScenes/icone_play.png)
 
+2. Une petite fenêtre apparaît. Cliquez sur *Choisir l'actuelle*.
 
-7. Une petite fenêtre apparaît. Cliquez sur *Choisir l'actuelle*.
-
-
-9. En-haut de l'éditeur, sous l'onglet *Projet*, cliquez *Paramètres du projet*.
-
-![Photo](/420-5G4/images/CreerScenes/chemin_parametres_projet.png)
-
-
-10. Sous l'onglet *Général*, trouvez *Affichage*, cliquez sur *Fenêtre*.
-
-
-11. En-haut à droite de l'écran, cliquez sur *Paramètres avancées*.
-
-
-12. Changez ces paramètres : </br>
-    Largeur de la fenêtre d'affichage : 384 </br>
-    Hauteur de la fenêtre d'affichage : 216 </br>
-    Redéfinir la largeur de la fenêtre : 1280 </br>
-    Redéfinir la hauteur de la fenêtre : 720 </br>
-    Étirement -> Mode : canvas_items </br>
-
-    Cliquez sur fermer.
-
-
-13. Supprimer l'image.
+3. On remarque que le paysage est coupé. On va le règler après avoir créer notre personnage.
 
 
 </br>
+
 
 ## Étape 7 - Créer notre personnage
 1. Pour créer notre personnage, on va créer une nouvelle scène. Cliquez sur *+* à côté de l'onglet *jeu*.
@@ -338,12 +349,49 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 9. Cliquez sur *Enregistrer*.
 
-[RENDU VIDÉO À 13:20]
 
 </br>
 
-## 10. Ajouter notre personnage dans la scène du jeu
-1. 
+## Étape 10 - Ajouter notre personnage dans la scène du jeu
+1. Retourner à notre scène du jeu en cliquant sur l'onglet *jeu*.
+
+2. Dans le système de fichiers, ouvrez le sous-dossier *scenes*. 
+
+3. Sélectionnez *player.tscn* et glissez-le dans votre paysage du jeu.
+
+![Photo](/420-5G4/images/AjouterPersoSceneJeu/glisser_personnage_scene_jeu.png)
+
+4. On va démarrer le jeu pour avoir un aperçu de notre personnage dans le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+    
+5. Le personnage reste dans les airs. C'est normal, car nous n'avons pas codé les règles d'action sur la gravité. On le fera dans les prochaines étapes.
+    
+</br>
+
+
+## Étape 11 - Point de vue du personnage
+1. On va changer pour que la fenêtre reste centré sur le personnage.
+
+2. Dans la section *Scène* sur la racine *Jeu*, clique-droit dessus et sélectionnez *+ Ajouter un noeud enfant...*.
+
+3. Cherchez *Camera2D*. 
+
+4. Cliquez *Créer* ou double-cliquez pour la sélectionner.
+
+5. Dans la zone d'affichage, on voit un gros encadré rose. Si vous démarrez le jeu, on peut voir la scène entière de notre jeu.
+
+![Photo](/420-5G4/images/AjouterPersoSceneJeu/encadre_rose_scene_jeu.png)
+
+
+6. On va agrandir la vue au point de notre personnage. Lorsque le joueur joue, il pourra voir les actions de son personnage plus facilement.
+
+7. Dans la section *scene*, cliquez sur *Camera2D* pour afficher ses propriétés à droite de l'écran. Changez les valeurs x et y de la propriété *Zoom* à 4.  
+
+8. Déplacez l'encadré rose avec le point au milieu sur le personnage. La vue suivra automatiquement le personnage lorsqu'on va jouer.
+
+9. Démarrer le jeu. Vous verrez qu'on voit mieux le personnage.
+
+
+</br>
 
 
 </br>
