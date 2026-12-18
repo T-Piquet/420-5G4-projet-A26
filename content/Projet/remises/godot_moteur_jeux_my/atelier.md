@@ -3,8 +3,10 @@ title = "Atelier"
 weight = 3
 +++
 
-## Objectif
-Dans cet atelier, vous allez télécharger Godot 4.5.1 avec C# et installer SDK .NET. Ensuite, on va l'explorer en créant la base d'un jeu 2D simple. 
+## Objectifs
+Dans cet atelier, vous allez télécharger Godot 4.5.1 avec C# et installer SDK .NET. 
+
+Ensuite, on va explorer Godot et apprendre les concepts de base (noeuds, scripts, scènes) en créant la base d'un jeu 2D simple. 
 
 </br>
 
@@ -62,7 +64,7 @@ Avant de télécharger Godot, assurez-vous que votre ordinateur ou votre portabl
 </br>
 
 ## Étape 1 - Télécharger Godot
-Parmi les deux types de téléchargement Standard et .NET, nous allons télécharger le moteur de jeu Godot .NET (C#), version 4.5.1. La version standard inclut seulement le language de programmation de Godot, GDScript. Dans cet atelier, on va apprendre à utiliser C# avec GDScript.
+Parmi les deux types de téléchargement Standard et .NET, nous allons télécharger le moteur de jeu Godot .NET (C#), version 4.5.1. La version standard inclut seulement le langage de programmation de Godot, GDScript. Dans cet atelier, on va apprendre à utiliser C# avec GDScript.
 
 Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'installation et de configuration à faire.
 
@@ -122,7 +124,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/CreerScenes/telecharger_paquet_scene.png)
 
 
-2. Pour bien séparer nos fichiers, créer 3 dossiers en-dessous de *res://* dans la section *Système de fichiers* nommés assets, scenes et scripts. Cette section se retrouve tous les fichiers qu'on va créer et utiliser tout au long de notre jeu.
+2. Pour bien séparer nos fichiers, créer 3 dossiers en dessous de *res://* dans la section *Système de fichiers* nommés assets, scenes et scripts. Cette section se retrouve tous les fichiers qu'on va créer et utiliser tout au long de notre jeu.
 ![Photo](/420-5G4/images/CreerScenes/creer_trois_dossiers.png)
 
 
@@ -132,7 +134,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/CreerScenes/glisser_paquet_dans_assets.png)
 
 
-4. À gauche de l'éditeur, dans l'onglet *Scène*, double-cliquez sur Scéne 2D.
+4. À gauche de l'éditeur, dans l'onglet *Scène*, double-cliquez sur *Scène 2D*.
 
 ![Photo](/420-5G4/images/CreerScenes/double_cliquer_scene2D.png)
 
@@ -140,7 +142,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 5. Double-cliquez sur *Node2D* dans la section *Scène* pour changer de nom à *Jeu*. Ce noeud principal est notre racine du jeu.
 
 
-6. En-haut de l'écran, cliquez sur l'onglet *Scène* et sur *Enregistrer la scène* 
+6. En haut de l'écran, cliquez sur l'onglet *Scène* et sur *Enregistrer la scène* 
 </br> (Raccourci clavier : Ctrl + S).
 
 
@@ -166,7 +168,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 3. Sélectionnez *TileMapLayer* (français : Couche de tuiles) pour afficher ses propriétés dans la section droite de l'écran dans l'onglet *Inspecteur*.
 
-4. Cliquez sur la petite flèche pour afficher le menu de la propriété *Tile Set*. Choississez *TileSet* sous *Nouveau*.
+4. Cliquez sur la petite flèche pour afficher le menu de la propriété *Tile Set*. Choisissez *TileSet* sous *Nouveau*.
 
 ![Photo](/420-5G4/images/DessinerPaysage/tilemaplayer_petite_fleche.png)
 
@@ -193,10 +195,10 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/DessinerPaysage/resultats_bottom_panel.png)
 
 
-10. Cliquez sur l'onglet *TileMap* en-bas du panneau inférieur. La zone d'affichage va apparaître des grilles rouges où qu'on va mettre les tuiles pour peinturer notre paysage du jeu.
+10. Cliquez sur l'onglet *TileMap* en bas du panneau inférieur. La zone d'affichage va apparaître des grilles rouges où qu'on va mettre les tuiles pour peinturer notre paysage du jeu.
 
 >[!tip]- Tip
-> Dans l'ensemble des tuiles (TileSet), vous allez voir des tuiles grisées. Ce sont des tuiles non utilisées comme des espaces blanches. Les éléments utilisés ont un fond gris.
+> Dans l'ensemble des tuiles (TileSet), vous allez voir des tuiles grisées. Ce sont des tuiles non utilisées comme des espaces blancs. Les éléments utilisés ont un fond gris.
 > 
 > Si vous devez utiliser un élément qui n'a pas un fond gris, cliquez sur l'icône Efface à côté des trois petits points. Désélectionner les cases du dessin en fond gris que vous avez besoin.
 > 
@@ -221,13 +223,13 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 ## Étape 6 - Aperçu de notre jeu
 
-1. On va démarrer le jeu pour avoir un aperçu de notre paysage. Cliquez en-haut de l'éditeur l'icône Play.
+1. On va démarrer le jeu pour avoir un aperçu de notre paysage. Cliquez en haut de l'éditeur l'icône Play.
 
 ![Photo](/420-5G4/images/CreerScenes/icone_play.png)
 
 2. Une petite fenêtre apparaît. Cliquez sur *Choisir l'actuelle*.
 
-3. On remarque que le paysage est coupé. On va le règler après avoir créer notre personnage.
+3. On remarque que le paysage est coupé. On va le régler après avoir créé notre personnage.
 
 
 </br>
@@ -239,7 +241,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/CreerPersonnage/ajouter_scene.png)
 
 
-2. Cliquez + dans la section Scène pour ajouter notre noeud principale et pour créer notre personnage. 
+2. Cliquez + dans la section Scène pour ajouter notre noeud principal et pour créer notre personnage. 
 </br> (Raccourci : Ctrl + A)
 
 
@@ -276,7 +278,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/CreerPersonnage/proprietes_ajout_spriteframes.png)
 
 
-2. En-bas de l'écran, une section nommée *Animations / Trames d'animation* apparaît. Cliquez sur l'icône carré avec des trous à côté de l'icône dossier pour ajouter des images à partir d'une feuille de sprite. 
+2. En bas de l'écran, une section nommée *Animations / Trames d'animation* apparaît. Cliquez sur l'icône carrée avec des trous à côté de l'icône dossier pour ajouter des images à partir d'une feuille de sprite. 
 
 ![Photo](/420-5G4/images/CreerPersonnage/cliquer_icone_feuille_sprite.png)
 
@@ -295,7 +297,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
     Vertical : 8
 
 
-6. On va créer notre première animation de notre personnage. Sur la première ligne horizontale (idle), sélectionnez les quatre premières cases à partir de la gauche. Les chiffres affichés est l'ordre de l'animation. Ensuite, cliquez sur *Ajouter 4 Trame(s)*.
+6. On va créer notre première animation de notre personnage. Sur la première ligne horizontale (idle), sélectionnez les quatre premières cases à partir de la gauche. Les chiffres affichés sont l'ordre de l'animation. Ensuite, cliquez sur *Ajouter 4 Trame(s)*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/ajouter_trames_idle.png)
 
@@ -316,7 +318,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 11. Changez le nom de l'animation *default* à *idle* en double-cliquant dessus.
 
-12. Cliquez sur l'icône flèche pointé vers la droite entre l'icône bleue de bouclage et l'icône de poubelle. Il active l'animation dès le chargement du jeu.
+12. Cliquez sur l'icône flèche pointée vers la droite entre l'icône bleue de bouclage et l'icône de poubelle. Il active l'animation dès le chargement du jeu.
 
 13. Sélectionnez l'image du chevalier et déplacez sur l'entrecroisé de la scène.
 
@@ -343,7 +345,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 7. Changer le nom *CharacterBody2D* à *Player* en double-cliquant dessus.
 
-    L'autre alternative est de faire un clique-droit sur votre souris sur *CharacterBody2D*, et sélectionnez *Renommer*.
+    L'autre alternative est de faire une clique-droit sur votre souris sur *CharacterBody2D*, et sélectionnez *Renommer*.
 
 8. Sauvegarder la scène du personnage avec le raccourci Ctrl + S.
 
@@ -361,7 +363,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 ![Photo](/420-5G4/images/AjouterPersoSceneJeu/glisser_personnage_scene_jeu.png)
 
-4. On va démarrer le jeu pour avoir un aperçu de notre personnage dans le jeu. Cliquez en-haut de l'éditeur l'icône Play.
+4. On va démarrer le jeu pour avoir un aperçu de notre personnage dans le jeu. Cliquez en haut de l'éditeur l'icône Play.
     
 5. Le personnage reste dans les airs. C'est normal, car nous n'avons pas codé les règles d'action sur la gravité. On le fera dans les prochaines étapes.
     
@@ -369,7 +371,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 
 ## Étape 11 - Point de vue du personnage
-1. On va changer pour que la fenêtre reste centré sur le personnage.
+1. On va changer pour que la fenêtre reste centrée sur le personnage.
 
 2. Dans la section *Scène* sur la racine *jeu*, clique-droit dessus et sélectionnez *+ Ajouter un noeud enfant...*.
 
@@ -416,7 +418,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 6. Démarrer le jeu pour voir ce que le code fait avec l'icône ▶️ en-haut à droit de l'écran.
 
-7. On remarque que le personnage tombe dans le jeu. Même si le paysage est dessiné, nous n'avons pas encore introduit de collisions où le personnage peut se tenir debout dessus. C'est comme un humain qui essaie de toucher un fantôme. Le fantôme, qui représent la plateforme du jeu, n'est pas encore en forme solide selon les règles de la physique et de la gravité.
+7. On remarque que le personnage tombe dans le jeu. Même si le paysage est dessiné, nous n'avons pas encore introduit de collisions où le personnage peut se tenir debout dessus. C'est comme un humain qui essaie de toucher un fantôme. Le fantôme, qui représente la plateforme du jeu, n'est pas encore en forme solide selon les règles de la physique et de la gravité.
 
 
 </br>
@@ -428,7 +430,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 3. Dans la section *Scène*, sélectionnez *TileMapLayer* pour afficher ses propriétés à droite de l'écran.
 
-4. Cliquez sur la valeur *TileSet* dans la propriété *Tile Set*. En-dessous de *Tile Size*, cliquez sur la catégorie *Physics Layers* pour l'ouvrir.
+4. Cliquez sur la valeur *TileSet* dans la propriété *Tile Set*. En dessous de *Tile Size*, cliquez sur la catégorie *Physics Layers* pour l'ouvrir.
 
 5. Cliquez sur *+ Ajouter un élément*. Il n'y a pas de modifications à faire.
 
@@ -443,7 +445,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 9. Dans l'ensemble des tuiles (*TileSet*), sélectionnez les tuiles que vous ne voulez pas que le personnage passe à travers.
 
-    Pour désélectionner les tuiles choisis pour une forme physique solide, cliquez sur les trois petits points sous *Pointage :*. Cliquez sur *Vider*.
+    Pour désélectionner les tuiles choisies pour une forme physique solide, cliquez sur les trois petits points sous *Pointage :*. Cliquez sur *Vider*.
 
     Pour retourner à la sélection des formes physiques, cliquez les trois petits points sous *Pointage :*. Cliquez sur *Réinitialiser à la forme de tuile par défaut*.
 
@@ -463,7 +465,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 10. Certaines tuiles représentent des ponts en pierre. Il faut donc faire des collisions partielles pour éviter que le personnage se coince à ces emplacements.
 
-11. Choississez une tuile avec des pierres rondes, sélectionnez-la, allez dans la zone d'affichage et cliquez sur les quatres points pour ajuster la collision à l'image.
+11. Choisissez une tuile avec des pierres rondes, sélectionnez-la, allez dans la zone d'affichage et cliquez sur les quatre points pour ajuster la collision à l'image.
 
 ![Photo](/420-5G4/images/CollisionsUniversJeu/collision_partielle_forme_physique.png)
 
@@ -473,23 +475,19 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 13. Démarrer le jeu pour voir si le personnage ne traverse pas dans les blocs de murs. Le personnage peut se déplacer en cliquant à gauche et à droite sur le clavier. La barre d'espace permet de sauter.
 
 
-
-
 </br>
 
 ## 10. Solution
-Voici le repo GitHub où se trouve la solution à l'atetlier : [INSÉRER LIEN]
-
+Comparez avec la solution de l'atelier, voici le repo GitHub :
 </br>
-
-## BONUS - Si créer des tilemaps vous intéresse
-
-
+https://github.com/mayuSolar/atelier_debut_godot
 
 </br>
 
 
 
+
+</br>
 
 ##### Références
 Brackeys. (2024, 28 avril). How to make a Video Game - Godot Beginner Tutorial [Vidéo]. YouTube. https://www.youtube.com/watch?v=LOhfqjmasi0
