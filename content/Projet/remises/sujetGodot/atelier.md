@@ -213,9 +213,9 @@ func _on_body_entered(body):
 
 #### Section fantômes
 
-Créer un nœud simple pour les fantômes en dessous du nœud principal. Créer une nouvelle scène avec Area2D, puis ajoute deux Sprite2D comme enfant de Area2D pour le corps et les yeux du fantôme, CollisionShape2D pour la collision du fantôme et NavigationAgent2D pour la navigation. Instancier le nœud Area2D des fantômes dans le nœud simple des fantômes. Change la position du fantôme à une place conforme à Pacman.
+Créez un nœud simple pour les fantômes en dessous du nœud principal. Créer une nouvelle scène avec Area2D, puis ajoute deux Sprite2D comme enfant de Area2D pour le corps et les yeux du fantôme, CollisionShape2D pour la collision du fantôme et NavigationAgent2D pour la navigation. Instanciez le nœud Area2D des fantômes dans le nœud simple des fantômes. Le premier sprite est pour le corps, le deuxième est pour les yeux. Les deux se trouvent dans Assets/Ghost. Change la position du fantôme à une place conforme à Pacman.
 
-Créer un nœud simple pour les objectifs de mouvement en dessous du nœud principal. Ajoute un nœud simple en dessous du nœud des objectifs de mouvement pour les fantômes rouges. Ajoute un nœud simple pour les cibles dispersées comme enfant du nœud des fantômes rouges. Utilise le nœud Marker2D comme enfant du nœud des cibles dispersées. Il faut quatre de ces nœuds pour désigner où le fantôme rouge va se naviguer. Placez-les aux quatre coins de la partie supérieure gauche de la carte.
+Créez un nœud simple pour les objectifs de mouvement en dessous du nœud principal. Ajoute un nœud simple en dessous du nœud des objectifs de mouvement pour les fantômes rouges. Utilise le nœud Marker2D comme enfant du nœud des cibles dispersées. Il faut quatre nœuds pour désigner où le fantôme rouge va se naviguer. Placez-les aux quatre coins de la partie supérieure gauche de la carte.
 
 Créer un nouveau répertoire pour les ressources et ajouter une ressource du fantôme rouge et un script pour les objectifs de mouvement.
 
@@ -309,7 +309,7 @@ func _ready():
     self.modulate = (get_parent() as Ghost).color
 ```
 
-Ajoute un nœud AnimationPlayer à côté des deux Sprite2D pour le corps et les yeux du fantôme. Clic sur AnimationPlayer -> Dirige vers le bas de l'écran -> Clic sur Animation -> New -> Nomme l'animation <<Moving>>. Change le temps de l'animation à 0,5. Appuyez sur Add Track -> Property Track -> BodySprite (ou ce que vous avez nommé Sprite2D) -> texture. Utilise Insert Key à 0 et 0,25 secondes. Glisser une image dans les clés d'animation, change l'animation à cubique et active la boucle pour donner l'impression que le fantôme bouge.
+Ajoute un nœud AnimationPlayer à côté des deux Sprite2D pour le corps et les yeux du fantôme. Cliquez sur AnimationPlayer -> Dirige vers le bas de l'écran -> Clic sur Animation -> New -> Nomme l'animation <<Moving>>. Change le temps de l'animation à 0,5. Appuyez sur Add Track -> Property Track -> BodySprite (ou ce que vous avez nommé Sprite2D) -> texture. Utilise Insert Key à 0 et 0,25 secondes. Glisser une image dans les clés d'animation, change l'animation à cubique et active la boucle pour donner l'impression que le fantôme bouge.
 
 Modifie le script pour le corps du fantôme :
 ```gdscript
@@ -407,6 +407,7 @@ func on_direction_change(direction: String): #Nouveau
 ```
 
 Modifie le script du fantôme pour ajouter l'état de chasse du fantôme. Ajoute un nœud Timer à côté des deux Sprite2D pour le corps et les yeux du fantôme. Mets-le à 8 secondes. Ce nœud permet de changer le temps qu'il prend pour que le fantôme change d'état. Dans l'inspecteur, connecte la méthode timeout() au script du fantôme. Ajoute un nouveau Timer pour mettre à jour la position de la cible de chasse. Mets-le à 0,2 seconde. Connecte la méthode timeout pour ce Timer aussi. Avec inspecteur, attache Player comme cible de chasse.
+
 ```gdscript
 enum GhostState {
 	SCATTER,
@@ -458,4 +459,9 @@ func chase_position_reached():
 
 ### Corrigé des exercices
 
-Text + code + images
+[Corrige](../../images/atelier/pacman.zip)
+
+### Sources:
+
+https://github.com/wojciech-bilicki/Pacman_Tutorial
+https://www.youtube.com/watch?v=CncJvOEM3OA
