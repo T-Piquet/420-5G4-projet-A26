@@ -193,8 +193,8 @@ Contenu du script des objectifs de mouvement :
 ```gdscript
 extends Resource
 
-@export var scatter_targets: Array[Node2D]
-@export var at_home_targets: Array[Node2D]
+@export var scatter_targets: Array[NodePath]
+@export var at_home_targets: Array[NodePath]
 ```
 
 Attache le script des objectifs de mouvement aux ressources des objectifs de mouvement pour le fantôme rouge. À cause des variables exportées, on peut modifier les cibles dispersées. Change la taille à quatre et attache les Marker2D dans ce tableau.
@@ -214,12 +214,14 @@ var current_scatter_index = 0
 func _ready():
     navigation_agent_2d.path_desired_distance = 4.0
     navigation_agent_2d.target_desired_distance = 4.0
-    navigation_agent_2d.target_reached.connect(on_position_reached)
+    navigation_agent_2d.navigation_finished.connect(on_position_reached)
 
     call_deferred("setup")
 
 func _process(delta):
-    move_ghost(navigation_agent_2d.get_next_path_position(), delta)
+    if navigation_agent_2d.is_navigation_finished():
+		return
+	move_ghost(navigation_agent_2d.get_next_path_position(), delta)
 
 func move_ghost(next_position: Vector2, delta: float):
     var current_ghost_position = global_position
@@ -232,8 +234,16 @@ func setup():
     NavigationServer2D.agent_set_map(navigation_agent_2d.get_rid(), tile_map.get_navigation_map(0))
     scatter()
 
+func get_scatter_position() -> Vector2:
+	var path = movement_targets.scatter_targets[current_scatter_index]
+	var target_node = get_tree().current_scene.get_node_or_null(path)
+	if target_node == null:
+		push_error("Scatter target not found: " + str(path))
+		return global_position
+	return target_node.global_position
+
 func scatter():
-    navigation_agent_2d.target_position = movement_targets.scatter_targets[current_scatter_index].position
+    navigation_agent_2d.target_position = get_scatter_position()
 
 func on_position_reached():
     
@@ -242,7 +252,7 @@ func on_position_reached():
     else:
         current_scatter_index = 0
 
-    navigation_agent_2d.target_position = movement_targets.scatter_targets
+    navigation_agent_2d.target_position = get_scatter_position()
 ```
 
 Avec l'inspecteur, attache la ressource des objectifs de mouvement du fantôme rouge sur la section des objectifs de mouvement du script de Area2D. Glisse aussi TileMap sur la section TileMap du script de Area2D.
@@ -376,11 +386,13 @@ enum GhostState {
 var current_state: GhostState
 
 @onready var scatter_timer = $ScatterTimer
+@onready var update_chasing_target_position_timer: Timer = $UpdateChasingTargetPositionTimer
+
 @export var chasing_target: Node2D
 
 func scatter():
     scatter_timer.start()
-    navigation_agent_2d.target_position = movement_targets.scatter_targets[current_scatter_index].position
+    navigation_agent_2d.target_position = get_scatter_position()
     current_state = GhostState.SCATTER
 
 func _on_scatter_timer_timeout():
@@ -408,7 +420,7 @@ func scatter_position_reached():
 	else:
 		current_scatter_index = 0
 		
-	navigation_agent_2d.target_position = movement_targets.scatter_targets[current_scatter_index].position
+	navigation_agent_2d.target_position = get_scatter_position()
 
 func chase_position_reached():
 	print("KILL PACMAN")
