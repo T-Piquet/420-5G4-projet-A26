@@ -325,7 +325,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## Étape 9 - Collision avec l'univers du jeu
+## Étape 9 - Collision du personnage
 1. Pour que le personnage puisse interagir avec l'univers du jeu, on va l'ajouter une collision. Clique-droit sur la souris sur *CharacterBody2D* et cliquez sur *+ Ajouter un noeud enfant*.
 
 2. Cherchez dans la barre de recherche *CollisionShape2D* pour la sélectionner.
@@ -371,7 +371,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ## Étape 11 - Point de vue du personnage
 1. On va changer pour que la fenêtre reste centré sur le personnage.
 
-2. Dans la section *Scène* sur la racine *Jeu*, clique-droit dessus et sélectionnez *+ Ajouter un noeud enfant...*.
+2. Dans la section *Scène* sur la racine *jeu*, clique-droit dessus et sélectionnez *+ Ajouter un noeud enfant...*.
 
 3. Cherchez *Camera2D*. 
 
@@ -382,9 +382,11 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/AjouterPersoSceneJeu/encadre_rose_scene_jeu.png)
 
 
-6. On va agrandir la vue au point de notre personnage. Lorsque le joueur joue, il pourra voir les actions de son personnage plus facilement.
+6. On va agrandir la vue au point de notre personnage. Lorsque le joueur joue, il pourra voir les actions de son personnage plus facilement. Déplacez le noeud enfant *Camera2D* sous *Player*.
 
 7. Dans la section *scene*, cliquez sur *Camera2D* pour afficher ses propriétés à droite de l'écran. Changez les valeurs x et y de la propriété *Zoom* à 4.  
+
+8. Activez la propriété *Position smoothing* pour que la caméra puisse suivre le personnage avec plus de fluidité.
 
 8. Déplacez l'encadré rose avec le point au milieu sur le personnage. La vue suivra automatiquement le personnage lorsqu'on va jouer.
 
@@ -393,10 +395,82 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
+## Étape 12 - Attacher un script à notre personnage
+1. Retournons à notre scène de notre personnage Chevalier en cliquant sur l'onglet *player* pour lui ajouter un script afin de lui ajouter plus tard des actions.
+
+    Si vous ne le trouvez pas, cherchez le fichier *player.tscn* sous le dossier *assets/scenes* dans le Système de fichiers. 
+
+2. Sélectionnez "Player" dans la section *Scène*. Cliquez en-haut l'icône + feuillet pour ajouter un script au personnage.
+
+![Photo](/420-5G4/images/AjouterActionsPersonnage/ajouter_script_personnage.png)
+
+
+3. Cliquez sur l'icône Dossier pour changer de chemin. 
+
+4. Sauvegardez ce script dans le dossier *Script*. Pour monter de dossier, cliquer sur ⬆️.
+
+5. Le script s'ouvre. Godot nous offre un fichier de base avec du code.
+
+![Photo](/420-5G4/images/AjouterActionsPersonnage/script_personnage_base.png)
+
+
+6. Démarrer le jeu pour voir ce que le code fait avec l'icône ▶️ en-haut à droit de l'écran.
+
+7. On remarque que le personnage tombe dans le jeu. Même si le paysage est dessiné, nous n'avons pas encore introduit de collisions où le personnage peut se tenir debout dessus. C'est comme un humain qui essaie de toucher un fantôme. Le fantôme, qui représent la plateforme du jeu, n'est pas encore en forme solide selon les règles de la physique et de la gravité.
+
 
 </br>
 
-## 11. Ajouter des actions à notre personnage
+## Étape 13 - Collision avec l'univers du jeu
+1. Pour que le personnage ne tombe pas avec la gravité, on va retourner dans notre vue 2D. Cliquez en-haut au milieu de l'écran sur 2D.
+
+2. Cliquez sur l'onglet *jeu*.
+
+3. Dans la section *Scène*, sélectionnez *TileMapLayer* pour afficher ses propriétés à droite de l'écran.
+
+4. Cliquez sur la valeur *TileSet* dans la propriété *Tile Set*. En-dessous de *Tile Size*, cliquez sur la catégorie *Physics Layers* pour l'ouvrir.
+
+5. Cliquez sur *+ Ajouter un élément*. Il n'y a pas de modifications à faire.
+
+![Photo](/420-5G4/images/CollisionsUniversJeu/physics_layers_ajouter_element.png)
+
+
+6. Agrandissez le panneau inférieur et cliquez sur *TileSet*. On ne veut pas se bloquer contre un arbre ou certains paysages de notre jeu. On va choisir les tuiles où le personnage ne peut pas traverser à travers.
+
+7. Cliquez sur l'onglet *Peindre*.
+
+8. Cliquez sur le menu déroulant de *Propriétés de la peintures* à *Calque physique 0*.
+
+9. Dans l'ensemble des tuiles (*TileSet*), sélectionnez les tuiles que vous ne voulez pas que le personnage passe à travers.
+
+    Pour désélectionner les tuiles choisis pour une forme physique solide, cliquez sur les trois petits points sous *Pointage :*. Cliquez sur *Vider*.
+
+    Pour retourner à la sélection des formes physiques, cliquez les trois petits points sous *Pointage :*. Cliquez sur *Réinitialiser à la forme de tuile par défaut*.
+
+
+>[!tip]- Tip
+> __Raccourcis__
+</br>
+    Cliquez à l'intérieur de la zone d'affichage dans *Pointage*. Ensuite, appuyez sur une des lettres sur le claver :
+</br>
+</br>
+> __F__ = Sélectionner et mettre une forme physique
+</br>
+> __C__ = Vider ou annuler la sélection physique
+
+![Photo](/420-5G4/images/CollisionsUniversJeu/collision_tuiles_formes_physiques.png)
+
+
+10. Certaines tuiles représentent des ponts en pierre. Il faut donc faire des collisions partielles pour éviter que le personnage se coince à ces emplacements.
+
+11. Choississez une tuile avec des pierres rondes, sélectionnez-la, allez dans la zone d'affichage et cliquez sur les quatres points pour ajuster la collision à l'image.
+
+![Photo](/420-5G4/images/CollisionsUniversJeu/collision_partielle_forme_physique.png)
+
+
+12. Répéter jusqu'à ce qu'il n'en reste plus.
+
+13. Démarrer le jeu pour voir si le personnage ne traverse pas dans les blocs de murs. Le personnage peut se déplacer en cliquant à gauche et à droite sur le clavier. La barre d'espace permet de sauter.
 
 
 
