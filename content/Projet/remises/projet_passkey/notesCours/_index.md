@@ -107,7 +107,7 @@ Bien que les passkeys résolvent plusieurs problèmes que les mots de passe ont,
 - Les passkeys ne couvrent pas d’autres aspects vulnérables à d’autres types d’attaques comme la possibilité d’installer un faux authentificateur ou un faible mécanisme de récupération de compte exploitable.
 - L’authentificateur sur un téléphone intelligent représente un appareil de plus à utiliser pour se connecter à un compte, augmentant ainsi la nécessité d’avoir un smartphone.
 - L’aspect convénient d’avoir les passkeys accessibles sur un seul appareil veut aussi dire que s’il est compromis en ayant connaissance du NIP ou en ayant possession les données biométriques, un acteur malveillant peut obtenir accès à toutes les comptes où une clé d’accès est utilisée.
-- Si une personne utilise des passkeys attachées à un appareil, la perte de celui-ci veut dire aussi la perte d’accès aux comptes si une seule passkey est associée à chaque site.
+- Si une personne utilise des passkeys attachées à un appareil, la perte de celui-ci veut dire aussi la perte d’accès aux passkeys générées par cet authentificateur et aux comptes si une seule passkey est associée à chaque site.
 
 
 ## Sources
