@@ -38,6 +38,61 @@ Cette partie se fait directement dans cette page, sans Docker. Clique sur les é
 > [!tip] Ce que tu viens d'écrire
 > `s` choisit un son par son nom (`bd`, `sd`, `hh`, `cp`, `rim`, `oh`, `rd`, `cr`). `bank` choisit une machine à rythmes complète, `n` sélectionne un échantillon dans une série. Le nombre après `:` fait la même chose dans la chaîne, par exemple `hh:2`.
 
+### À faire — Partie 1
+
+Construis et vérifie ces quatre motifs dans le pad. Pour chaque ligne, le code affiché dans l'éditeur doit correspondre exactement.
+
+1. **Rythme de base** : trois grosses caisses puis une caisse claire.
+2. **Variantes** : ajoute un charley fermé, puis un charley ouvert (`Maj` + clic sur `hh`) et une caisse claire rimée (`Maj` + clic sur `sd`).
+3. **Espace** : insère un silence entre deux frappes avec le bouton **Espace**, puis vérifie que le nombre d'éléments augmente sans changer la durée du cycle.
+4. **Tempo** : règle le BPM sur 90, puis sur 140. Le code doit afficher `setcpm(22.5)` puis `setcpm(35)`.
+
+{{% expand title="Solutionnaire — Partie 1" %}}
+
+**1. Rythme de base**
+
+```javascript
+setcpm(30)
+s("bd bd bd sd")
+```
+
+**2. Variantes**
+
+`Maj` + clic sur `hh` écrit `oh` ; `Maj` + clic sur `sd` écrit `rim`.
+
+```javascript
+setcpm(30)
+s("bd bd bd sd hh oh rim")
+```
+
+**3. Espace**
+
+Un clic sur **Espace** ajoute un `~`. Le cycle dure toujours deux secondes, mais les frappes suivantes sont décalées d'un pas.
+
+```javascript
+setcpm(30)
+s("bd bd ~ bd sd hh oh rim")
+```
+
+**4. Tempo**
+
+Le pad écrit `setcpm(BPM / 4)` :
+
+| BPM | Code |
+| --- | --- |
+| 90 | `setcpm(22.5)` |
+| 120 | `setcpm(30)` |
+| 140 | `setcpm(35)` |
+
+Pour finir, ajoute la banque à la main, sans recliquer sur la batterie :
+
+```javascript
+setcpm(35)
+s("bd bd ~ bd sd hh oh rim").bank("RolandTR909")
+```
+
+{{% /expand %}}
+
 ## Partie 2 — Studio par sections (40 min)
 
 Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qui s'enchaînent en même temps, et à chaque section on peut ajouter ou retirer des instruments. Ici, tu choisis pour chaque section (intro, couplet, refrain, fin) sa durée en **cycles** et les couches qui jouent en même temps (batterie, basse, accords, mélodie). Le code strudel est interprété directement à partir du tableau, comme la batterie de la Partie 1.
@@ -58,6 +113,75 @@ Un morceau n'est pas simplement juste la boucle car il y a aussi des sections qu
 > Les quatre couches ont le même tempo, la même gamme (do mineur) et les mêmes accords. On peut donc les mélanger comme on veut sans fausse note.
 
 > Si tu entends deux musiques en même temps, clique sur **Arrêter** dans la Partie 1 : chaque partie a son propre lecteur.
+
+### À faire — Partie 2
+
+1. **État de départ** : lance la lecture et vérifie dans le code que l'intro joue `stack(drums)`, le couplet `stack(drums, bass)`, le refrain `stack(drums, bass, chords, melody)` et la fin `stack(chords)`.
+2. **Ajout en direct** : coche la basse dans l'intro. La première section doit devenir `[2, stack(drums, bass)]`.
+3. **Durée des sections** : passe le refrain à 8 cycles, puis à 2 cycles. Combien de fois la suite complète des quatre accords est-elle jouée dans chaque cas ?
+4. **Section vide** : décoche toutes les couches de la fin. La section doit devenir `[2, silence]`.
+5. **Défi** : construis un morceau de 14 cycles où l'intro ne contient que les accords, où la mélodie n'arrive qu'à la fin, et où chaque section dure 4 cycles sauf la fin (2 cycles).
+
+{{% expand title="Solutionnaire — Partie 2" %}}
+
+**1. État de départ**
+
+```javascript
+$: arrange(
+  [2, stack(drums)],
+  [4, stack(drums, bass)],
+  [4, stack(drums, bass, chords, melody)],
+  [2, stack(chords)]
+)
+```
+
+**2. Ajout en direct**
+
+L'intro devient `[2, stack(drums, bass)]` ; le reste ne change pas. Le code est réévalué sans arrêter la lecture.
+
+**3. Durée des sections**
+
+Les accords sont une boucle de quatre accords, un par cycle. Chaque section repart du premier accord :
+
+| Refrain | Accords entendus |
+| --- | --- |
+| 8 cycles | la suite complète deux fois (8 accords) |
+| 2 cycles | seulement les deux premiers (Do mineur, La♭) |
+
+Avec 2 cycles, les quatre accords ne sont donc jamais tous entendus dans le refrain.
+
+**4. Section vide**
+
+`[2, silence]` quand aucune couche n'est cochée.
+
+**5. Défi**
+
+| Section | Cycles | Couches cochées |
+| --- | --- | --- |
+| Intro | 4 | Accords |
+| Couplet | 4 | Batterie, Basse |
+| Refrain | 4 | Batterie, Basse, Accords |
+| Fin | 2 | Accords, Mélodie |
+
+Code obtenu :
+
+```javascript
+setcpm(30)
+
+const drums  = s("bd*4, ~ sd ~ sd, hh*8").bank("RolandTR909")
+const bass   = note("<c2 ab1 eb2 bb1>").struct("x*4").s("sawtooth").lpf(500)
+const chords = note("<[c3,eb3,g3] [ab2,c3,eb3] [eb3,g3,bb3] [bb2,d3,f3]>").s("sawtooth").lpf(900).gain(.4)
+const melody = n("0 2 4 5 7 4 2 0").scale("C4:minor:pentatonic").s("triangle")
+
+$: arrange(
+  [4, stack(chords)],
+  [4, stack(drums, bass)],
+  [4, stack(drums, bass, chords)],
+  [2, stack(chords, melody)]
+)
+```
+
+{{% /expand %}}
 
 ## Partie 3 — Le studio multipiste (50 min)
 
@@ -89,3 +213,75 @@ Ici, tu travailles comme dans un vrai logiciel de musique (un DAW). Chaque instr
 
 > [!warning] Le studio réécrit le code
 > Comme avant, chaque changement réécrit tout le code. Si tu modifies le code à la main, tu le perds au changement suivant. Quand tu cliques sur **Écouter**, le studio arrête les autres lecteurs de la page.
+
+### À faire — Partie 3
+
+1. **Changer de motif en direct** : lance la lecture, sélectionne la mélodie, appuie sur `B`, puis reviens sur `A`. Repère dans le code ce qui a changé.
+2. **Break batterie** : sur la piste Batterie, ouvre le motif `D` et dessine uniquement la grosse caisse sur les temps (pas 1, 5, 9, 13). Passe de `B` à `D` pendant la lecture.
+3. **Instrument et volume** : mets la mélodie sur `Carré` (`square`) et son volume à 0,4. Vérifie la ligne `melodie`.
+4. **Muet et solo** : clique sur `M` pour la batterie, puis sur `S` pour les accords. Que deviennent les préfixes des lignes ?
+5. **Nappe d'accords** : sur les accords, ouvre **Réglages du son**, règle la durée des notes sur 16 pas et garde un seul accord (Do mineur au pas 1). Vérifie `n(...)`, `.clip(16)` et la ligne obtenue.
+6. **Défi** : clique sur **Tout effacer**, écris une boucle avec les quatre pistes, puis crée un motif `B` différent pour chaque piste et alterne `A`/`B` en direct.
+
+{{% expand title="Solutionnaire — Partie 3" %}}
+
+**1. Changer de motif**
+
+Chaque piste a quatre motifs ; la lettre active change la ligne correspondante dans le code. Exemple pour la mélodie :
+
+- motif `A` : `n("4 ~ 2 ~ 0 ~ 2 ~ 5 ~ 7 ~ 2 ~ ~ ~").scale("C4:minor")...`
+- motif `B` : `n("4 ~ 6 ~ 4 ~ 2 ~ 6 ~ 3 ~ 1 ~ ~ ~").scale("C4:minor")...`
+
+La lecture continue : seul le motif de la piste change au clic ou à la touche.
+
+**2. Break batterie**
+
+Dans le motif `D` de la batterie, allume `bd` aux pas 1, 5, 9 et 13 (un temps sur quatre) et rien d'autre. Le code contient alors une seule couche pour la batterie :
+
+```javascript
+batterie: stack(s("bd ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~")).bank("RolandTR909").gain(0.9)
+```
+
+Passe de `B` à `D` avec le bouton `D` ou la touche `D` : le motif de batterie est remplacé en direct.
+
+**3. Instrument et volume**
+
+La ligne de la mélodie devient :
+
+```javascript
+melodie: n("4 ~ 2 ~ 0 ~ 2 ~ 5 ~ 7 ~ 2 ~ ~ ~").scale("C4:minor").s("square").clip(2).lpf(5000).room(0.3).gain(0.4)
+```
+
+**4. Muet et solo**
+
+- `M` sur la batterie préfixe sa ligne par `_` : `_batterie: ...`.
+- `S` sur les accords préfixe aussi `batterie`, `basse` et `melodie` par `_` ; seule `accords: ...` reste active. Un préfixe `_` est la façon dont le code coupe une piste.
+
+**5. Nappe d'accords**
+
+Un seul accord (`0,2,4` au pas 1, silences ailleurs) avec une durée de note de 16 pas donne :
+
+```javascript
+accords: n("0,2,4 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~").scale("C3:minor").s("sawtooth").clip(16).lpf(1200).room(0.3).gain(0.35)
+```
+
+Avec `.clip(16)`, la note dure les 16 pas de la mesure : l'accord devient une nappe.
+
+**6. Défi**
+
+Une solution possible est le morceau d'exemple fourni par le bouton **Morceau d'exemple** : chaque piste y a déjà un motif `A` et un motif `B`. Pour reproduire le motif `B` de la batterie :
+
+- `bd` aux pas 1, 5, 9, 13 ;
+- `sd` aux pas 5 et 13 ;
+- `hh` aux pas 1 et 3 ;
+- `oh` au pas 15.
+
+Le code généré pour ce motif (réglages par défaut, piste audible) est :
+
+```javascript
+batterie: stack(s("bd ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~"), s("~ ~ ~ ~ sd ~ ~ ~ ~ ~ ~ ~ sd ~ ~ ~"), s("hh ~ hh ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~"), s("~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ oh ~")).bank("RolandTR909").gain(0.9)
+```
+
+Le défi est réussi quand la lecture continue pendant que tu passes de `A` à `B` sur chaque piste et que chaque changement s'entend immédiatement.
+
+{{% /expand %}}
