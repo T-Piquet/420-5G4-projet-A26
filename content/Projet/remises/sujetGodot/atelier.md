@@ -157,6 +157,29 @@ Ensuite dans l'Inspecteur du Player, sélectionnez Collision et changez Mask de 
 
 Vous pouvez maintenant tester le mouvement dans la carte !
 
+#### Création des pellets
+
+Créez un node2D vide nommé "Pellets". Ensuite créez une nouvelle scène 2D de type "Area2D" nommée "Pellet" avec un enfant Sprite2D. Pour la texture, ajouter Pellet_Medium.png qui se situe dans Assets/Pellet. Ajoutez après un CollisionShape2D avec un shape de rectangle et mettez-le à la bonne taille.
+
+Instanciez "Pellet" comme enfant du node vide "Pellets". Ajoutez-en autant que vous voulez sur le TileMap.
+
+Après avoir tout mis, insérez ce script pour les deux pellets :
+
+```gdscript
+
+extends Area2D
+
+class_name Pellet
+
+signal pellet_eaten(pellet: Pellet)
+
+func _on_body_entered(body):
+    if body is Player:
+        pellet_eaten.emit(self)
+        queue_free()
+```
+
+
 
 #### Section fantômes
 
