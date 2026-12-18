@@ -91,6 +91,18 @@ La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en
 
 * `.kaleid(nSides)` : Effet Kaléiscope effect avec répétition `nSides`
 
+#### Noise
+
+`noise(scale, offset)`
+
+Tout comme `osc()`, la fonction `noise(scale, offset)` fait partie des sources fondamentales de Hydra : elle produit une texture visuelle basée sur une variante du bruit de Perlin (Perlin Noise).
+
+#### Voronoi
+
+`voronoi(scale, speed, blending)` est une source pour générer un diagramme de Voronoi.
+
+![Image d'un exemple de noise et de voronoi](../../../../images/novo.png)
+
 ### [Geometry](#geometry)
 
 #### Formes (shapes)
