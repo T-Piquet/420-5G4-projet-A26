@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Strudel</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #101014; color: #e8e8ef;
+                 font-family: system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; height: 56px;
+             padding: 0 16px; border-bottom: 1px solid #2a2a33; box-sizing: border-box; }
+    header h1 { font-size: 16px; margin: 0 auto 0 0; font-weight: 600; }
+    header kbd { font: 12px monospace; background: #22222b; border: 1px solid #3a3a45;
+                 border-radius: 4px; padding: 1px 5px; }
+    button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 6px;
+             border: 1px solid #3a3a45; background: #22222b; color: #e8e8ef; cursor: pointer; }
+    button:hover { background: #2c2c37; }
+    #app { height: calc(100vh - 56px); overflow: hidden; }
+    #app > div { height: 100%; }
+    #app .cm-editor { height: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Atelier Strudel</h1>
+    <span><kbd>Ctrl</kbd> + <kbd>Entrée</kbd> jouer / mettre à jour</span>
+    <span><kbd>Ctrl</kbd> + <kbd>.</kbd> arrêter</span>
+    <button id="play">▶ Jouer</button>
+    <button id="stop">■ Arrêter</button>
+  </header>
+
+  <div id="app">
+    <strudel-editor>
+      <!--
+setcpm(30)
+s("bd*4, ~ sd, hh*8")
+-->
+    </strudel-editor>
+  </div>
+
+  <script src="strudel-repl.js"></script>
+  <script>
+    const repl = document.querySelector('strudel-editor');
+    document.querySelector('#play').onclick = () => repl.editor.evaluate();
+    document.querySelector('#stop').onclick = () => repl.editor.stop();
+  </script>
+</body>
+</html>

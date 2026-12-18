@@ -1,0 +1,18 @@
+.labo-studio { margin: 1.5rem 0; }
+.labo-studio table { border-collapse: collapse; margin: .75rem 0; }
+.labo-studio th, .labo-studio td { padding: .4rem .9rem; text-align: center; border: 1px solid rgba(128, 128, 128, .4); }
+.labo-studio th:first-child, .labo-studio td:first-child { text-align: left; }
+.labo-studio input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: #ff4fd8; cursor: pointer; }
+.labo-studio input[type="number"] {
+  width: 4rem; font: inherit; padding: .25rem .4rem; border-radius: 6px;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+}
+.labo-studio__controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
+.labo-studio__controls button {
+  font: inherit; padding: .35rem .8rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+}
+.labo-studio__controls [data-role="status"] { font-size: .9rem; opacity: .75; }
+.labo-studio__repl { height: 400px; background: #101014; border-radius: 8px; overflow: hidden; }
+.labo-studio__repl > div { height: 100%; }
+.labo-studio__repl .cm-editor { height: 100%; }
