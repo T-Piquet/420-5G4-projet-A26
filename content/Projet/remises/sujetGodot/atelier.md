@@ -46,7 +46,7 @@ Votre arborescence des fichiers devra ressembler à ça :
 
 Dans *Assets/Map*, il y a le fichier *origmaps_2x.png*. Ce fichier contient les 6 cartes du jeu qu'on peut utiliser. On vous conseille d'utiliser la 2e, car c'est la plus simple et la plus commune.
 
-Maintenant, créez un Node 2D nommé "Main". Ensuite, ajoutez à celui-ci un nœud enfant de type TileMap (sauvegardez-le en tant que Scène dans "Scenes") et dans Inspecteur à droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
+Maintenant, créez un Node 2D nommé "Main". Ensuite, ajoutez à celui-ci un nœud enfant de type TileMap (sauvegardez-le en tant que Scène dans le dossier"Scenes") et dans Inspecteur à droite, le Tile Set est vide. Ajoutez un nouveau Tile Set.
 
 Pour l'instant, ça vous dit qu'il n'y a pas de Tile Set. Il faudra donc aller dans *Assets/Walls* et mettre *wall_atlas.png* dans le Tile Set en bas.
 
@@ -133,7 +133,7 @@ func can_move_in_direction(dir: Vector2, delta: float) -> bool:
 
 ```
 
-Glissez Player.tscn dans Main
+Glissez Player.tscn dans Main.
 
 #### Ajustez la collision du tileset
 
@@ -151,7 +151,7 @@ Pour chacune des tuiles, il faut ajuster le carré bleu pour qu'il reflète la c
 
 Pour activer les collisions, allez dans Projet -> Paramètres de projet -> Général -> Noms des calques -> Physique 2D -> Layer 1 : Player -> Layer 2 : Wall.
 
-Ensuite dans l'Inspecteur du Player, sélectionnez Collision et changez Mask de 1 à 2, 3 et 4.
+Ensuite dans l'Inspecteur du Player, sélectionnez Collision et changez Mask de 1 à 2.
 
 >Astuce : Si le Pacman est trop petit, agrandissez-le.
 
@@ -163,7 +163,7 @@ Créez un node2D vide nommé "Pellets". Ensuite créez une nouvelle scène 2D de
 
 Instanciez "Pellet" comme enfant du node vide "Pellets". Ajoutez-en autant que vous voulez sur le TileMap.
 
-Après avoir tout mis, insérez ce script pour les deux pellets :
+Après avoir tout mis, insérez ce script :
 
 ```gdscript
 
