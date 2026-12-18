@@ -6,23 +6,23 @@ weight = 2
 </br>
 </br>
 
-Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu les plus populaires.
+Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu les plus populaires dans l'industrie du développement des jeux. Il peut rivaliser avec les autres moteurs de jeux commercials. 
 
 Tout d'abord, commençons avec un peu d'histoire sur les moteurs de jeu.
 
-![Photo](/420-5G4/images/NotesCours/Godot_logo.svg)
-
 
 ## Introduction sur les moteurs de jeu
+![Photo](/420-5G4/images/NotesCours/moteurs_de_jeux.png)
+
 > Logiciel qui regroupe et gère en temps réel les fonctionnalités principales d'un jeu vidéo liées au graphisme, au son, à la simulation physique, à l'intelligence artificielle et à la communication réseau, et qui est conçu spécifiquement pour la création et le développement de jeux vidéo. </br>
 > Source : [Vitrine linguistique du OQLF](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/39373/moteur-de-jeu)
 
 
-Les moteurs de jeu sont à la base composés de logiciels qui font des calculs de géométrie et de physique. Dans d'autres mots, ils sont plutôt plusieurs moteurs de jeu spécialisés (graphisme, son, physique, programmation, animations, intelligence artificielle) intégrés ensemble dans un gros moteur de jeu.
+Les moteurs de jeu sont à la base composés de logiciels qui font des calculs de géométrie et de physique. Ils sont considérés comme des grosses boîtes à outils qui rassemblent plusieurs fonctionnalités communes pour créer des jeux. Ils peuvent être réutiliser pour chaque jeu, sans avoir la nécessité de les recréer, ce qui permet aux développeurs de se concentrer au développement et au contenu de leur jeu.
 
-Ils sont considérés comme des grosses boîtes à outils qui rassemblent plusieurs fonctionnalités communes pour créer des jeux. Ils peuvent être réutiliser pour chaque jeu, sans avoir la nécessité de les recréer, ce qui permet aux développeurs de se concentrer au développement et au contenu de leur jeu.
+Dans d'autres mots, ils sont plutôt plusieurs moteurs de jeu spécialisés (graphisme, son, physique, programmation, animations, intelligence artificielle) intégrés ensemble dans un gros moteur de jeu. Certains studios de création de jeux décident de créer leur propre moteur de jeu en combinant des moteurs spécialisés achetés, open sources, ou développés par eux-mêmes.
 
-Certains studios de création de jeux peuvent même décider de créer leur propre moteur de jeu pour développer leur jeu en combinant des moteurs spécialisés achetés ou open sources, ou même de les créer eux-mêmes.
+Les moteurs de jeu ont beaucoup évolués au fil des années.
 
 
 ### Avant l'existence des moteurs de jeu
@@ -30,11 +30,11 @@ Dans les années 70 et début 80, avant que les moteurs de jeu existaient, les d
 
 
 ### Début des moteurs de jeu 
-Ce sont dans les années 1990 que les moteurs de jeu sont apparues avec des jeux de tir à la première personne. Doom est un des premiers jeux dont le code peut être réutilisé pour créer d'autres jeux. On l'appelle le moteur de jeu Doom. Dans le temps, on l'appelait "id Tech 1". Le moteur de jeu populaire Unreal créé par Epic Games était basé sur ce dernier.
+Ce sont dans les années 1990 que les moteurs de jeu sont apparus avec des jeux de tir à la première personne. Doom est un des premiers jeux dont le code peut être réutilisé pour créer d'autres jeux. On l'appelle le moteur de jeu Doom. Dans le temps, on l'appelait "id Tech 1". Le moteur de jeu populaire Unreal créé par Epic Games était basé sur ce dernier.
 
 Dans les années 2000, les moteurs de jeu sont devenus très utilisés dans le développement des jeux par les grandes entreprises. La technologie s'évoluait rapidement.
 
-Dans les années 2010, ils sont devenus abordables pour le public. Les mêmes outils que les grandes entreprises utilisaient étaient donc facile d'accès. Beaucoup de petites entreprises ou d'équipes de développeurs se sont mises à développer des jeux. Les moteurs de jeu Godot, Unity et Unreal Engine se sont explosés en popularité.
+Dans les années 2010, ils sont devenus abordables pour le public. Les mêmes outils que les grandes entreprises utilisaient étaient donc faciles d'accès. Beaucoup de petites entreprises ou d'équipes de développeurs se sont mises à développer des jeux. Les moteurs de jeu Godot, Unity et Unreal Engine se sont explosés en popularité.
 
 Dans les années 2020, les moteurs de jeu sont plus performants que jamais grâce à l'évolution de la technologie moderne, du graphisme et à l'intelligence artificelle. 
 
@@ -109,10 +109,20 @@ Si tu connais des langages de programmation tels que C++ ou/et C#, il est égale
 </br>
 
 ## Jeux développés
+Godot peut créer presque tous les genres de jeux 2D ou 3D sur ordinateur, mobile, web, console ou réalité virtuelle.
 
-[INSÉRER CAPTURE ÉCRANS DES JEUX SUR GODOT]
-</br>
-https://godotengine.org/showcase/
+Les genres de jeux les plus développés regroupent les aventures en pixel art, les jeux d'arcade et les jeux de stratégie. D'autres genres sont aussi développés : 
+- 3D
+- Course
+- Aventure
+- RPG
+- Stratégie
+- Horreur
+- Arcade
+- Etc.
+
+Voici une [liste sur le site officiel de Godot](https://godotengine.org/showcase/) que vous pouvez consulter.
+
 
 </br>
 </br>
@@ -234,6 +244,8 @@ Perplexity. (s. d.). Perplexity AI. https://www.perplexity.ai/
 Wikipedia contributors. (2026, 10 décembre). Godot (game engine). Wikipedia. https://en.wikipedia.org/wiki/Godot_(game_engine)
 
 __Images__  </br>
+ChatGPT. (s. d.). ChatGPT. https://chatgpt.com/ [Image Moteurs de jeux]
+
 Contributeurs aux projets Wikimedia. (2026b, décembre 11). Godot (moteur de jeu). https://fr.wikipedia.org/wiki/Godot_(moteur_de_jeu)#/media/Fichier:Godot_logo.svg
 
 Engine, G. (s. d.). Download for Windows – Godot Engine. Godot Engine. https://godotengine.org/download/windows/
