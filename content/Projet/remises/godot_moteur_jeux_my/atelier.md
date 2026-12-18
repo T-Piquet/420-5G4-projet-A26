@@ -3,9 +3,10 @@ title = "Atelier"
 weight = 3
 +++
 
-<!-- Votre atelier, avec un éventuelle lien vers un repos git. -->
+## Objectif
+Dans cet atelier, vous allez télécharger Godot 4.5.1 avec C# et installer SDK .NET. Ensuite, on va l'explorer en créant la base d'un jeu 2D simple. 
 
-Dans cet atelier, vous allez télécharger Godot 4.5.1 avec C# et installer SDK .NET. Ensuite, on va créer un petit jeu 2D simple.
+</br>
 
 ## Prérequis
 Avant de télécharger Godot, assurez-vous que votre ordinateur ou votre portable a ces critères au minimum : 
@@ -59,9 +60,8 @@ Avant de télécharger Godot, assurez-vous que votre ordinateur ou votre portabl
 > - Mac Apple Silicon : macOS 13 minimum.
 
 </br>
-</br>
 
-## 1. Télécharger Godot
+## Étape 1 - Télécharger Godot
 Parmi les deux types de téléchargement Standard et .NET, nous allons télécharger le moteur de jeu Godot .NET (C#), version 4.5.1. La version standard inclut seulement le language de programmation de Godot, GDScript. Dans cet atelier, on va apprendre à utiliser C# avec GDScript.
 
 Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'installation et de configuration à faire.
@@ -77,9 +77,8 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 5. Extraire le fichier zip.
 
 </br>
-</br>
 
-## 2. Installer SDK .NET
+## Étape 2 - Installer SDK .NET
 1. Téléchargez le SDK .NET 11.0 pour votre système d'exploitation sur ce site :
 </br> https://dotnet.microsoft.com/fr-fr/download
 
@@ -93,9 +92,8 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 4. Lorsque vous avez fini d'installer, cliquez sur Fermer.
 
 </br>
-</br>
 
-## 3. Créer notre projet
+## Étape 3 - Créer notre projet
 1. Ouvrez le fichier téléchargé de Godot, nommé Godot_v4.5.1-stable_mono_win64.exe.
 
 ![Photo](/420-5G4/images/CreerProjet/ouvrir_fichier_telecharger_godot.png)
@@ -115,9 +113,8 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 ![Photo](/420-5G4/images/CreerProjet/editeur_ouvert.png)
 
 </br>
-</br>
 
-## 4. Créer la scène de notre jeu
+## Étape 4 - Créer la scène de notre jeu
 1. Téléchargez le paquet de [Brackeys](https://brackeysgames.itch.io/brackeys-platformer-bundle). 
 
     Nous allons utiliser son paquet pour créer notre jeu. Il est très complémentaire puisqu'il inclut sons, musique, dessins de personnages, et des tuiles pour créer notre paysage du jeu.
@@ -143,10 +140,13 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 5. Double-cliquez sur *Node2D* dans la section *Scène* pour changer de nom à *Jeu*. Ce noeud principal est notre racine du jeu.
 
 
-6. Cliquez sur l'onglet *Scène* en-haut de l'écran, et sur *Enregistrer la scène* </br> (Raccourci clavier : Ctrl + S).
+6. Cliquez sur l'onglet *Scène* en-haut de l'écran, et sur *Enregistrer la scène* 
+</br> (Raccourci clavier : Ctrl + S).
 
 
-7. Sauvegarder le fichier dans le dossier *scenes* et cliquez sur *Enregistrer*. Dans la section *Système de fichiers*, le fichier apparaît sous *scenes*.
+7. Sauvegarder le fichier dans le dossier *scenes*. 
+
+8. Cliquez sur *Enregistrer*. Dans la section *Système de fichiers*, le fichier apparaît sous *scenes*.
 
 ![Photo](/420-5G4/images/CreerScenes/scene_jeu_sous_scenes.png)
 
@@ -192,9 +192,8 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 
 </br>
-</br>
 
-## 5. Créer notre personnage
+## Étape 5 - Créer notre personnage
 1. Pour créer notre personnage, on va créer une nouvelle scène. Cliquez sur *+* à côté de l'onglet *jeu*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/ajouter_scene.png)
@@ -228,104 +227,117 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 7. Dans la scène, sélectionnez *AnimatedSprite2D* et ses propriétés vont s'afficher dans la section droite de l'écran sous l'onglet *Inspecteur*.
 
-8. On va ajouter des animations à notre personnage. Das la section des propriétés, cherchez la propriété *Sprite Frames*. Cliquez sur la petite flèche, un menu apparaît et sélectionnez sous *Nouveau SpriteFrames*.
+</br>
+
+## Étape 6 - Ajouter de l'animation à notre personnage
+
+1. Das la section des propriétés, cherchez la propriété *Sprite Frames*. Cliquez sur la petite flèche, un menu apparaît. Sélectionnez *SpriteFrames*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/proprietes_ajout_spriteframes.png)
 
 
-9. En-bas de l'écran, une section nommée *Animations / Trames d'animation* apparaît. Cliquez sur l'icône carré avec des trous à côté de l'icône dossier pour ajouter des images à partir d'une feuille de sprite. 
+2. En-bas de l'écran, une section nommée *Animations / Trames d'animation* apparaît. Cliquez sur l'icône carré avec des trous à côté de l'icône dossier pour ajouter des images à partir d'une feuille de sprite. 
 
 ![Photo](/420-5G4/images/CreerPersonnage/cliquer_icone_feuille_sprite.png)
 
 
-10. Une fenêtre apparaît. Ouvrez le dossier *assets* pour ouvrir le sous-dossier *sprites*. Sélectionnez la feuille de sprite *knight.png*. Cliquez *Ouvrir*.
+3. Une fenêtre apparaît. Ouvrez le dossier *assets* pour ouvrir le sous-dossier *sprites*. Sélectionnez la feuille de sprite *knight.png*. Cliquez *Ouvrir*.
 
-11. La fenêtre des trames apparaît pour afficher la feuille de sprite, qui permet de mettre toutes les images composant les animations d'un personnage dans une seule image. Cela évite d'avoir plusieurs différents fichiers pour un personnage.
+4. La fenêtre des trames apparaît pour afficher la feuille de sprite, qui permet de mettre toutes les images composant les animations d'un personnage dans une seule image. Cela évite d'avoir plusieurs différents fichiers pour un personnage.
 
 ![Photo](/420-5G4/images/CreerPersonnage/fenetre_trame_knight.png)
 
 
-12. Avant d'utiliser les trames de la feuille sprite de ce personnage *knight*, on va séparer les dessins dans leur propre case. À droite de la fenêtre, changez ces propriétés :
+5. Avant d'utiliser les trames de la feuille sprite de ce personnage *knight*, on va séparer les dessins dans leur propre case. À droite de la fenêtre, changez ces propriétés :
 
     Horizontal : 8 
     </br>
     Vertical : 8
 
 
-13. On va créer notre première animation de notre personnage. Sur la première ligne horizontale (idle), sélectionnez les quatre premières cases à partir de la gauche. Les chiffres affichés est l'ordre de l'animation. Ensuite, cliquez sur *Ajouter 4 Trame(s)*.
+6. On va créer notre première animation de notre personnage. Sur la première ligne horizontale (idle), sélectionnez les quatre premières cases à partir de la gauche. Les chiffres affichés est l'ordre de l'animation. Ensuite, cliquez sur *Ajouter 4 Trame(s)*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/ajouter_trames_idle.png)
 
 
-14. L'image du personnage est affichée dans la scène. Utilisez la roue de défilement de votre souris pour défiler afin d'agrandir l'image. 
+7. L'image du personnage est affichée dans la scène. Utilisez la roue de défilement de votre souris pour défiler afin d'agrandir l'image. 
 
-15. L'image est floue, car par défaut, Godot essait de les rendre plus claires, mais pour les images pixelisées, cela ne fonctionne pas. On va désactiver ce paramètre par défaut. 
+8. L'image est floue, car par défaut, Godot essait de les rendre plus claires, mais pour les images pixelisées, cela ne fonctionne pas. On va désactiver ce paramètre par défaut. 
 
     Ouvrez l'onglet de l'écran *Projet*, cliquez sur *Paramètres du projet...*, cherchez sous la section *Rendu* et cliquez sur *Textures*.
 
 
-16. Dans la catégorie *Textures de canvas*, changez la propriété de *Linear* à *Nearest*. L'image sera plus claire. Cliquez sur *Fermer*.
+9. Dans la catégorie *Textures de canvas*, changez la propriété de *Linear* à *Nearest*. L'image sera plus claire. Cliquez sur *Fermer*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/changer_texture.png)
 
 
-17. On va rendre l'animation plus vite. Dans la section en-bas de l'écran, changez le IPS à 10.0.
+10. On va rendre l'animation plus vite. Dans la section en-bas de l'écran, changez le IPS à 10.0.
 
-18. Changez le nom de l'animation *default* à *idle* en double-cliquant dessus.
+11. Changez le nom de l'animation *default* à *idle* en double-cliquant dessus.
 
-19. Cliquez sur l'icône flèche pointé vers la droite entre l'icône bleue de bouclage et l'icône de poubelle. Il active l'animation dès le chargement du jeu.
+12. Cliquez sur l'icône flèche pointé vers la droite entre l'icône bleue de bouclage et l'icône de poubelle. Il active l'animation dès le chargement du jeu.
 
-20. Sélectionnez l'image du chevalier et déplacez sur l'entrecroisé de la scène.
+13. Sélectionnez l'image du chevalier et déplacez sur l'entrecroisé de la scène.
 
 ![Photo](/420-5G4/images/CreerPersonnage/changements_idle_knight.png)
 
 
-21. Pour que le personnage puisse interagir avec l'univers du jeu, on va l'ajouter une collision. Clique-droit sur la souris sur *CharacterBody2D* et cliquez sur *+ Ajouter un noeud enfant*.
+</br>
 
-22. Cherchez dans la barre de recherche *CollisionShape2D* pour la sélectionner.
+## Étape 7 - Collision avec l'univers du jeu
+1. Pour que le personnage puisse interagir avec l'univers du jeu, on va l'ajouter une collision. Clique-droit sur la souris sur *CharacterBody2D* et cliquez sur *+ Ajouter un noeud enfant*.
 
-23. Cliquez sur *Créer*.
+2. Cherchez dans la barre de recherche *CollisionShape2D* pour la sélectionner.
 
-24. Dans la section *Scène*, sélectionnez *CollisionShape2D* pour afficher les propriétés dans l'*Inspecteur* à droite de l'écran.
+3. Cliquez sur *Créer*.
 
-25. Cliquez la petite flèche à la propriété *Shape* pour afficher son menu. Sélectionnez *CircleShape2D*.
+4. Dans la section *Scène*, sélectionnez *CollisionShape2D* pour afficher les propriétés dans l'*Inspecteur* à droite de l'écran.
 
-26. Un cercle apparaît sur le personnage. On va le réduire de taille pour l'ajuster à la taille de notre personnage en appuyant avec notre souris sur le point rouge à l'extrémité du cercle.
+5. Cliquez la petite flèche à la propriété *Shape* pour afficher son menu. Sélectionnez *CircleShape2D*.
+
+6. Un cercle apparaît sur le personnage. On va le réduire de taille pour l'ajuster à la taille de notre personnage en appuyant avec notre souris sur le point rouge à l'extrémité du cercle.
 
 ![Photo](/420-5G4/images/CreerPersonnage/ajuster_collision_knight.png)
 
 
-27. Changer le nom *CharacterBody2D* à *Player* en double-cliquant dessus.
+7. Changer le nom *CharacterBody2D* à *Player* en double-cliquant dessus.
 
     L'autre alternative est de faire un clique-droit sur votre souris sur *CharacterBody2D*, et sélectionnez *Renommer*.
 
-28. Sauvegarder la scène avec le raccourci Ctrl + S.
+8. Sauvegarder la scène du personnage avec le raccourci Ctrl + S.
 
-29. Cliquez sur *Enregistrer*.
+9. Cliquez sur *Enregistrer*.
 
 [RENDU VIDÉO À 13:20]
 
 </br>
+
+## 8. Ajouter notre personnage dans la scène du jeu
+1. 
+
+
 </br>
 
-## 6. Ajouter des actions
+## 9. Ajouter des actions à notre personnage
+
+</br>
+
+## 10. Ajouter des actions
 
 
 
 </br>
-</br>
 
-## 7. Solution
+## 10. Solution
 Voici le repo GitHub où se trouve la solution à l'atetlier : [INSÉRER LIEN]
 
-</br>
 </br>
 
 ## BONUS - Si créer des tilemaps vous intéresse
 
 
 
-</br>
 </br>
 
 
