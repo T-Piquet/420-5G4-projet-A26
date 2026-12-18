@@ -12,6 +12,19 @@ Autrement après un clone simple :
 
 Si vous oubliez cette étape, la commande `$ hugo serve` retournera une erreur.
 
+Faire ces commandes après le clonage :
+
+`docker build -t hugo-site .`
+
+Linux
+
+`docker run --rm -it --name hugo-server -p 1313:1313 -v "$PWD:/src" -w /src hugo-site hugo server --bind 0.0.0.0 --baseURL http://localhost:1313/`
+
+Windows
+
+`docker run --rm -it --name hugo-server -p 1313:1313 --mount "type=bind,source=$($PWD.Path),target=/src" -w /src hugo-site hugo server --bind 0.0.0.0 --baseURL http://localhost:1313/ --poll 700ms`
+
+
 # Testez vos changements
 
 Ce site Hugo a besoin de la version 148.1 minimum à cause de sa dépendance au thème relearn.
