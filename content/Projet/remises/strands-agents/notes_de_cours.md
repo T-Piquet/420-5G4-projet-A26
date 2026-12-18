@@ -12,6 +12,7 @@ weight = 2
 - créer un outil avec `@tool` et expliquer comment le modèle sait s'en servir ;
 - expliquer le rôle de MCP et brancher un serveur MCP à un agent ;
 - choisir un patron multi-agent selon un besoin ;
+- comparer Strands à un agent écrit à la main et aux autres SDK d'agents ;
 - nommer les principaux risques d'un agent et les moyens de les limiter.
 
 ## 1. Du chatbot à l'agent
@@ -201,14 +202,14 @@ from strands.models.ollama import OllamaModel
 
 modele = OllamaModel(
     host="http://localhost:11434",
-    model_id="llama3.2:3b",
+    model_id="qwen2.5:3b",
 )
 
 agent = Agent(model=modele)
 agent("Explique ce qu'est un agent IA.")
 ```
 
-Pour l'installer : `pip install "strands-agents[ollama]"`, puis `ollama pull llama3.2:3b` pour télécharger le modèle. Selon la documentation, Ollama n'est pris en charge que par le SDK Python, pas par les SDK TypeScript et Rust.
+Pour l'installer : `pip install "strands-agents[ollama]"`, puis `ollama pull qwen2.5:3b` pour télécharger le modèle. Selon la documentation, Ollama n'est pris en charge que par le SDK Python, pas par les SDK TypeScript et Rust.
 
 | | Modèle dans le cloud (Bedrock, OpenAI…) | Modèle local (Ollama) |
 |---|---|---|
@@ -346,7 +347,95 @@ Les bonnes pratiques découlent du **principe du moindre privilège**, que vous 
 - fixer des **limites** de tours et de budget ;
 - **journaliser** chaque appel d'outil pour pouvoir comprendre ce qui s'est passé.
 
-## 11. Conclusion
+## 11. Strands Agents face aux autres agents
+
+Strands n'est qu'une façon parmi d'autres de construire un agent. Pour savoir quand le choisir, comparons-le d'abord à un agent écrit **sans SDK**, puis aux autres SDK et services.
+
+### 11.1 Un agent écrit à la main
+
+Rien n'oblige à utiliser un SDK : la boucle de la section 3 peut s'écrire à la main. Voici, en pseudo-code simplifié, ce que cela demande :
+
+```python
+DESCRIPTIONS = [
+    {
+        "name": "prime_assurance",
+        "description": "Calcule la prime annuelle d'assurance auto, en dollars.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "age": {"type": "integer"},
+                "valeur_vehicule": {"type": "number"},
+            },
+            "required": ["age", "valeur_vehicule"],
+        },
+    }
+]
+OUTILS = {"prime_assurance": prime_assurance}
+
+messages = [{"role": "user", "content": demande}]
+while True:
+    reponse = llm(messages, outils=DESCRIPTIONS)
+    messages.append(reponse.message)
+    if not reponse.demandes_outils:
+        break
+    for appel in reponse.demandes_outils:
+        resultat = OUTILS[appel.nom](**appel.parametres)
+        messages.append({"role": "tool", "content": str(resultat)})
+```
+
+Le programmeur doit écrire lui-même :
+
+- la **description JSON** de chaque outil, et la garder synchronisée avec la fonction ;
+- la **boucle**, et sa condition d'arrêt ;
+- la validation des paramètres et la gestion des **erreurs** d'outil ;
+- le format des messages, qui **change d'un fournisseur de modèle à l'autre** ;
+- l'affichage en continu, les limites de tours, la journalisation…
+
+Avec Strands, tout ce code se résume à `@tool` et à `Agent(tools=[prime_assurance])`. Le SDK génère la description à partir de la docstring et des types, gère la boucle, et traduit les messages pour chaque fournisseur.
+
+| | Agent écrit à la main | Agent Strands |
+|---|---|---|
+| Quantité de code | Des dizaines, voire des centaines de lignes | Quelques lignes |
+| Description des outils | Écrite à la main, en JSON | Générée depuis la docstring |
+| Changer de modèle | Réécrire le format des messages | Changer l'objet `model` |
+| MCP, multi-agents | À programmer soi-même | Fournis |
+| Contrôle | Total | Celui que le SDK expose |
+| Intérêt | Comprendre le fonctionnement | Produire vite et de façon fiable |
+
+> [!tip] Pourquoi écrire la boucle une fois à la main ?
+> Ce n'est pas utile en production, mais c'est le meilleur moyen de comprendre qu'un agent n'a rien de magique : c'est une boucle `while` autour d'un appel à un LLM.
+
+### 11.2 Les autres SDK et services
+
+La section 2 a présenté les principaux concurrents. Ce qui les distingue vraiment, c'est **qui décide du déroulement** : le modèle, ou le programmeur.
+
+| | Strands Agents | LangGraph | CrewAI | OpenAI Agents SDK | Amazon Bedrock Agents |
+|---|---|---|---|---|---|
+| Type | SDK *open source* | SDK *open source* | SDK *open source* | SDK *open source* | Service géré d'AWS |
+| Qui décide du déroulement ? | Le modèle | Le programmeur, avec un graphe | Le modèle, dans des rôles et des tâches définis | Le modèle, avec des transferts entre agents | Le modèle, configuré dans la console |
+| Point fort | Simplicité : un agent en quelques lignes | Contrôle précis de chaque étape et de l'état | Métaphore d'une équipe de travail | Garde-fous et transferts intégrés | Rien à héberger ni à programmer |
+| Point faible | Moins prévisible | Plus de code, apprentissage plus long | Moins de contrôle fin | Pensé d'abord pour les modèles d'OpenAI | Lié à AWS, payant, moins flexible |
+
+Deux remarques :
+
+- **Ces approches se rapprochent.** Strands propose aussi des graphes et des *workflows* (section 8), et LangGraph permet aussi de laisser le modèle choisir ses outils. La différence tient surtout au **point de départ** : Strands part du modèle et ajoute du contrôle au besoin, alors que LangGraph part du contrôle et laisse de la liberté au modèle.
+- **Un SDK n'est pas un hébergement.** Strands, LangGraph et CrewAI produisent du code qu'il faut encore exécuter quelque part. AWS propose pour cela **Amazon Bedrock AgentCore**, un service qui héberge des agents écrits avec différents SDK, Strands compris.
+
+### 11.3 Quand choisir Strands ?
+
+| Situation | Choix raisonnable |
+|---|---|
+| Apprendre comment fonctionne un agent | Écrire la boucle une fois à la main, puis passer à un SDK |
+| Prototyper rapidement un agent avec quelques outils | **Strands Agents** |
+| Projet déjà sur AWS, avec Bedrock | **Strands Agents**, éventuellement hébergé sur AgentCore |
+| Processus réglementé où chaque étape doit être prévisible | **LangGraph**, ou un *workflow* Strands |
+| Équipe d'agents aux rôles bien séparés | **CrewAI**, ou le patron Swarm de Strands |
+| Aucun développeur, besoin simple sur AWS | **Amazon Bedrock Agents** |
+
+> [!note] À retenir
+> Tous ces outils reposent sur la même boucle : le modèle demande un outil, le programme l'exécute, et le résultat revient au modèle. Strands se distingue par son approche **pilotée par le modèle** et par la quantité de code qu'il évite d'écrire. Le bon choix dépend surtout du degré de **contrôle** dont votre projet a besoin.
+
+## 12. Conclusion
 
 Un agent IA est un LLM placé dans une **boucle**, avec des **outils** qu'il choisit lui-même d'appeler. Strands Agents, le SDK *open source* d'AWS, rend cette architecture accessible en quelques lignes de Python : une fonction décorée avec `@tool` devient un outil, et sa docstring indique au modèle quand s'en servir. Le SDK se branche sur de nombreux modèles, y compris des modèles locaux et gratuits avec Ollama, sur des outils externes grâce au standard MCP, et sur d'autres agents grâce aux patrons multi-agents.
 
@@ -363,4 +452,5 @@ L'atelier vous fera construire pas à pas un agent local, ses outils, un branche
 - SiliconANGLE, [*AWS debuts Strands Harness*](https://siliconangle.com/2026/09/21/aws-debuts-strands-harness-an-open-source-ai-agent-that-can-be-deployed-in-any-environment/), 21 septembre 2026.
 - Anthropic, [*Building effective agents*](https://www.anthropic.com/research/building-effective-agents).
 - [Model Context Protocol](https://modelcontextprotocol.io/), site officiel et spécification.
+- Documentation de [LangGraph](https://langchain-ai.github.io/langgraph/), de [CrewAI](https://docs.crewai.com/), de l'[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/), d'[Amazon Bedrock Agents](https://aws.amazon.com/bedrock/agents/) et d'[Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/).
 - Voir aussi le corpus complet de la [veille technologique](../veille_techno/).

@@ -1,0 +1,22 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.22
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-modeles:/root/.ollama
+
+  poste:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - MODELE=qwen2.5:3b
+    volumes:
+      - ./:/labo
+    working_dir: /labo
+    command: sleep infinity
+
+volumes:
+  ollama-modeles:
