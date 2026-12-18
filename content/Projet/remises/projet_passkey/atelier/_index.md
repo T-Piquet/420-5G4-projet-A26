@@ -9,11 +9,11 @@ Dépôt Github pour la création de l'atelier: https://github.com/Vothoasdfq/ate
 
 ## Objectif
 
-Apprendre dans une simulation simplifiée la procédure de création et connexion à un compte avec passkey.
+Apprendre dans une simulation simplifiée la procédure de création et connexion à un compte avec une passkey.
 
 ## Scénario
 
-Dans cet atelier, nous allons simuler la création d'un compte pour un site en utilisant une passkey plutôt qu'un mot de passe traditionel. Par la suite, nous allons nous connecter avec ce même compte. La procédure sera simplifiée en guise de démonstration comparée à la procédure réelle pour des raisons pédagogiques et les différences seront mentionnées en cours de route.
+Dans cet atelier, nous allons simuler la création d'un compte pour un site en utilisant une passkey plutôt qu'un mot de passe traditionel. Par la suite, nous allons nous connecter avec ce compte. La procédure sera simplifiée en guise de démonstration comparée à la procédure réelle pour des raisons pédagogiques et les différences seront mentionnées en cours de route.
 
 ## 1 - Préparations de la base de l'atelier
 
@@ -168,7 +168,7 @@ Dans le cadre de la démonstration, le NIP utilisé est 1234, mais vous êtes li
 
 Avant de pouvoir créer un compte avec une passkey, le NIP sera demandé afin de confirmer l'utilisateur et la création d'une passkey. 
 
-Normallement, le site va envoyer un challenge pour confirmer la création d'une passkey en réponse à ce challenge et seulement après la réception de celui-ci que l'utilisateur doit s'authentifier. Pour cette étape, nous allons ignorer le challenge lors de la création d'un compte et déplacer l'accès à l'authentificateur avant la création du compte. De plus, le NIP n'est pas la seule méthode d'authentification et les données biométriques sont une autre option.
+Normallement, le site va envoyer un challenge pour confirmer la création d'une passkey en réponse à ce challenge et seulement après la réception de celui-ci que l'utilisateur doit s'authentifier. Pour cette étape, nous allons ignorer le challenge lors de la création d'un compte et déplacer l'accès à l'authentificateur à avant la création du compte. De plus, le NIP n'est pas la seule méthode d'authentification et les données biométriques sont une autre option.
 
 ### 2.2 Création d'un compte après la confirmation de l'utilisateur
 
@@ -185,9 +185,9 @@ void creerCompte(string *username, bool *compteCree){
 }
 ```
 
-Par la suite, le compte est créé avec le nom d'utilisateur ainsi que la paire de clés. La clé privée reste avec l'utilisateur et la clé publique est envoyée au site pour l'emmagasiner sur un serveur. L' authentificateur s'occupe de générer la passkey seule tout comme la méthode de génération de clé d'accès est déjà prête à faire le travail pour l'atelier.
+Par la suite, le compte est créé avec le nom d'utilisateur ainsi que la paire de clés. La clé privée reste avec l'utilisateur et la clé publique est envoyée au site pour l'emmagasiner sur un serveur. L'authentificateur va générer la passkey seule tout comme la méthode de génération de clé d'accès est déjà prête à faire le travail pour l'atelier.
 
-Dans la réalité, les clés sont mathématiquement très complexes et la clé publique n'est pas gardée avec l'utilisateur comme c'est fait dans le main de l'atelier en plus de la clé privée.
+Dans la réalité, les clés sont mathématiquement très complexes et la clé publique n'est pas gardée avec l'utilisateur comme c'est fait dans le main de l'atelier avec la clé privée.
 
 ## 3 - Connexion à un compte existant
 
@@ -201,7 +201,7 @@ void envoieChallenge(string *clePublique, string *challenge){
 }
 ```
 
-Le serveur va créer un challenge cryptographique à partir de la clé publique associée au compte de l'utilisateur. Dans le scénario, une seule passkey a été créée, mais s'il y avait plusieurs, alors il serait possible de choisir celle nous voulons pour se connecter.
+Le serveur va créer un challenge cryptographique à partir de la clé publique associée au compte de l'utilisateur. Dans le scénario, une seule passkey a été créée, mais s'il y avait plusieurs, alors il serait possible de choisir celle nous voulons utiliser pour nous connecter.
 
 ### 3.2 Signature du challenge
 
@@ -228,9 +228,11 @@ void connexionCompte(string *challengeSigne, string *clePublique, string *userna
 }
 ```
 
-Le site reçoit la réponse et examine le challenge signé avec la clé publique pour vérifier si la bonne clé privée a été utilisée. Si c'est le cas, alors l'utilisateur peut se connecter et la procédure se termine ici. Cela démontre la simplicité d'une tâche quotidienne pour un utilisateur.
+Le site reçoit la réponse et examine le challenge signé avec la clé publique pour vérifier si la bonne clé privée a été utilisée. Si c'est le cas, alors l'utilisateur peut se connecter et la procédure se termine ici.
 
-La réponse devrait inclure l'origine afin de s'assurer la réponse a été envoyée à la bonne place.
+La réponse devrait inclure l'origine afin de s'assurer la réponse a été envoyée à la bonne place, mais cela est ignorée pour la démo.
+
+Après cet atelier, cela devrait avoir bien représenter la simplicité, la rapidité et l'absence de friction pour l'utilisation des passkeys pour créer et nous connecter à un compte.
 
 {{% expand title="**Corrigé de l'atelier de la passkey**" %}} 
 
