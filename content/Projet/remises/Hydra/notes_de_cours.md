@@ -63,63 +63,15 @@ Grâce à la fonction `setFunction` de l'API `hydra-synth`, il est possible de c
 
 ## Pipelines de synthèse d'Hydra
 
-* [Textures](#textures)
-* [Geometry](#geometry)
-* Modulation
-* Colors
-* Layers
-* Arithmetic
-* Motions
-* Feedback
-* Custom GLSL
-
-### [Textures](#textures)
-
-#### Oscillator
-
-`ocs(freq, sync, offset)` est l'une des sources de base permettant de créer de la texture. Son premier argument, *freq*, contrôle la densité des bandes (par simplicité, on utilise souvent des entiers naturels, par exemple `osc(40,0)`). Le deuxième, *sync*, règle la vitesse de défilement : comme il est multipliépar `time` et  `freq`, plus la fréquence est élevée, pls le défilement sera rapide même si *sync* reste inchangé. Enfin, le troisième paramètre, *offset*, varie de 0 à PI*2 et applique un décalage de phase qui introduit et fait évoluer la couleur dans le motif.
-
-D'autres types de texture : Noise; Voronoi.
-
-> Voici une image d'un tampon de sortie : `(o0)`
-
-![Image d'un exemple de oscillator](../../../../images/oscillator.gif)
-
-D'autres fonctions utilisées pour travailler les textures sont `thresh()`, `posterize(bins, gamma)` et `pixelate()`
-
-La fonction `render()` permet d'afficher les quatres tampons de sortie : `o0` en haut à gauche, `o1` en bas à gauche, `o2` en haut à droite et `o3` en bas à droite.
-
-* `.kaleid(nSides)` : Effet Kaléiscope effect avec répétition `nSides`
-
-#### Noise
-
-`noise(scale, offset)`
-
-Tout comme `osc()`, la fonction `noise(scale, offset)` fait partie des sources fondamentales de Hydra : elle produit une texture visuelle basée sur une variante du bruit de Perlin (Perlin Noise).
-
-#### Voronoi
-
-`voronoi(scale, speed, blending)` est une source pour générer un diagramme de Voronoi.
-
-![Image d'un exemple de noise et de voronoi](../../../../images/novo.png)
-
-### [Geometry](#geometry)
-
-#### Formes (shapes)
-
-`shape(sides, radius, smoothing)` génère un polygon dont le nombre de côtés est défini par *sides*. *radius* modifie la taille de la forme. *smoothing* définit le dégradé de la forme, où 1 pour des contours flous et proche de 0 pour des contours nets.
-
-> Voici un exemple de shapes
-
-![Image d'un exemple de shapes](../../../../images/shapes.png)
-
-> La répétition :
-
-`.scale(amount, xMult, yMult)`
-
-`.repeat(repeatX, repeatY, offsetX, offsetY)`
-
-![Image d'un exemple de repeat](../../../../images/repeat.png)
+* Textures : Oscillator, Noise, Voronoi
+* Geometry : Shapes, Kaleid, Scaling et Feedback
+* Modulation : Modulate (Luma, Feedback, x et y), ModulateHue, ModulateScale (Basics, Application for Repetition), ModulatePixelate
+* Colors : Gradient, Oscillator, Color Operation (hue, colorama, luma), Color Remapping (Mapping intensity to palette, Using coolors)
+* Layers 
+* Arithmetic : Normalization, Blending
+* Motions : Low Frquency Oscillator
+* Feedback : Layering, Scaling
+* Custom GLSL : setFunction, Scale et Rotate, Chroma Key, Ray Marching
 
 ## Sources
 
