@@ -182,7 +182,34 @@ func _on_body_entered(body):
         queue_free()
 ```
 
+#### Création du score
 
+Créer un nouveau script nommé Global :
+```gdscript
+extends Node
+
+var score = 0
+```
+
+Dans Godot, Projet -> Paramètres du projet -> Généraux -> Sélectionner un Script/Scène -> Global.gd pour que le script soit globalement accessible.
+![Global](../../images/score.PNG)
+
+Ajoute un nœud Label puis ajoute un script à celui-ci :
+```gdscript
+extends Label
+
+func _process(delta):
+	self.text = "Score : " + str(Global.score)
+```
+
+Modifie _on_body_entered dans pellet.gd :
+```gdscript
+func _on_body_entered(body):
+	if body is Player:
+		Global.score += 10
+		pellet_eaten.emit(self)
+		queue_free()
+```
 
 #### Section fantômes
 
