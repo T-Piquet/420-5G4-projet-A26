@@ -114,7 +114,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## Étape 4 - Créer la scène de notre jeu
+## Étape 4 - Créer la scène principale de notre jeu
 1. Téléchargez le paquet de [Brackeys](https://brackeysgames.itch.io/brackeys-platformer-bundle). 
 
     Nous allons utiliser son paquet pour créer notre jeu. Il est très complémentaire puisqu'il inclut sons, musique, dessins de personnages, et des tuiles pour créer notre paysage du jeu.
@@ -140,19 +140,48 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 5. Double-cliquez sur *Node2D* dans la section *Scène* pour changer de nom à *Jeu*. Ce noeud principal est notre racine du jeu.
 
 
-6. Cliquez sur l'onglet *Scène* en-haut de l'écran, et sur *Enregistrer la scène* 
+6. En-haut de l'écran, cliquez sur l'onglet *Scène* et sur *Enregistrer la scène* 
 </br> (Raccourci clavier : Ctrl + S).
 
 
-7. Sauvegarder le fichier dans le dossier *scenes*. 
+7. Sauvegardez le fichier dans le dossier *scenes*. 
 
 8. Cliquez sur *Enregistrer*. Dans la section *Système de fichiers*, le fichier apparaît sous *scenes*.
 
 ![Photo](/420-5G4/images/CreerScenes/scene_jeu_sous_scenes.png)
 
+</br>
+
+## Étape 5 - Dessiner le paysage de notre jeu
+1. Dans la section *Scène*, clique-droit sur la souris sur *Jeu* (Raccourci : Ctrl+A). 
+</br> Cliquez sur *+ Ajouter un noeud enfant...*
+
+![Photo](/420-5G4/images/DessinerPaysage/ajouter_noeud_enfant_jeu.png)
 
 
+2. Cherchez dans la barre de recherche *TileMapLayer*. Cliquez *Créer*.
 
+![Photo](/420-5G4/images/DessinerPaysage/chercher_tilemaplayer.png)
+
+
+3. Sélectionnez *TileMapLayer* pour afficher ses propriétés dans la section droite de l'écran dans l'onglet *Inspecteur*.
+
+4. Cliquez sur la petite flèche pour afficher le menu de la propriété *Tile Set*. Choississez *TileSet* sous *Nouveau*.
+
+![Photo](/420-5G4/images/DessinerPaysage/tilemaplayer_petite_fleche.png)
+
+
+5. 
+
+6. 
+
+7. 
+
+8. 
+
+9. 
+
+10. 
 
 
 ---------------------------------------------------------------------------
@@ -193,7 +222,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## Étape 5 - Créer notre personnage
+## Étape 7 - Créer notre personnage
 1. Pour créer notre personnage, on va créer une nouvelle scène. Cliquez sur *+* à côté de l'onglet *jeu*.
 
 ![Photo](/420-5G4/images/CreerPersonnage/ajouter_scene.png)
@@ -229,7 +258,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## Étape 6 - Ajouter de l'animation à notre personnage
+## Étape 8 - Ajouter de l'animation à notre personnage
 
 1. Das la section des propriétés, cherchez la propriété *Sprite Frames*. Cliquez sur la petite flèche, un menu apparaît. Sélectionnez *SpriteFrames*.
 
@@ -285,7 +314,7 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## Étape 7 - Collision avec l'univers du jeu
+## Étape 9 - Collision avec l'univers du jeu
 1. Pour que le personnage puisse interagir avec l'univers du jeu, on va l'ajouter une collision. Clique-droit sur la souris sur *CharacterBody2D* et cliquez sur *+ Ajouter un noeud enfant*.
 
 2. Cherchez dans la barre de recherche *CollisionShape2D* pour la sélectionner.
@@ -313,17 +342,14 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## 8. Ajouter notre personnage dans la scène du jeu
+## 10. Ajouter notre personnage dans la scène du jeu
 1. 
 
 
 </br>
 
-## 9. Ajouter des actions à notre personnage
+## 11. Ajouter des actions à notre personnage
 
-</br>
-
-## 10. Ajouter des actions
 
 
 
