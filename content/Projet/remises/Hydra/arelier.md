@@ -49,4 +49,46 @@ Afficher `noise(scale, speed)` sur `o0` dans une couleur de votre choix *autre q
 
 ___
 
-### Atelier 3 - 
+### Atelier 3 - Plusieurs Affichages
+
+En utilisant les ateliers précédents ou d'autres réglages, affichez deux `osc()` (ou même quatre) différents en même temps sur deux tampons (`o0` et `o1`) avec `render()`.
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+![atelier 3](../../../../images/atelier3.gif)
+
+{{% /expand %}}
+
+___
+
+### Atelier 4 - Mélanger des textures
+
+En utilisant l'atelier 1 et l'atelier 2, combinez-les directement dans la même chaîne.
+
+> [!info]
+> Il y a plusieurs fonction pour mélangerdes textures :
+> * `.blend(texture, amount)`;
+> *` .mult(texture, amount)`;
+> * d'autres
+
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+![atelier 4](../../../../images/atelier4.gif)
+
+{{% /expand %}}
+
+___
+
+### Atelier 5 - Illustion d'optique
+
+Créez une illusion d'optique (ex. mouvement continu) en combinant des motifs géométriques (`osc()`, `voronoi()`, `shape()`) avec des transformations (`.rotate()`,` .scale()`, `.scroll()`, `kaleid()`)
+
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+Dans ce exemple, j'utilise `.modulateRotate() `et `.pixelate()`
+
+![atelier 5](../../../../images/atelier5.gif)
+
+{{% /expand %}}
