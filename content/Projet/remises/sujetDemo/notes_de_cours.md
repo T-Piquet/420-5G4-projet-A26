@@ -25,8 +25,3 @@ weight = 2
 * ### Hiérarchie mémoire et principe de localité
 * ### Fonctionnement des caches et politiques d'écriture
 * ### Cohérence des caches et accès mémoire en multiprocesseur (facultatif)
-
-## 5. Explications et instructions sur l'atelier
-* ### Objectifs et préparation de l'atelier
-* ### Différents tests de vitesse en changeant des paramètres mémoire
-* ### Protocole d'exécution et analyse des résultats

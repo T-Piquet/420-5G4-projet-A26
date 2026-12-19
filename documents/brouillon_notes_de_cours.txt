@@ -1,25 +1,60 @@
 Notes de cours
 
-1. Un peu d'histoire
-- Quand
-- Comment
-- Pourquoi
-- Où
+1. Introduction
+En développement logiciels, on passe la plupart de son temps à coder, 
+à monter des API ou à choisir le bon framework sans trop se soucier de ce 
+qui se passe tout en bas de la pile, sur le processeur (CPU). 
+Pourtant, deux programmes qui font exactement la même chose sur papier 
+peuvent avoir des vitesses d'exécution complètement différentes, 
+juste à cause de la façon dont ils interagissent avec le matériel et la mémoire.
 
-2. Grande famille et marques des CPUs
+Comprendre comment fonctionne un CPU, 
+ce n'est pas juste pour les ingénieurs en électronique : c'est un atout concret en développement 
+pour écrire du code plus performant.
+
+Dans ces notes de cours, on va d'abord revenir brièvement sur l'origine des premiers microprocesseurs 
+et faire le tour des grandes familles actuelles (x86-64(AMD), ARM et RISC-V). 
+Ensuite, on verra comment les principales composantes internes d'un CPU intéragissent entre elles, 
+avant d'approfondir le cœur du sujet : la gestion de la mémoire, la hiérarchie des caches et les politiques d'écriture. 
+À la fin de ta lecture, tu auras toutes les connaissances pour faire l'atelier sur les CPUs.
+
+2. Un peu d'histoire
+Avant d'entrer dans le vif du sujet, parlons un peu de l'arriver des microprocesseurs : comprendre pourquoi il a 
+été inventé va aider à mieux saisir comment il fonctionne aujourd'hui.
+Avant d'entrer dans le vif du sujet, ça vaut la peine de revenir un peu sur l'arrivée des microprocesseurs, 
+parce que comprendre pourquoi ils ont été inventés aide vraiment à saisir comment ils fonctionnent aujourd'hui.
+Le grand tournant des CPUs arrive le 15 novembre 1971, quand Intel lance l'Intel 4004, 
+considéré comme le tout premier microprocesseur grand public,
+même si l'idée existait déjà depuis la fin des années 1960 avec le projet militaire MP944 
+de l'avion de chasse F-14 Tomcat (achevé en 1970) et le TMS 1000 de Texas Instruments (sorti en 1974). 
+Tout ça s'est passé dans la Silicon Valley, en Californie, chez Intel, 
+mais l'idée est en fait venue du Japon : le fabricant de calculatrices Busicom 
+avait commandé 12 puces spécialisées différentes pour sa nouvelle gamme de bureau. 
+Trouvant cette approche beaucoup trop complexe et coûteuse, 
+l'ingénieur Marcian Ted Hoff a proposé une idée toute simple mais révolutionnaire : remplacer ces 12 puces dédiées par
+une seule puce générique et programmable qui s'adapte au logiciel qu'on charge en mémoire. 
+Grâce aux progrès de la miniaturisation sur silicium (la technologie LSI, pour Large-Scale Integration), 
+l'équipe menée par Federico Faggin, Ted Hoff, Stanley Mazor et Masatoshi Shima
+a réussi l'exploit de rentrer 2 300 transistors sur un carré de 12 mm² qu'on apelle aujourd'hui microprocesseur. 
+Ce processeur 4 bits tournait à environ 740 kHz, des statistiques qui semblent minuscules de nos jours, 
+mais c'est cela ce qui a donné les débuts à la micro-informatique moderne.
+
+3. Grande famille et marques des CPUs
 - AMD (Intel, Ryzen, Xeon, etc)
 - AMR (Apple, Android et autres téléphones)
 - RISC-V (Open source)
 
-3. Composantes d'un CPU et leurs liens
+4. Composantes d'un CPU et leurs liens
 - Control unit ->  MMU
 - ALU
 - Cache L2
 - Register File -> LSU -> Cache L1
 - Memory Controller -> PPL
 
-4. Explications détaillées sur la gestion de la mémoire dans un CPU
+5. Explications détaillées sur la gestion de la mémoire dans un CPU
 - Hiérarchie mémoire et principe de localité
 - Fonctionnement des caches et politiques d'écriture
 - Cohérence des caches et accès mémoire en multiprocesseur (facultatif)
+
+6. Conclusion
 
