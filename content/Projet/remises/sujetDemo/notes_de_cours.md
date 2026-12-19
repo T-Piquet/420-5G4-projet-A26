@@ -47,7 +47,7 @@ Développée en 2010 à Berkeley, RISC-V est une architecture RISC **open source
 
 Un processeur reçoit des instructions provenant de la mémoire vive (RAM) ou du stockage, qui circulent jusqu'à lui via des canaux de communication appelés **bus**. Pour exécuter ces instructions en continu selon le cycle d'instruction, plusieurs composantes internes travaillent ensemble à l'intérieur de chaque cœur.
 
-![Composantes d'un CPU](../../../../images/image_notes_1.png)
+![Composantes d'un CPU](../../../../static/images/image_notes_1.png)
 
 ### Unité de commande (Control Unit) et décodeur d'instructions
 
@@ -67,7 +67,7 @@ Les registres sont des zones de mémoire à très haute vitesse (de 32 ou 64 bit
 - **MDR (ou MBR)** : les données échangées avec la mémoire.
 - **ACC (Accumulateur)** : le résultat des opérations de l'ALU.
 
-![Registres du CPU](../../../../images/image_notes_2.png)
+![Registres du CPU](../../../../static/images/image_notes_2.png)
 
 Les transferts de données entre le CPU et la mémoire externe sont orchestrés via les bus (et gérés par l'unité de chargement/stockage, ou *Load/Store Unit*). Pour éviter de devoir constamment attendre la RAM, le CPU interroge d'abord le **cache L1** (niveau 1), la mémoire la plus proche du cœur et la plus rapide. Généralement d'une taille d'environ 64 Ko par cœur, il est divisé en deux parties : le cache d'instructions (L1i) et le cache de données (L1d).
 
@@ -81,7 +81,7 @@ En parallèle, la **MMU** (*Memory Management Unit*) assure la traduction des ad
 
 Enfin, toutes les opérations internes du CPU sont rythmées par une horloge qui génère des impulsions régulières. Sa fréquence, mesurée en gigahertz (GHz), indique le nombre de milliards de cycles que le processeur peut effectuer par seconde. Sur les processeurs modernes, le **pipeline** (exécution de plusieurs cycles en parallèle) et le multitâche matériel (Hyper-Threading chez Intel, SMT chez AMD) permettent d'exploiter encore mieux chaque cœur.
 
-![Pipeline du CPU](../../../../images/image_notes_3.png)
+![Pipeline du CPU](../../../../static/images/image_notes_3.png)
 
 Voici les 5 étapes classiques (*stages*) d'un pipeline RISC (comme celui du processeur 5-stage dans Ripes) :
 
@@ -99,13 +99,13 @@ Comme le montre la grille du bas, dès qu'une instruction passe à l'étape suiv
 
 Si les processeurs modernes exécutent des milliards d'opérations par seconde, leur principal problème n'est généralement pas leur puissance de calcul, mais le temps qu'ils passent à attendre les données. Aller chercher une information dans la mémoire vive (RAM) peut prendre des centaines de cycles d'horloge, durant lesquels le cœur du processeur reste inactif. Pour contourner ce temps d'attente, les architectures modernes reposent sur trois piliers : une hiérarchie mémoire à plusieurs niveaux, l'exploitation du principe de localité et des politiques d'écriture adaptées.
 
-![Gestion de la mémoire](../../../../images/image_notes_4.png)
+![Gestion de la mémoire](../../../../static/images/image_notes_4.png)
 
 ### 4.1 Hiérarchie mémoire
 
 Il est techniquement impossible de fabriquer une seule mémoire qui soit à la fois immense, ultra-rapide et peu coûteuse. Les CPU organisent donc la mémoire sous forme de pyramide afin d'équilibrer vitesse, capacité et coût :
 
-![Pyramide de la hiérarchie mémoire](../../../../images/image_notes_5.png)
+![Pyramide de la hiérarchie mémoire](../../../../static/images/image_notes_5.png)
 
 - **Registres** : situés directement dans le cœur du processeur, ils offrent un accès quasi instantané, mais leur capacité se limite à quelques emplacements mémoire.
 - **Cache L1** : le plus proche de chaque cœur et le plus rapide (latence de seulement quelques cycles). Il est divisé en deux zones spécialisées : L1i pour les instructions et L1d pour les données, avec une taille de base de 16 Ko à 128 Ko par cœur.
@@ -129,13 +129,13 @@ Un cache ne représente qu'une minuscule fraction de la taille de la RAM. S'il r
 
 La localité temporelle (localité dans le temps) signifie qu'une donnée consultée à un instant donné a de très fortes chances d'être réutilisée peu de temps après. C'est le cas d'un compteur de boucle, d'une variable de cumul ou, dans un jeu vidéo, de la position d'un personnage recalculée 60 fois par seconde. En conservant ces données stockées dans le cache, le CPU évite des allers-retours répétés et coûteux vers la RAM.
 
-![Localité temporelle](../../../../images/image_notes_6.png)
+![Localité temporelle](../../../../static/images/image_notes_6.png)
 
 #### Localité spatiale
 
 La localité spatiale (localité dans l'espace) signifie que si un programme lit une adresse mémoire, il va probablement lire les adresses voisines dans les cycles suivants, comme les éléments consécutifs d'un tableau. Pour tirer parti de cette habitude, le cache ne transfère jamais un octet isolé depuis la RAM : il déplace des blocs contigus complets appelés **lignes de cache** (*cache lines*), généralement de 64 octets. De cette façon, dès le premier accès au début d'un tableau, les éléments adjacents sont déjà chargés dans le cache.
 
-![Localité spatiale](../../../../images/image_notes_7.png)
+![Localité spatiale](../../../../static/images/image_notes_7.png)
 
 #### Impact concret sur la performance du code
 
@@ -143,11 +143,11 @@ Ces deux principes expliquent pourquoi deux algorithmes effectuant exactement le
 
 - **Parcours de matrice (lignes vs colonnes)** : par exemple, en C ou C++, une matrice est stockée en mémoire ligne par ligne (*row-major*). Une ligne de cache de 64 octets peut contenir 8 nombres `double`. Une boucle qui parcourt la matrice par ligne subit 1 miss sur le premier élément, puis enchaîne 7 hits rapides, atteignant 87,5 % de hit rate sans trop d'effort. À l'inverse, une boucle qui parcourt par colonne saute d'une ligne mémoire à l'autre à chaque itération : chaque lecture touche une nouvelle ligne de cache, ce qui peut provoquer un miss presque systématique et rendre l'exécution jusqu'à 10 fois plus lente. Inverser l'ordre des boucles suffit souvent à corriger le problème dans un code.
 
-  ![Parcours de matrice](../../../../images/image_notes_8.png)
+  ![Parcours de matrice](../../../../static/images/image_notes_8.png)
 
 - **Organisation des données en mémoire** : les tableaux contigus exploitent idéalement la localité spatiale, contrairement aux listes chaînées ou aux objets éparpillés sur le tas (*heap*). C'est pourquoi les moteurs de jeux modernes privilégient une conception orientée données (*Data-Oriented Design*, comme les systèmes ECS - *Entity Component System*), regroupant par exemple toutes les positions dans un même bloc continu afin de maximiser les cache hits.
 
-  ![Data-Oriented Design](../../../../images/image_notes_9.png)
+  ![Data-Oriented Design](../../../../static/images/image_notes_9.png)
 
 ### 4.3 Politiques d'écriture
 
@@ -163,7 +163,7 @@ Tant que le CPU ne fait que lire, la gestion du cache reste simple. En revanche,
 - **Write-Allocate** : le cache alloue une ligne, charge le bloc depuis la RAM, puis y effectue l'écriture. C'est très rentable si la donnée est réutilisée rapidement, mais cela peut causer une **pollution du cache** (évincer des données utiles pour une donnée qui ne sera plus relue).
 - **No-Write-Allocate** : l'écriture contourne le cache et part directement vers le niveau inférieur ou la RAM. Cela évite la pollution du cache, mais entraînera un miss si le programme relit cette adresse peu après.
 
-![Politiques d'écriture](../../../../images/image_notes_10.png)
+![Politiques d'écriture](../../../../static/images/image_notes_10.png)
 
 ---
 
