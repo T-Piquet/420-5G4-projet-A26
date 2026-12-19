@@ -68,11 +68,13 @@ En utilisant l'atelier 1 et l'atelier 2, combinez-les directement dans la même 
 > [!info]
 > Il y a plusieurs fonction pour mélangerdes textures :
 > * `.blend(texture, amount)`;
-> *` .mult(texture, amount)`;
+> * ` .mult(texture, amount)`;
 > * d'autres
 
 
 {{% expand title="Exemple d'affichage : " %}} 
+
+L'exemple utilise `osc(o0)`et `osc(o2)`.
 
 ![atelier 4](../../../../images/atelier4.gif)
 
@@ -87,8 +89,12 @@ Créez une illusion d'optique (ex. mouvement continu) en combinant des motifs g�
 
 {{% expand title="Exemple d'affichage : " %}} 
 
-Dans ce exemple, j'utilise `.modulateRotate() `et `.pixelate()`
+Dans ce exemple, j'utilise `.modulateRotate() `, `.pixelate()` et `.colorama()`.
 
 ![atelier 5](../../../../images/atelier5.gif)
 
 {{% /expand %}}
+
+___
+
+Atelier 6 - 
