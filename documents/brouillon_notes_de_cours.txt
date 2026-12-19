@@ -134,9 +134,43 @@ WB — Write Back (Écriture du résultat) : Le résultat final (provenant de l'
 Comme le montre la grille du bas, dès qu'une instruction passe à l'étape suivante, 
 une nouvelle instruction entre dans le pipeline, ce qui permet d'exécuter plusieurs étapes en parallèle à chaque cycle d'horloge.
 
-4. Explications détaillées sur la gestion de la mémoire dans un CPU
-- Hiérarchie mémoire et principe de localité
-- Fonctionnement des caches et politiques d'écriture
+4. Gestion de la mémoire dans un CPU
+Si les processeurs modernes exécutent des milliards d'opérations par seconde, leur principal problème 
+n'est généralement pas leur puissance de calcul, mais le temps qu'ils passent à attendre les données. 
+Aller chercher une information dans la mémoire vive (RAM) peut prendre des centaines de cycles d'horloge, 
+durant lesquels le cœur du processeur reste inactif. Pour contourner ce temps d'attente, 
+les architectures modernes reposent sur trois piliers : une hiérarchie mémoire à plusieurs niveaux, 
+l'exploitation du principe de localité et des politiques d'écriture adaptées.
+
+*image_notes_4
+
+4.1 Hiérarchie mémoire
+Il est techniquement impossible de fabriquer une seule mémoire qui soit à la fois immense, ultra-rapide et peu coûteuse. 
+Les CPU organisent donc la mémoire sous forme de pyramide afin d'équilibrer vitesse, capacité et coût :
+
+*image_notes_5
+
+Registres : situés directement dans le cœur du processeur, ils offrent un accès quasi instantané, mais leur capacité se limite à quelques d'emplacements mémoire.
+Cache L1 : le plus proche de chaque cœur et le plus rapide (latence de seulement quelques cycles). 
+Il est divisé en deux zones spécialisées : L1i pour les instructions et L1d pour les données, avec une taille de base de 16 Ko à 128 Ko par cœur.
+Cache L2 : généralement unifié (il contient à la fois des données et des instructions) et dédié à un seul cœur. 
+Sa capacité varie de 256 Ko à 2 Mo par cœur, pour une latence de 4 à 10 cycles.
+Cache L3 : partagé entre tous les cœurs du processeur, il s'étend souvent de 2 Mo à 32 Mo (voire davantage sur certaines puces AMD ou Apple), 
+avec une latence de 10 à 40 cycles. Il sert à la fois de dernier mur de sécurité avant la RAM et de pont rapide pour échanger des données entre cœurs.
+Mémoire vive (RAM) et stockage (SSD/HDD) : beaucoup plus vastes et économiques au gigaoctet, mais beaucoup plus lents.
+
+Lorsqu'un cœur demande une donnée, il commence toujours par interroger le cache L1. Si l'adresse s'y trouve, 
+c'est un succès de cache (cache hit) et la valeur est transmise aussitôt. Sinon, c'est un défaut de cache (cache miss) : 
+la recherche descend au L2, puis au L3, et enfin jusqu'à la RAM. Une fois la donnée récupérée, 
+elle est recopiée dans les niveaux supérieurs afin d'être prête pour les prochains accès.
+
+Les fabricants choisissent comment les données cohabitent entre ces niveaux grâce aux politiques d'inclusion : 
+dans une hiérarchie inclusive, tout ce qui se trouve en L1 est aussi présent en L2/L3 ; 
+dans une hiérarchie exclusive, un bloc n'existe que dans un seul niveau à la fois ; 
+et dans une approche hybride (NINE, Non-Inclusive Non-Exclusive), aucune règle stricte est imposée.
+
+
+
 
 Conclusion
 

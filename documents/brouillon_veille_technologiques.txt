@@ -6,3 +6,6 @@ Sources:
 - Comment utiliser Ripes RISC-V Simulator: https://www.youtube.com/watch?v=rlB8aeXDpc0
 - Histoire des CPU : https://www.youtube.com/watch?v=rALIaNYejHc
 - Grandess familles des CPUs : https://www.youtube.com/watch?v=7xWaijDmKDY
+- Hiérarchie mémoire : https://www.youtube.com/watch?v=7yrK_9PderQ
+- Fonctionnement mémoire (cache): https://www.youtube.com/watch?v=zF4VMombo7U et https://www.youtube.com/watch?v=wfVy85Dqiyc
+- Inspiration atelier : https://www.youtube.com/watch?v=G3d9GVcdg0Y
