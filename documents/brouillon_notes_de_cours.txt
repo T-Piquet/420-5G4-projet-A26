@@ -69,12 +69,74 @@ Déjà adoptée par des géants comme Google (puce de sécurité OpenTitan), Qua
 elle gagne vite du terrain en recherche et en éducation, c'est d'ailleurs sur RISC-V que nous travaillerons dans l'aetlier Ripes.
 
 3. Composantes d'un CPU et leurs liens
+Un processeur reçoit des instructions provenant de la mémoire vive (RAM) ou du stockage, 
+qui circulent jusqu'à lui via des canaux de communication appelés bus. 
+Pour exécuter ces instructions en continu selon le cycle d'instruction, 
+plusieurs composantes internes travaillent ensemble à l'intérieur de chaque cœur
 
+*image_notes_1
+
+Unité de commande (Control Unit) et décodeur d'instructions
+L'unité de commande (ou de contrôle) est chargée de gérer les instructions 
+et de coordonner le flux de données entre le processeur et le reste de l'ordinateur. 
+Elle intègre un décodeur d'instructions, qui interprète chaque instruction reçue et la convertit 
+en micro-opérations envoyées aux autres composantes du CPU.
+
+ALU (Arithmetic Logic Unit)
+L'unité arithmétique et logique exécute les calculs 
+de base (additions, soustractions, multiplications, divisions), 
+les comparaisons et les opérations logiques (AND, OR, NOT, XOR) 
+sur les données qu'elle récupère dans les registres. 
+Elle agit selon les instructions reçues de l'unité de commande, puis renvoie le résultat dans un registre.
+
+Banc de registres (Register File), LSU et Cache L1
+Les registres sont des zones de mémoire à très haute vitesse (de 32 ou 64 bits 
+sur les ordinateurs modernes) qui stockent les données en cours de traitement. 
+Parmi les principaux, on retrouve:
+PC (Program Counter) : l'adresse de la prochaine instruction à traiter.
+MAR : l'adresse de l'instruction ou de la donnée en cours d'exécution.
+CIR : l'instruction actuellement décodée et exécutée.
+MDR (ou MBR) : les données échangées avec la mémoire.
+ACC (Accumulateur) : le résultat des opérations de l'ALU.
+
+*image_notes_2
+
+Les transferts de données entre le CPU et la mémoire externe sont orchestrés 
+via les bus (et gérés par l'unité de chargement/stockage, ou Load/Store Unit). 
+Pour éviter de devoir constamment attendre la RAM, le CPU interroge d'abord le cache L1 (niveau 1), 
+la mémoire la plus proche du cœur et la plus rapide. Généralement d'une taille d'environ 64 Ko par cœur, 
+il est divisé en deux parties : le cache d'instructions (L1i) et le cache de données (L1d).
+
+Cache L2 (et L3) et MMU
+Si une donnée ou une instruction ne tient pas dans le cache L1, 
+le processeur se tourne vers le cache L2 (typiquement de 250 Ko à 32 Mo), 
+un peu moins rapide que le L1 mais bien plus rapide que la RAM. 
+S'ajoute souvent un cache L3 (4 Mo à 50 Mo), partagé entre tous les cœurs. 
+(En parallèle, la MMU — Memory Management Unit — assure la traduction des adresses 
+virtuelles en adresses physiques et la protection mémoire entre les programmes.)
+
+Horloge (Clock) et synchronisation
+Enfin, toutes les opérations internes du CPU sont rythmées par une horloge qui génère des impulsions régulières. 
+Sa fréquence, mesurée en gigahertz (GHz), indique le nombre de milliards de cycles 
+que le processeur peut effectuer par seconde. Sur les processeurs modernes, 
+le pipeline (exécution de plusieurs cycles en parallèle) et le multitâche 
+matériel (Hyper-Threading chez Intel, SMT chez AMD) permettent d'exploiter encore mieux chaque cœur.
+
+*image_notes_3
+
+Voici les 5 étapes classiques (stages) d'un pipeline RISC (comme celui du processeur 5-stage dans Ripes) :
+IF — Instruction Fetch (Lecture de l'instruction) : Le CPU récupère la prochaine instruction en mémoire à l'adresse indiquée par le Program Counter (PC).
+ID — Instruction Decode (Décodage) : L'instruction est décodée pour identifier l'opération à faire et lire les valeurs nécessaires dans le banc de registres (Register File).
+EX — Execute (Exécution) : L'ALU effectue le calcul arithmétique, logique ou calcule l'adresse mémoire cible.
+MEM — Memory Access (Accès mémoire) : Si l'instruction est une lecture (load) ou une écriture (store), le CPU accède à la mémoire de données (cache / RAM).
+WB — Write Back (Écriture du résultat) : Le résultat final (provenant de l'ALU ou de la mémoire) est réécrit dans le registre de destination.
+
+Comme le montre la grille du bas, dès qu'une instruction passe à l'étape suivante, 
+une nouvelle instruction entre dans le pipeline, ce qui permet d'exécuter plusieurs étapes en parallèle à chaque cycle d'horloge.
 
 4. Explications détaillées sur la gestion de la mémoire dans un CPU
 - Hiérarchie mémoire et principe de localité
 - Fonctionnement des caches et politiques d'écriture
-- Cohérence des caches et accès mémoire en multiprocesseur (facultatif)
 
-5. Conclusion
+Conclusion
 
