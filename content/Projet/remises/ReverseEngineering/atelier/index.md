@@ -24,7 +24,7 @@ Puisque vous n'êtes pas en possession du code source, votre mission sera de com
 
 ### Le programme à analyser
 
-Voici le code source du programme. Sans y prêter attention (c'est la réponse, après tout), enregistrez le dans un fichier au nom de `menu.c` dans le répertoire de votre choix:
+Voici le code source du programme. Sans y prêter attention (c'est la réponse, après tout), enregistrez-le dans un fichier au nom de `menu.c` dans le répertoire de votre choix:
 
 ```c
 #include <stdio.h>
@@ -121,7 +121,7 @@ La commande `strings` affiche toutes les suites de caractères lisibles qui se t
 strings menu
 ```
 
-À travers le bruit de la sortie, on peut y reconnaitre des morceaux familiers :
+À travers le bruit de la sortie, on peut y reconnaître des morceaux familiers :
 
 ```
 1) Statut  2) Aide  0) Quitter
@@ -133,14 +133,14 @@ Option inconnue.
 Au revoir.
 ```
 
-Ce sont les chaines de caractères de notre programme. Déjà, il est possible d'inférer plusieurs détails concernant notre application:
+Ce sont les chaînes de caractères de notre programme. Déjà, il est possible d'inférer plusieurs détails concernant notre application:
 
 - Un "**Mode administrateur**" permettant potentiellement d'accéder à un "**Panneau admin**".
 - Le programme traite des options. Certaines peuvent être invalides, d'où le message "**Option inconnue**".
 
 _Et..._
 
-- Notre **code secret** ne fait pas partie des chaines de caractères.
+- Notre **code secret** ne fait pas partie des chaînes de caractères.
 
 Il est temps de passer à l'étape suivante, car `strings` ne nous dira jamais _comment_ le programme prend ses décisions. Pour ça, il nous faut lire sa logique.
 
@@ -148,18 +148,18 @@ Il est temps de passer à l'étape suivante, car `strings` ne nous dira jamais _
 
 ## Étape 2 - Ghidra
 
-Rendu open source en 2019 par la NSA ("National Security Agency" au États-Unis), Ghidra est un outil de reverse engineering gratuit et open source. Il est capable de:
+Rendu open source en 2019 par la NSA ("National Security Agency" aux États-Unis), Ghidra est un outil de reverse engineering gratuit et open source. Il est capable de:
 
 1. **Désassembler** un programme (transformer les octets en instructions machine)
 2. **décompiler** (retrouver un pseudo-code C à partir de ces instructions).
 
-Ce guide a été écrit avec la version `12.2` de Ghidra. L'interface pourrait légèrement varier si vous utiliser une version utltérieure, mais la méthode présentée reste la même.
+Ce guide a été écrit avec la version `12.2` de Ghidra. L'interface pourrait légèrement varier si vous utilisez une version ultérieure, mais la méthode présentée reste la même.
 
 ### 0. Installation
 
-L'installation de Ghidra peut être faite à partir du gestionnaire de paquet de votre distribution. (ex: `apt` pour Ubuntu, `pacman` pour Arch, etc..)
+L'installation de Ghidra peut être faite à partir du gestionnaire de paquets de votre distribution. (ex: `apt` pour Ubuntu, `pacman` pour Arch, etc.)
 
-La page [Github](https://github.com/NationalSecurityAgency/ghidra#install) du projet offre également une façon d'installer le binaire du logiciel directement.
+La page [GitHub](https://github.com/NationalSecurityAgency/ghidra#install) du projet offre également une façon d'installer le binaire du logiciel directement.
 
 ### 1. Lancer Ghidra
 
@@ -175,7 +175,7 @@ Ou...
 ghidra
 ```
 
-La première fois, Ghidra affiche une licence à accepter. Ensuite, vous devriez voir une page vide comme ci:
+La première fois, Ghidra affiche une licence à accepter. Ensuite, vous devriez voir une page vide comme ceci:
 ![Ghidra Début](./ghidra_debut.png)
 
 ### 2. Créer un projet
@@ -187,7 +187,7 @@ Avant de commencer à importer le nécessaire, il faut créer un projet:
 3. Choisissez un dossier et donnez un nom au projet (par exemple `atelier_re`), puis **Finish**.
 
 {{% expand title="Étapes" %}}
-1. Selectionner le type de notre projet:
+1. Sélectionner le type de notre projet:
    ![Sélection du type de projet](./ghidra_creation_projet_1.png)
 
 2. Choisir un répertoire:
@@ -212,9 +212,9 @@ Le fichier `menu` devrait maintenant apparaître dans votre projet.
 
 ![Fenêtre d'analyse](./ghidra_analyse.png)
 
-Le processus peut prendre quelques temps. Pendant l'analyse, Ghidra retrouve les fonctions, les chaînes de caractères et les liens entre les deux.
+Le processus peut prendre quelque temps. Pendant l'analyse, Ghidra retrouve les fonctions, les chaînes de caractères et les liens entre les deux.
 
-### 5. Un coup d'oeil à la fenêtre
+### 5. Un coup d'œil à la fenêtre
 
 ![Survol du Code Browser](./ghidra_code_browser.png)
 À travers la panoplie de panneaux présentés par le CodeBrowser, nous allons nous concentrer sur ces trois :
@@ -229,11 +229,11 @@ Le processus peut prendre quelques temps. Pendant l'analyse, Ghidra retrouve les
 
 Notre programme compilé, revenons sur notre message de tout à l'heure : "Mode administrateur activé!". Le code qui gère la condition d'affichage de notre message se trouve forcément près de notre message dans la logique.
 
-### 1. Retrouver notre chaine de caractères
+### 1. Retrouver notre chaîne de caractères
 
-Dans le CodeBrowser, ouvrez le menu **Window > Defined Strings**. Ghidra affiche toutes les chaînes qu'il a trouvées dans le programme, avec leur adresse. C'est l'équivalent de `strings`, la commande que nous avons fait tout à l'heure.
+Dans le CodeBrowser, ouvrez le menu **Window > Defined Strings**. Ghidra affiche toutes les chaînes qu'il a trouvées dans le programme, avec leur adresse. C'est l'équivalent de `strings`, la commande que nous avons faite tout à l'heure.
 
-Dans le champ de filtre en bas du panneau, tapez `administrateur`. Vous devriez y trouver votre chaine de caracteres, associée à son addresse.
+Dans le champ de filtre en bas du panneau, tapez `administrateur`. Vous devriez y trouver votre chaîne de caractères, associée à son adresse.
 
 ```
 00102027    "Mode administrateur active!"
@@ -252,10 +252,9 @@ Double-cliquez sur la ligne. Le **Listing** se déplace à l'endroit où la cha�
 Une **référence croisée** ("cross-reference", ou **XREF**) permet de savoir quelle partie du programme utilise cette donnée. Ici, la ligne XREF ressemble à ceci :
 ![Référence croisée](./ghidra_xref.png)
 
-Concentrons-nous sur cet affichage - elle est composée de
-Elle nous dit que la chaîne est utilisée par la fonction `FUN_00101159`, à l'adresse `001011b0`. Double-cliquez sur cette ligne : Ghidra saute directement dans le code qui utilise la chaîne.
+Concentrons-nous sur cet affichage : `XREF[2]` nous dit que la chaîne est utilisée à deux endroits, tous deux dans la fonction `FUN_00101159` (aux adresses `001011b0` et `001011b7`). Double-cliquez sur la première ligne : Ghidra saute directement dans le code qui utilise la chaîne.
 
-Si, malgré l'avertissement, vous avez porté attention au code de tout à l'heure. Peut-être que l'affichage de l'écran de décompilation commence à vous sembler familier...
+Si, malgré l'avertissement, vous avez porté attention au code de tout à l'heure, peut-être que l'affichage de l'écran de décompilation commence à vous sembler familier...
 
 ## Étape 4 - Lire et nettoyer le pseudo-code
 
@@ -303,7 +302,7 @@ La ligne la plus intéressante est le `if` qui ouvre la boucle :
 if ((premier == 0) || (premier = 0, choix != 0x1092)) {
 ```
 
-Comment lire la condition, de droite à gauche :
+Comment lire la condition, de gauche à droite :
 
 1. `premier == 0` : ce n'est **pas** le premier choix. Le `||` est alors déjà vrai et on entre directement dans le menu normal.
 2. Sinon, c'est le premier choix. La virgule exécute deux choses à la suite : `premier = 0` (le premier tour est maintenant passé), puis la comparaison `choix != 0x1092`.
@@ -317,11 +316,11 @@ else {
 }
 ```
 
-Enfin! **Le secret est la valeur `0x1092`**. Cela explique aussi le piège de la mise en situation : une fois `premier` à `0`, la comparaison avec `0x1092` n'est plus jamais refaite. C'est un mécanisme de sécurité pour multiples essais.
+Enfin! **Le secret est la valeur `0x1092`**. Cela explique aussi le piège de la mise en situation : une fois `premier` à `0`, la comparaison avec `0x1092` n'est plus jamais refaite. C'est un mécanisme de sécurité contre les essais multiples.
 
 ### 3. Convertir la valeur en décimal
 
-Contrairement à un nombre décimal, `0x1092` est écrit en **hexadécimal** (préfixe `0x`). Il font donc en déduire la valeur :
+Contrairement à un nombre décimal, `0x1092` est écrit en **hexadécimal** (préfixe `0x`). Il faut donc en déduire la valeur :
 
 1. Dans le **Decompile**, faites un clic droit sur `0x1092`.
 2. Choisissez **Set Equate...**. Ghidra propose la valeur dans plusieurs formats, dont le décimal.
@@ -340,7 +339,7 @@ Le code secret est donc **4242**.
 
 ## Étape 5 - Faire craquer le menu
 
-Suivant notre analyse, nous savons que le code `4242` active le mode administrateur **seulement** si il est entré en premier, avant toute option. C'est du bon travail mais maintenant on doit s'en assurer en éxecutant le programme.
+Suivant notre analyse, nous savons que le code `4242` active le mode administrateur **seulement** s'il est entré en premier, avant toute option. C'est du bon travail, mais maintenant on doit s'en assurer en exécutant le programme.
 
 ### 1. Le bon scénario
 
