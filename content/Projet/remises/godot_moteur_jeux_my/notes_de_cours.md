@@ -3,13 +3,12 @@ title = "Notes de cours"
 weight = 2
 +++
 
-</br>
-</br>
 
 Dans le cadre du cours, nous allons apprendre sur Godot, un des moteurs de jeu les plus populaires dans l'industrie du développement des jeux. Il peut rivaliser avec les autres moteurs de jeux commercials. 
 
 Tout d'abord, commençons avec un peu d'histoire sur les moteurs de jeu.
 
+</br>
 
 ## Introduction sur les moteurs de jeu
 ![Photo](/420-5G4/images/NotesCours/moteurs_de_jeux.png)
@@ -50,7 +49,6 @@ Voici quelques moteurs de jeu les plus connus :
 
 
 </br>
-</br>
 
 ## Tableau de comparaison entre moteurs de jeu
 | Moteur        | Open source | Licence                 | Langages de programmation | Usage typique                          | Plateformes        | Coùt                     |
@@ -68,33 +66,42 @@ Les redevances, qui sont appelées « royalties » en anglais, sont des revenus 
 
 
 </br>
-</br>
 
 ## Qu'est-ce que Godot?
 ![Photo](/420-5G4/images/Godot_logo.svg)
 
-Godot est un moteur de jeu qui sert principalement à développer des jeux vidéos (2D, 3D). Il peut même être utilisé pour créer des applications de bureau, mobile ou web. Ce qui est développé peut donc être sur n'importe quelle plateforme (ex. Linux, macOS, Windows, Android, iOS, web HTML5).
+Godot est un moteur de jeu qui sert principalement à développer des jeux vidéos (2D, 3D). Il est léger, simple et modulaire. Il peut même être utilisé pour créer des applications de bureau, mobile ou web. Ce qui est développé peut donc être sur n'importe quelle plateforme (ex. Linux, macOS, Windows, Android, iOS, web HTML5).
 
-Godot est open source sous la [licence MIT](https://docs.godotengine.org/fr/4.x/about/complying_with_licenses.html#doc-complying-with-licenses) sans conditions et sans redevances. Les utilisateurs de Godot sont donc propriétaires de leurs propres jeux. S'ils décident de vendre leurs jeux, Godot ne reçoit aucun revenus.
+Godot est open source sous la [licence MIT](https://docs.godotengine.org/fr/4.x/about/complying_with_licenses.html#doc-complying-with-licenses) sans conditions et sans redevances. Les utilisateurs de Godot sont propriétaires de leurs propres jeux. S'ils décident de vendre leurs jeux, Godot ne reçoit aucun revenus.
 
-Les utilisateurs peuvent aussi modifier à leur guise le moteur de jeu Godot pour l'adapter au développement de leurs jeux. Godot est amélioré et maintenu par sa communauté. Tout le monde peut contribuer à son amélioration. Il est financé par Godot Foundation, un organisme à but non lucratif. Il ne dépend pas d'une grande entreprise.
+Les utilisateurs modifient à leur guise le moteur de jeu Godot pour l'adapter au développement de leurs jeux. Il est amélioré et maintenu par sa communauté. Tout le monde peut contribuer à son amélioration. Il est financé par Godot Foundation, un organisme à but non lucratif. Il ne dépend pas d'une grande entreprise.
 
-</br>
+Comme un moteur de jeu est composé de plusieurs fonctionnalités, voici une liste brève ce qu'il peut éditer :
+- Code
+- Animation
+- Tilemap
+- Shaders
+- Débogueur
+
 </br>
 
 ## Qui a développé Godot
 Le moteur de jeu Godot a été développé par Juan Linietsky et Ariel Manzur, des développeurs logiciels situés à Buenos Aires en Argentine en 2001. Il a été initialement conçu pour des compagnies. Ensuite, en 2014, il a été réécrit et a été publié en logiciel libre.
 
 </br>
-</br>
 
 ## Langages de programmation utilisées
-C++, C#, GDScript
+C++, C# et GDScript sont les langages de programmation officielles, les plus utilisées et les plus supportées par la communauté de Godot. D'autres langages de programmation peuvent aussi être utilisées pour programmer avec une extension ajoutée l'API GDExtension, mais il n'y a pas beaucoup de support dans la communauté.
 
-Ce sont les langages de programmation les plus utilisées et les plus supportées par la communauté de Godot. D'autres langages de programmation peuvent aussi être utilisées pour programmer, mais il n'y a pas beaucoup de support dans la communauté.
+__GDScript__ </br>
+GDScript est un langage de programmation propre à l'éditeur de Godot. Il est inspiré de Python qui est simple à apprendre. La performance est moyenne, facile à utiliser et puisssant pour développer des jeux vidéos.
+
+__C#__ </br>
+L'utilisation de C# est 
+
+__C++__ </br>
 
 
-</br>
 </br>
 
 ## Pré-connaissances avant d'utiliser?
@@ -123,17 +130,17 @@ Les genres de jeux les plus développés regroupent les aventures en pixel art, 
 
 Voici une [liste sur le site officiel de Godot](https://godotengine.org/showcase/) que vous pouvez consulter.
 
-
 </br>
 </br>
 
 ## Installer Godot
-
 Plusieurs types de plateformes acceptent le téléchargement de Godot telles que :
 - Windows
 - MacOs
 - Linux
 - Navigateur Web (Godot Editor)
+
+Avant d'installer Godot sur la plateforme choisie, il est recommandé de vérifier la configuration requise de votre appareil dans la [documentation officielle de Godot](https://docs.godotengine.org/fr/4.x/about/system_requirements.html) et selon la version choisie.
 
 </br>
 
@@ -143,76 +150,157 @@ Tu peux aussi télécharger Godot sur itch.io, Steam et Epic Games si tu as déj
 
 Sur la plateforme officielle de Godot, tu peux choisir n'importe quelle version à télécharger, des anciennes versions au plus récente. Tu peux même télécharger plusieurs. Dans chaque version, on voit deux types de versions à télécharger. La première est la version standard de Godot avec GDScript. La deuxième est une version avec GDScript et C#. Cette version prend un peu plus d'espaces sur ton disque.
 
-![Photo](/420-5G4/images/NotesCours/telechargements_godot.png)
-
-
-</br>
-</br>
-
-
-## Vocabulaires Godot
-
-__Noeud__
-
-__Scène__
-
-__Arbre de scène__
-
-__Enfants__
-
-__Sprite2D__
-
-__Texture__
-
-__TileMap__
-
-__TileSet__
-
-__Tiles__
-
-__CollisionShape__
-2D ou 3D
-
-__Camera__
-2D ou 3D
-
-__Scripts__
-
-
-__Signal__
-
-__GDScript__
-
-__Palyer__
-
-
-
-
-
+![Photo](/420-5G4/images/TelechargerGodot/telechargements_godot.png)
 
 </br>
 </br>
-
 
 ## Principales sections du moteur de jeu Godot
-Voici un aperçu du moteur de jeu Godot après avoir l'installer sur notre ordinateur : 
 
-[INSÉRER IMAGE] - Sections encardés en rouge avec des chiffres (en-bas va expliquer c'est quoi l'encadré)
+##### __Gestionnaire de projet__
+Lorsque vous venez de télécharger Godot et vous l'ouvrez, le gestionnaire de projets est apparaît. Évidemment, il est également vide. 
 
+![Photo](/420-5G4/images/NotesCours/gestionnaire_projets_vide.png)
+
+Vous avez ces options-ci : 
+
+__*Créer un projet* :__ </br>
+Lorsque vous créez un nouveau projet, vous assigné un nom de projet, le chemin du projet et le choix entre trois types de rendu (Forward+, Mobile ou Compatibilité). C'est pour décider sur quelle type de plateforme vous désirez que votre appliction roule dessus. Il peut être changé plus tard. Vous indiquez également la contrôle de version Git ou aucun.
+
+![Photo](/420-5G4/images/NotesCours/creer_nouveau_projet.png)
+
+
+__*Importer un projet existant* :__ </br> 
+À partir de votre ordinateur, vous ouvrez un projet déjà existant et continuez à le développer dans Godot. 
+
+
+__*Scanner* :__ </br>
+L'option *Scanner* est pour que Godot cherche des projets Godot dans un dossier précis. Il est utile si vous cherchez un projet Godot dans un dossier très volumineux remplis de différents types de jeux et de projets.
+
+
+__*Bibliothèque d'assets* :__ </br>
+Par défaut, la bibliothèque d'assets n'est pas connecté à Internet par mesure de confidentialité et de sécurité. Il peut être activé et désactivé au milieu de l'écran dans le gestionnaire vide ou dans les paramètres.
+
+La bibliothèque assets est utile lorsque tu recherches des paquets pour commencer ton projet. Elle n'est pas exhaustive. Tu peux seulement trouver des paquets officiels de Godot. Tu peux trouver des assets gratuits sur des sites non officiels comme [Kenney](https://kenney.nl/) ou [Itch](https://itch.io/).
+
+Lorsque la bibliothèque est en ligne :
+
+![Photo](/420-5G4/images/NotesCours/biblio_assets_gestionnaire.png)
+
+
+__*Paramètres* :__ </br>
+Dans les paramètres, il n'y a pas beaucoup de paramètres, mais l'esentielle est présente. Vous pouvez changer de langue. La liste est exhaustive. Il y a plusieurs choix pour le thème de l'interface et pour l'échelle d'affichage. Le mode réseau est pour permettre Godot d'accéder à Internet. C'est ce paramètre que vous activez pour permettre à la *Bibliothèque d'assets* d'être en ligne. L'option de vérifier les mises à jour ou non est à votre choix également, ainsi que la convention de nommage des répertoires.
+
+![Photo](/420-5G4/images/NotesCours/parametres_gestionnaire.png)
+
+D'autres options sont offerts dans la colonne droite telles que trier, afficher l'édition du projet, l'exécuter, renommer, dupliquerm, gérer les étiquettes et supprimer les projets sont à la disposition de l'utilisateur.
 
 </br>
+
+##### __Vue 2D__
+Cette vue est l'éditeur d'animation pour créer des projets 2D. Lorsque nous ouvrons Godot pour la première fois, l'utilisateur est dirigé à cette vue. C'est l'espace de travail où on rassemble tous les éditeurs pour construire les interfaces d'un jeu 2D.
+
+Voici un aperçu de la vue 2D :
+
+![Photo](/420-5G4/images/NotesCours/editeur_godot_ouvert.png)
+
+1. __Onglets menus__ </br>
+
+2. __Scène__ </br>
+Cette section est un éditeur de scène où on créé les noeuds principaux et les noeuds enfants pour les relier entre eux. C'est dans cette section qu'on créé notre arbre de noeuds.
+
+3. __Système de fichiers__ </br>
+La section *Système de fichiers* affichent les fichiers du projet (scripts, assets, sons..).
+
+4. __Écrans principaux__
+Raccourcis aux différents écrans principaux. 
+
+5. __Zone d'affichage et d'édition (ViewPort)__ </br>
+ Cette section est où tu vois et construis tes interfaces de jeu.
+
+6. __Panneau inférieur (Bottom Panel)__ </br>
+Le panneau inférieur est une console composé du terminal, du débogueur, d'un éditeur audio, d'un éditeur d'animation et d'un éditeur shade. C'est où qu'on peut afficher également les ensembles de tuiles.
+
+7. __Boutons de contrôle__ </br>
+Il rassemble des boutons pour démarrer le jeu, suspendre le projet, arrêter le jeu, jouer une scène actuelle ou spécifique et changer le type de plateforme qu'on aimerait que le jeu ou l'application soit compatible avec. 
+
+8. __Inspecteur__ </br>
+Cette section est pour changer les propriétés des objets, par exemple, la position, la texture, la collision, et autres.
+
 </br>
 
-## Godot utilise des noeuds
-Noeuds
-Niveaux
+##### __Vue 3D__
+La vue 3D complémente le 2D où on trouve les éditeurs pour modifier les différents niveaux visuelles, les lumières et travailler sur la modélisation pour transformer les animations en 3D.
 
+![Photo](/420-5G4/images/NotesCours/vue_3D.png)
 
 </br>
+
+##### __Script__
+Dans cet écran, c'est l'éditeur de code où tu programmes toutes les actions des personnages ou des animations.
+![Photo](/420-5G4/images/NotesCours/ecran_script.png)
+
+</br>
+
+##### __Jeu__
+Cet écran est pour démarrer le jeu, mais c'est la même chose que si tu cliques sur le raccourci démarrer dans les boutons de contrôles. Lorsque tu le démarres, habituellement une fenêtre apparaît pour jouer le jeu.
+
+![Photo](/420-5G4/images/NotesCours/ecran_jeu.png)
+
+</br>
+
+##### __AssetLib__
+Dans cet écran, c'est la même chose que si tu étais dans la bibliothèque assets dans le gestionnaire des projets.
+![Photo](/420-5G4/images/NotesCours/ecran_assetlib.png)
+
+
 </br>
 
 ## Références ou commandes utiles à savoir
 (Shortcuts)
+
+
+</br>
+
+## Vocabulaires Godot
+
+__Noeud__ </br>
+
+
+__Scène__ </br>
+
+
+__Arbre de scène__ </br>
+
+
+__Enfants__ </br>
+
+
+__Sprite2D__ </br>
+
+__Texture__ </br>
+
+__TileMap__ </br>
+
+__TileSet__ </br>
+
+__Tiles__ </br>
+
+__CollisionShape__ </br>
+2D ou 3D
+
+__Camera__ </br>
+2D ou 3D
+
+__Scripts__ </br>
+
+
+__Signal__ </br>
+
+__GDScript__ </br>
+
+__Player__ </br>
+
 
 
 </br>
