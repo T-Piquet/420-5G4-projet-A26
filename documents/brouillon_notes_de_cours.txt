@@ -180,7 +180,7 @@ très fortes chances d'être réutilisée peu de temps après. C'est le cas d'un
 d'une variable de cumululation ou, dans un jeu vidéo, de la position d'un personnage recalculée 60 fois par seconde. 
 En conservant ces données stocké dans le cache, le CPU évite des allers-retours répétés et coûteux vers la RAM.
 
-image_notes_6
+*image_notes_6
 
 Localité spatiale
 La localité spatiale (localité dans l'espace) signifie que si un programme lit une adresse mémoire, 
@@ -189,7 +189,7 @@ Pour tirer parti de cette habitude, le cache ne transfère jamais un octet isol�
 il déplace des blocs contigus complets appelés lignes de cache (cache lines), généralement de 64 octets. 
 De cette façon, dès le premier accès au début d'un tableau, les éléments adjacents sont déjà chargés dans le cache.
 
-image_notes_7
+*image_notes_7
 
 Impact concret sur la performance du code
 Ces deux principes expliquent pourquoi deux algorithmes effectuant exactement le même calcul peuvent afficher des performances très différentes :
@@ -200,15 +200,40 @@ atteignant 87,5 % de hit rate sans effort trop d'effort. À l'inverse, une boucl
 chaque lecture touche une nouvelle ligne de cache, ce qui peut provoquer un miss presque systématique 
 et rendre l'exécution jusqu'à 10 fois plus lente. Inverser l'ordre des boucles suffit souvent à corriger le problème dans un code.
 
-image_notes_8
+*image_notes_8
 
 Organisation des données en mémoire : les tableaux contigus exploitent idéalement la localité spatiale, 
 contrairement aux listes chaînées ou aux objets éparpillés sur le tas (heap). C'est pourquoi les moteurs de 
 jeux modernes privilégient une conception orientée données (Data-Oriented Design, comme les systèmes ECS - Entity Component System), 
 regroupant par exemple toutes les positions dans un même bloc continu afin de maximiser les cache hits.
 
-image_notes_9
+*image_notes_9
 
+4.3 Politiques d'écriture
+Tant que le CPU ne fait que lire, la gestion du cache reste simple. En revanche, écrire une nouvelle valeur introduit un problème de cohérence : 
+si la donnée est modifiée dans le cache sans être immédiatement mise à jour en RAM, la mémoire principale conserve une ancienne valeur obsolète. 
+Dans un processeur multicœur, un autre cœur risquerait alors de lire une donnée périmée. 
+Les caches résolvent ce problème en combinant deux règles : une pour le Hit en écriture et une pour le Miss en écriture.
+
+En cas de Hit en écriture
+Write-Through (écriture immédiate) : toute écriture dans le cache est aussitôt propagée vers les niveaux inférieurs et la RAM. 
+La mémoire reste constamment synchronisée, ce qui simplifie le matériel, mais ralentit les écritures et alourdit le trafic sur le bus mémoire.
+Write-Back (écriture différée) : la modification se fait uniquement dans le cache, et le contrôleur passe le bit Dirty de la ligne à 1. 
+Ce bit de contrôle sert simplement de flag pour indiquer que la donnée présente dans le cache a été modifiée et ne 
+correspond plus à la version stockée en RAM (0 = identique à la RAM, 1 = modifiée). Tant que la ligne reste dans le cache, 
+plusieurs écritures peuvent s'y enchaîner sans toucher à la RAM. Ce n'est que lorsque la ligne doit être évincée que le contrôleur vérifie ce bit : 
+s'il vaut 1, il recopie alors les données modifiées vers la mémoire principale (writeback) avant de le remettre à 0.
+
+En cas de Miss en écriture
+Write-Allocate : le cache alloue une ligne, charge le bloc depuis la RAM, puis y effectue l'écriture. 
+C'est très rentable si la donnée est réutilisée rapidement, mais cela peut causer une pollution du cache 
+(évincer des données utiles pour une donnée qui ne sera plus relue).
+No-Write-Allocate : l'écriture contourne le cache et part directement vers le niveau inférieur ou la RAM. 
+Cela évite la pollution du cache, mais entraînera un miss si le programme relit cette adresse peu après.
+
+*image_notes_10
 
 Conclusion
+
+Sources
 
