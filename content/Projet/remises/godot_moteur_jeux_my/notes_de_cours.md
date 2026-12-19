@@ -91,16 +91,16 @@ Le moteur de jeu Godot a été développé par Juan Linietsky et Ariel Manzur, d
 </br>
 
 ## Langages de programmation utilisées
-C++, C# et GDScript sont les langages de programmation officielles, les plus utilisées et les plus supportées par la communauté de Godot. D'autres langages de programmation peuvent aussi être utilisées pour programmer avec une extension ajoutée l'API GDExtension, mais il n'y a pas beaucoup de support dans la communauté.
+C++, C# et GDScript sont les langages de programmation officielles, les plus utilisées et les plus supportées par la communauté de Godot. La performance est optimale si on les utilise interchangément. D'autres langages de programmation peuvent aussi être utilisées pour programmer avec une extension ajoutée l'API GDExtension, mais il n'y a pas beaucoup de support dans la communauté.
 
 __GDScript__ </br>
-GDScript est un langage de programmation propre à l'éditeur de Godot. Il est inspiré de Python qui est simple à apprendre. La performance est moyenne, facile à utiliser et puisssant pour développer des jeux vidéos.
+GDScript est un langage de programmation propre à l'éditeur de Godot. Il est inspiré de Python qui est simple à apprendre. La performance est moyennement rapide, facile à utiliser et puisssant pour développer des jeux vidéos. Elle a été créé pour utiliser le minimum de code pour développer et pour faire le moins d'intégrations, ce qui le rendait moins performant et moins efficace. Avant GDScript, il y avait une liste de problèmes.
 
 __C#__ </br>
-L'utilisation de C# est 
+L'utilisation de C# est récent dans Godot, donc il se peut qu'il y a encore des problèmes, mais la communauté est active, et peut recevoir facilement de l'aide. Elle est utilisée pour la performance, similaire à GDScript. Dans certains cas, elle est plus rapide.
 
 __C++__ </br>
-
+C++ peut être utilisé dans Godot avec une extension nommée GDExtension. Elle est plus rapide que C# et GDScript, mais elle n'est pas facile à programmer avec. Avec C++, la compilation doit être faite à chaque changement, ce qui rend le développement plus lent. Programmer dans cette langue demande plus de temps. 
 
 </br>
 
