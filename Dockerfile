@@ -1,5 +1,7 @@
 FROM ubuntu:latest
 
+# RUN sed -i 'http://|https://|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+
 # Install dependencies
 RUN apt update && \
     apt install -y wget git
