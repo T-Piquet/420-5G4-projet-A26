@@ -39,7 +39,7 @@ Apparue dans les années 1980 chez Acorn, ARM suit la philosophie **RISC** : des
 
 ### RISC-V
 
-Développée en 2010 à Berkeley, RISC-V est une architecture RISC **open source** et gratuite, sans redevance de licence. Elle fonctionne comme des Lego : un petit noyau d'instructions de base auquel on ajoute uniquement les extensions nécessaires, du simple capteur au processeur de serveur. Déjà adoptée par des géants comme Google (puce de sécurité OpenTitan), Qualcomm et Nvidia (GPU Blackwell), elle gagne vite du terrain en recherche et en éducation. C'est d'ailleurs sur RISC-V que nous travaillerons dans l'atelier Ripes.
+Développée en 2010 à Berkeley, RISC-V est une architecture RISC **open source** et gratuite, sans redevance de licence. Elle fonctionne comme des Lego : un petit noyau d'instructions de base auquel on ajoute uniquement les extensions nécessaires, du simple capteur au processeur de serveur. Déjà adoptée par des géants comme Google (puce de sécurité OpenTitan), Qualcomm et Nvidia (GPU Blackwell), elle gagne vite du terrain en recherche et en éducation. C'est d'ailleurs sur RISC-V que nous travaillerons dans l'atelier Ripes. 
 
 ---
 
