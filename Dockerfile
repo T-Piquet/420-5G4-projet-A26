@@ -12,4 +12,4 @@ RUN wget -O /tmp/hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.
 RUN mkdir /src/ ; cd /src
 
 # Set default command
-#CMD ["hugo", "version"]
+CMD ["hugo", "version"]
