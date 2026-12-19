@@ -278,47 +278,66 @@ Dans cet écran, c'est la même chose que si tu étais dans la bibliothèque ass
 |  Appliquer collision à une tuile | F           | F                    |
 |  Annuler collision à une tuile   | C           | C                    |
 
+
+</br>
+
+## Concepts-clés
+
+##### Arbre de noeud et les noeuds
+L'arbre de noeud et les noeuds sont des concepts qu'on utilise toujours dans Godot. Les noeuds forment les personnages, une armure ou autre. L'arbre de noeud est la structure de la scène qui relie tous les petits noeuds (éléments) ensemble.
+
+##### Scènes
+Les scènes sont des éléments réutilisables dans le jeu. Il peut être un personnage, un lieu, un niveau ou n'importe quoi.
+
+##### Signaux
+Les signaux permettent aux scènes de se communiquer entre eux lorsqu'un événement se passe.
+
+
 </br>
 
 ## Vocabulaires Godot
 
-__Noeud__ </br>
-
-
-__Scène__ </br>
-
-
 __Arbre de scène__ </br>
-
-
-__Enfants__ </br>
-
-
-__Sprite2D__ </br>
-
-__Texture__ </br>
-
-__TileMap__ </br>
-
-__TileSet__ </br>
-
-__Tiles__ </br>
+Structure de noeuds qui compose la scène.
 
 __CollisionShape__ </br>
-2D ou 3D
+Peut être en 2D ou 3D. C'est la forme physique du noeud.
 
 __Camera__ </br>
-2D ou 3D
+Peut être 2D ou 3D. La caméra permet de suivre le personnage lorsqu'on joue sur l'écran si elle est assignée à un personnage qui bouge.
 
-__Scripts__ </br>
-
-
-__Signal__ </br>
+__CharacterBody__ </br>
+Peut être 2D ou 3D. Un noeud pour créer un personnage qui bouge.
 
 __GDScript__ </br>
+Langage de programmation propre au moteur de recherche Godot.
 
-__Player__ </br>
+__Noeud principale__ </br>
+Noeud qui est à la tête de tous les noeuds.
 
+__Noeud enfant__ </br>
+Noeud qui est en dessous d'un autre noeud.
+
+__Scène__ </br>
+Une scène est un ensemble de noeuds. On peut réutiliser la scène autant de fois qu'on veut.
+
+__Sprite2D__ </br>
+Un noeud pour afficher les images d'un personnage, d'un décor ou d'un objet quelconque.
+
+__Texture__ </br>
+Images assignées à un noeud pour l'afficher physiquement dans l'écran.
+
+__TileMap ou TileMapLayer__ </br>
+TileMap est une version dépréciée depuis la version 4.3 de Godot. À la place, TileMapLayer est utilisée. Elle sert à construire des niveaux dans le jeu, par exemple, le terrain et les murs dans le jeu.
+
+__TileSet__ </br>
+L'ensemble de tuiles sert à peindre les niveaux dans TileMap ou TileMapLayer.
+
+__Scripts__ </br>
+En d'autres mots, dans les langages de programmation, les scripts sont des classes. Ils contiennent les événements des personnages ou des objets dans le jeu. 
+
+__Signal__ </br>
+Système de communication entre les noeuds ou les scènes pour déclencher des événements.
 
 
 </br>
