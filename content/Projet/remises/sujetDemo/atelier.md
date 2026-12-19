@@ -22,23 +22,23 @@ Ripes est un simulateur visuel de processeur RISC-V intégrant un simulateur de 
 
 1. Téléchargez la dernière version de Ripes pour Windows, macOS ou Linux depuis le dépôt officiel : <https://github.com/mortbopet/Ripes/releases>
 
-   ![Installation 1](images/installation_1.png)
+   ![Installation 1](../../../../images/image_installation_1.png)
 
 2. Décompressez le fichier téléchargé, puis trouvez et exécutez l'exécutable `Ripes.exe`.
 
-   ![Installation 2](images/installation_2.png)
+   ![Installation 2](../../../../images/image_installation_2.png)
 
 3. Vous devriez normalement voir l'image ci-dessous :
 
-   ![Installation 3](images/installation_3.png)
+   ![Installation 3](../../../../images/image_installation_3.png)
 
 4. Sélectionnez le **5-Stage RISC-V Processor**.
 
-   ![Installation 4](images/installation_4.png)
+   ![Installation 4](../../../../images/image_installation_4.png)
 
 5. Mettez l'*input type* à **Assembly** et le *View mode* à **Disassembled** dans l'onglet **Editor**.
 
-   ![Installation 5](images/installation_5.png)
+   ![Installation 5](../../../../images/image_installation_5.png)
 
 ---
 
@@ -48,7 +48,7 @@ Avant de modifier la mémoire, repérez les deux zones principales dans Ripes po
 
 **Onglet Processor :** affiche le nombre total de *Cycles*, d'*Instructions retired* et le CPI (*Cycles Per Instruction*). Un CPI idéal sur un pipeline à 5 étages sans aléas est proche de 1.0.
 
-![Découverte 1](images/decouverte_1.png)
+![Découverte 1](../../../../images/image_decouverte_1.png)
 
 **Configuration du cache :** dans l'onglet **Cache**, cliquez sur **L1 Data Cache** pour modifier :
 
@@ -56,7 +56,7 @@ Avant de modifier la mémoire, repérez les deux zones principales dans Ripes po
 - la pénalité d'accès mémoire (*Miss penalty* en cycles) ;
 - les politiques d'écriture (Write-Through / Write-Back) et d'allocation (Write-Allocate / No-Write-Allocate).
 
-![Découverte 2](images/decouverte_2.png)
+![Découverte 2](../../../../images/image_decouverte_2.png)
 
 ### Un peu de test
 
@@ -74,7 +74,7 @@ end:
   nop
 ```
 
-![Découverte 3](images/decouverte_3.png)
+![Découverte 3](../../../../images/image_decouverte_3.png)
 
 Copiez-collez le programme ci-dessus dans le **Source code** de l'onglet **Editor** et exécutez la simulation étape par étape. Observez la valeur de chaque registre modifié dans la table GPR (registres généraux), les informations de l'exécution et les instructions mémoire.
 
