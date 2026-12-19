@@ -60,7 +60,7 @@ Il y a deux approches principales pour analyser un programme.
 
 Généralement, les deux sont utilisé : l'analyse staitque va nous donner une vue d'ensemble et l'analyse dynamique va nous confirmer ce qu'on a compris.
 
-## 6. Installation de Ghidra
+## 6. Installation de Ghidra ![Ghidra](./ghidra-logo.webp)
 
 Ghidra est un outils de reverse engineering gratuit et open source, développé par la NSA. Il n'a pas d'installateur classique, il faut télécharger un fichier zip, l'extraire puis lancer directement le programme.
 
@@ -82,9 +82,9 @@ java -version
 2. Aller sur la page _Release_ du dépôt Github de Ghidra et télécharger le fichier `ghidra_<version>_PUBLIC_<date>.zip` dans la section Assets. **Il ne faut pas prendre les fichiers « Source code »**.
    https://github.com/NationalSecurityAgency/ghidra/releases
 
-[Ajouter capture d ecran 1]
+![download de Ghidra](./capture1.png)
 
-3. Extraire le zip dans un dossier. \*\*Il ne faut pas l'extraire par-dessu une ancienne installation de Ghidra
+3. Extraire le zip dans un dossier. **Il ne faut pas l'extraire par-dessu une ancienne installation de Ghidra**
 
 4. Lancer Ghidra:
    - Windows: Faire un double clic sur `ghidraRun.bat`
@@ -94,7 +94,7 @@ java -version
 
 Ces deux pages devraient ouvrir
 
-[Capture3]
+![Ghidra ouvert](./capture3.png)
 
 ## 7. Premiers tests
 
