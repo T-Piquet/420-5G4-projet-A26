@@ -219,3 +219,74 @@ Une **référence croisée** ("cross-reference", ou **XREF**) permet de savoir q
 
 Concentrons-nous sur cet affichage - elle est composée de 
 Elle nous dit que la chaîne est utilisée par la fonction `FUN_00101159`, à l'adresse `001011b0`. Double-cliquez sur cette ligne : Ghidra saute directement dans le code qui utilise la chaîne.
+
+Si, malgré l'avertissement, vous avez porté attention au code de tout à l'heure. Peut-être que l'affichage de l'écran de décompilation commence à vous sembler familier...
+
+## Étape 4 - Lire et nettoyer le pseudo-code
+Grâce aux références croisées, nous commençons à avoir une idée des structures composant notre programme. Cependant, le code est encore obfusqué. Les noms de variables et de fonctions sont génériques.
+
+Afin d'aider notre compréhension, nous allons lire chaque partie de la fonction et la nettoyer. 
+
+{{% expand title="Ghidra - Écran de décompilation" %}}
+![Ghidra - Écran de décompilation](ghidra_ecran_decompile.png)
+{{% /expand %}}
+
+### 1. Renommer les variables
+Le travail de Reverse Engineering est très complexe et demande beaucoup d'inférence entre les concepts du programme analysé. Dans l'optique de la démonstration, cette étape sera simplifiée.
+
+| Variable | Renommage | Raisonnement |
+|   ---    |    ---    |     ----     |
+| `FUN_00101159` | `main`             | Elle contient le puts du menu, la boucle et return 0.                                     |
+| `local_1c`     | `choix`            | C'est la cible du `scanf()`. Il contient donc le choix de l'utilisateur.                  |
+| `local_18`     | `type_utilisateur` | Il passe à 1 dans le bloc « Mode administrateur » et il est testé avant le panneau admin. |
+| `local_14`     | `premier`          | Il est à 1 au départ et mis à 0 dans la condition.                                        |
+
+> [!TIP] Pour renommer un élément dans le **Decompile** :
+> 1. Cliquez sur son nom.
+> 2. Appuyez sur la touche **L** (ou clic droit > **Rename Variable** / **Rename Function**).
+> 3. Tapez le nouveau nom, puis **Entrée**.
+
+Après le renommage, le pseudo-code devient beaucoup plus parlant :
+```c
+type_utilisateur = 0;
+premier = 1;
+puts("1) Statut  2) Aide  0) Quitter");
+while (iVar1 = __isoc23_scanf(&DAT_001020d1,&choix), iVar1 == 1) {
+  if ((premier == 0) || (premier = 0, choix != 0x1092)) {
+    ...
+```
+
+### 2. Dévoiler le secret du programme
+La ligne la plus intéressante est le `if` qui ouvre la boucle :
+```c
+if ((premier == 0) || (premier = 0, choix != 0x1092)) {
+```
+
+Comment lire la condition, de droite à gauche :
+1. `premier == 0` : ce n'est **pas** le premier choix. Le `||` est alors déjà vrai et on entre directement dans le menu normal.
+2. Sinon, c'est le premier choix. La virgule exécute deux choses à la suite : `premier = 0` (le premier tour est maintenant passé), puis la comparaison `choix != 0x1092`.
+    - Si `choix` est **différent** de `0x1092`, on entre dans le menu normal (0, 1, 2, 3 ou « Option inconnue »).
+    - Si `choix` est **égal** à `0x1092`, la condition est fausse et on tombe dans le `else` à la fin de la boucle :
+```c
+else {
+  type_utilisateur = 1;
+  puts("Mode administrateur active!");
+}
+```
+
+Enfin! **Le secret est la valeur `0x1092`**. Cela explique aussi le piège de la mise en situation : une fois `premier` à `0`, la comparaison avec `0x1092` n'est plus jamais refaite. C'est un mécanisme de sécurité pour multiples essais.
+
+### 3. Convertir la valeur en décimal
+Contrairement à un nombre décimal, `0x1092` est écrit en **hexadécimal** (préfixe `0x`). Il font donc en déduire la valeur :
+
+1. Dans le **Decompile**, faites un clic droit sur `0x1092`.
+2. Choisissez **Set Equate...**. Ghidra propose la valeur dans plusieurs formats, dont le décimal.
+
+![Ghidra - "Set Equate"](ghidra_set_equate.png)
+
+> [!TIP] On peut aussi la convertir avec Python :
+> ```bash
+> python3 -c "print(0x1092)"
+> ```
+
+Le code secret est donc **4242**.
