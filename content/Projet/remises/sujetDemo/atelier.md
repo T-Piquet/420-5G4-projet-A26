@@ -150,8 +150,8 @@ fin:
 
 | Configuration              | Hits | Misses | Hit rate | Cycles | CPI  |
 |----------------------------|------|--------|----------|--------|------|
-| Test A (STRIDE = 4 octets) | 48   | 16     | 75 %     | 590    | 1.51 |
-| Test B (STRIDE = 16 octets)| 0    | 64     | 0 %      | 590    | 1.51 |
+| Test A (STRIDE = 4 octets) |      |        |          |        |      |
+| Test B (STRIDE = 16 octets)|      |        |          |        |      |
 
 #### 1.3 : Interprétation des résultats
 
@@ -167,12 +167,14 @@ fin:
 - À chaque lecture, le cache ramène un paquet de 4 mots, mais le programme n'en lit qu'un seul, ignore les 3 autres et saute directement au paquet suivant au tour d'après.
 - Le cache ne peut jamais réutiliser les données voisines chargées (0 % de localité spatiale), et transfère $64 \times 16 = 1\,024\text{ octets}$ depuis la RAM pour n'en utiliser que $256\text{ octets}$.
 
-**Impact sur le temps d'exécution**
+**Impact sur le CPI (localité spatiale / STRIDE)**
 
-Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur *Cycles* (590 dans les deux cas). Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur *Cycles* (590 dans les deux cas, soit un CPI affiché de 1.51 pour 392 instructions).
 
-- Test A : $590 + (16 \times 50) = \mathbf{1\,390\text{ cycles}}$.
-- Test B : $590 + (64 \times 50) = \mathbf{3\,790\text{ cycles}}$.
+Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+
+- Test A (STRIDE = 4 — 16 Misses) : $590 + (16 \times 50) = \mathbf{1\,390\text{ cycles}}$, soit un CPI effectif de $\frac{1\,390}{392} \approx \mathbf{3.55}$.
+- Test B (STRIDE = 16 — 64 Misses) : $590 + (64 \times 50) = \mathbf{3\,790\text{ cycles}}$, soit un CPI effectif de $\frac{3\,790}{392} \approx \mathbf{9.67}$.
 
 **Gain :** le Test A économise $2\,400\text{ cycles}$ (soit une exécution 2,7 fois plus rapide) uniquement grâce à un parcours contigu en mémoire.
 
@@ -246,8 +248,8 @@ fin:
 
 | Configuration                  | 2^N Sets (Ensembles) | Ways (Voies) | Hits | Misses | Hit rate    | Cycles | CPI  |
 |--------------------------------|----------------------|--------------|------|--------|-------------|--------|------|
-| Test A (Direct-Mapped)         | 2 (4 sets)           | 1            | 0    | 100    | 0 (0 %)     | 466    | 1.50 |
-| Test B (2-way Set-Associative) | 1 (2 sets)           | 2            | 98   | 2      | 0.98 (98 %) | 466    | 1.50 |
+| Test A (Direct-Mapped)         | 2 (4 sets)           | 1            |      |        |             |        |      |
+| Test B (2-way Set-Associative) | 1 (2 sets)           | 2            |      |        |             |        |      |
 
 #### 2.3 : Interprétation des résultats
 
@@ -268,6 +270,8 @@ fin:
 
 Même si le cache a 64 octets de capacité et que les lignes Index 1, 2 et 3 restent complètement vides (V = 0), elles sont inutilisables pour varA et varB.
 
+![Résultats exercice 2](../../../../images/image_ex2_resultats.png)
+
 **Dans le Test B (Ways = 2 $\rightarrow$ 98 Hits, 2 Misses)**
 
 On change la disposition : on passe à 2 ensembles (Index 0 et Index 1) avec 2 emplacements parallèles (Ways = 2) dans chaque ensemble ($2 \times 2 \times 16 = 64\text{ octets}$).
@@ -278,17 +282,110 @@ Voici le déroulement exact des 100 lectures :
 - **Tour 1 — lecture de varB :** elle n'est pas encore dans le cache $\rightarrow$ Miss #2. Comme Index 0 possède maintenant 2 emplacements, varB s'installe dans l'emplacement 2 (Way 1) de Index 0 sans effacer varA.
 - **Tours 2 à 50 (les 98 lectures suivantes) :** varA et varB sont toutes les deux présentes en même temps dans Index 0. Chaque lecture est un Hit ($\frac{98}{100} = 98\,\%$).
 
-**Impact sur le temps d'exécution**
+**Impact sur le CPI (localité temporelle / Ways)**
 
-Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur *Cycles* (466 dans les deux cas). Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur *Cycles* (466 dans les deux cas, soit un CPI affiché de 1.50 pour 310 instructions).
 
-- Test A (Ways = 1 — 100 Misses) : $466 + (100 \times 50) = \mathbf{5\,466\text{ cycles}}$ ($\text{CPI}_{\text{effectif}} = \frac{5\,466}{310} \approx \mathbf{17.63}$).
-- Test B (Ways = 2 — 2 Misses) : $466 + (2 \times 50) = \mathbf{566\text{ cycles}}$ ($\text{CPI}_{\text{effectif}} = \frac{566}{310} \approx \mathbf{1.83}$).
+Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
 
-**Gain :** le Test B économise $4\,900\text{ cycles}$ (soit une exécution 9,7 fois plus rapide) uniquement grâce à l'ajout d'une deuxième voie par ensemble pour éviter les conflits d'index.
+- Test A (Ways = 1 — 100 Misses) : $466 + (100 \times 50) = \mathbf{5\,466\text{ cycles}}$, soit un CPI effectif de $\frac{5\,466}{310} \approx \mathbf{17.63}$.
+- Test B (Ways = 2 — 2 Misses) : $466 + (2 \times 50) = \mathbf{566\text{ cycles}}$, soit un CPI effectif de $\frac{566}{310} \approx \mathbf{1.83}$.
+
+**Gain :** le Test B économise $4\,900\text{ cycles}$ (soit une exécution 9,7 fois plus rapide) grâce à l'ajout d'une deuxième voie par ensemble pour éviter les conflits d'index.
 
 ---
 
 ### Exercice 3 : Politiques d'écriture
 
-*À compléter.*
+#### Objectif
+
+Comprendre comment le cache gère les opérations d'écriture en mémoire selon la politique choisie lors d'un succès (*Wr. hit*) ou d'un défaut (*Wr. miss*).
+
+#### Rappel technique
+
+- **Wr. hit** (politique en cas de succès d'écriture : la ligne est déjà dans le cache) :
+  - **Write-back** : modifie uniquement la donnée dans le cache et passe son bit D (*Dirty bit*) à 1. La RAM n'est mise à jour que plus tard, au moment où cette ligne doit être supprimée du cache.
+  - **Write-through** : écrit la nouvelle valeur simultanément dans le cache et immédiatement dans la RAM. Le bit D reste toujours à 0 et *Writebacks* reste à 0 (chaque écriture sollicite directement le bus RAM).
+- **Wr. miss** (politique en cas de défaut d'écriture : la ligne est absente du cache) :
+  - **Write allocate** : charge d'abord le bloc complet de 16 octets (4 mots) depuis la RAM dans le cache (comme lors d'une lecture), puis effectue l'écriture dans le cache.
+  - **No write allocate** : écrit la donnée directement dans la RAM sans charger la ligne dans le cache (V reste à 0).
+- **D (Dirty bit)** : indique si la donnée en cache a été modifiée (1) par rapport à la RAM (0). Si D = 1, elle devra être recopiée en RAM avant d'être remplacée.
+
+#### 3.1 : Code de test
+
+Dans l'onglet **Editor**, collez le programme suivant. Il écrit la valeur du compteur `s2` (de 1 à 50) 50 fois de suite à la même adresse, puis effectue une lecture à +64 octets juste avant la fin pour provoquer un conflit d'index :
+
+```asm
+.data
+compteur: .word 0           # Adresse 0x10000000 (4 octets)
+.zero 60                    # Bourrage de 60 octets
+autre:    .word 99          # Adresse 0x10000040 (même Index 0 que compteur)
+
+.text
+main:
+    la s0, compteur         # s0 pointe vers compteur (0x10000000)
+    li s1, 50               # Nombre total d'écritures à effectuer (50 tours)
+    li s2, 0                # Compteur d'itérations (i = 0)
+
+boucle:
+    beq s2, s1, eviction    # 1. Si i == 50, sortir de la boucle
+    addi s2, s2, 1          # 2. Incrémente la valeur (i++)
+    sw s2, 0(s0)            # 3. Écrit 4 octets en mémoire à l'adresse 0x10000000 (sollicite le cache)
+    j boucle                # 4. Retour au début de la boucle
+
+eviction:
+    la s3, autre            # s3 pointe vers autre (0x10000040, même Index 0)
+    lw t0, 0(s3)            # 5. Lecture à +64 octets : force l'éviction de compteur !
+
+fin:
+    nop
+```
+
+#### 3.2 : Manipulations
+
+Pour les deux tests ci-dessous, réglez les paramètres du cache dans **Cache** $\rightarrow$ **L1 Data Cache** sur :
+
+- `2^N Sets` : **2** (4 ensembles : Index 0 à 3)
+- `Ways` : **1** (1 voie par ensemble / *Direct-Mapped*)
+- `2^N Words per Line` : **2** (4 mots = 16 octets par ligne)
+
+**Test A : Write-back + Write allocate**
+
+1. Réglez `Wr. hit` = **Write-back** et `Wr. miss` = **Write allocate**.
+2. (Optionnel : placez un *breakpoint* sur `lw t0, 0(s3)` pour observer D = 1 avant l'éviction.)
+3. Lancez l'exécution rapide (>>) et relevez *Hits*, *Misses*, *Hit rate* et *Writebacks*.
+
+**Test B : Write-back + No write allocate**
+
+1. Cliquez sur **Reset** (flèche circulaire).
+2. Réglez `Wr. hit` = **Write-back** et `Wr. miss` = **No write allocate**.
+3. Lancez l'exécution rapide (>>) et relevez les statistiques.
+
+| Scénario | Wr. hit    | Wr. miss           | Hits | Misses | Hit rate    | Writebacks | Cycles | CPI  |
+|----------|------------|--------------------|------|--------|-------------|------------|--------|------|
+| Test A   | Write-back | Write allocate     |      |        |             |            |        |      |
+| Test B   | Write-back | No write allocate  |      |        |             |            |        |      |
+
+#### 3.3 : Interprétation des résultats
+
+**Test A (Write-back + Write allocate $\rightarrow$ 49 Hits, 2 Misses, 1 Writeback)**
+
+- À la 1re écriture (Miss #1), le cache charge `compteur` et met son bit D à 1.
+- Les 49 écritures suivantes se font toutes directement dans le cache (49 Hits), sans toucher à la RAM.
+- C'est seulement à la toute fin, lorsque la lecture de `autre` (Miss #2) écrase Index 0, que le cache recopie la valeur finale (50) en RAM (1 Writeback).
+
+**Test B (Write-back + No write allocate $\rightarrow$ 0 Hit, 51 Misses, 0 Writeback)**
+
+- Sans Write allocate, la ligne n'est jamais copiée dans le cache lors d'une écriture.
+- Write-back ne peut donc rien sauvegarder : chaque écriture provoque un Miss et repart directement en RAM (0 Hit, 0 Writeback).
+
+**Impact sur le CPI (politiques d'écriture / Write-back et Write allocate)**
+
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur *Cycles* (313 dans les deux cas, soit un CPI affiché de 1.48 pour 211 instructions).
+
+Sur un vrai processeur avec une pénalité de 50 cycles par accès RAM / Writeback :
+
+- Test A (Write-back + Write allocate : 2 Misses + 1 Writeback = 3 transferts RAM) : $313 + (3 \times 50) = \mathbf{463\text{ cycles}}$, soit un CPI effectif de $\frac{463}{211} \approx \mathbf{2.19}$.
+- Test B (Write-back + No write allocate : 51 Misses = 51 transferts RAM) : $313 + (51 \times 50) = \mathbf{2\,863\text{ cycles}}$, soit un CPI effectif de $\frac{2\,863}{211} \approx \mathbf{13.57}$.
+
+**Gain :** le Test A économise $2\,400\text{ cycles}$ (soit une exécution 6,2 fois plus rapide) en regroupant les 50 écritures dans le cache avant de ne faire qu'un seul transfert vers la RAM.
