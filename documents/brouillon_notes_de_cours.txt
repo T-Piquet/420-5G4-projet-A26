@@ -1,6 +1,6 @@
 Notes de cours
 
-1. Introduction
+Introduction
 En développement logiciels, on passe la plupart de son temps à coder, 
 à monter des API ou à choisir le bon framework sans trop se soucier de ce 
 qui se passe tout en bas de la pile, sur le processeur (CPU). 
@@ -18,7 +18,7 @@ Ensuite, on verra comment les principales composantes internes d'un CPU intérag
 avant d'approfondir le cœur du sujet : la gestion de la mémoire, la hiérarchie des caches et les politiques d'écriture. 
 À la fin de ta lecture, tu auras toutes les connaissances pour faire l'atelier sur les CPUs.
 
-2. Un peu d'histoire
+1. Un peu d'histoire
 Avant d'entrer dans le vif du sujet, parlons un peu de l'arriver des microprocesseurs : comprendre pourquoi il a 
 été inventé va aider à mieux saisir comment il fonctionne aujourd'hui.
 Avant d'entrer dans le vif du sujet, ça vaut la peine de revenir un peu sur l'arrivée des microprocesseurs, 
@@ -39,22 +39,42 @@ a réussi l'exploit de rentrer 2 300 transistors sur un carré de 12 mm² qu'on 
 Ce processeur 4 bits tournait à environ 740 kHz, des statistiques qui semblent minuscules de nos jours, 
 mais c'est cela ce qui a donné les débuts à la micro-informatique moderne.
 
-3. Grande famille et marques des CPUs
-- AMD (Intel, Ryzen, Xeon, etc)
-- AMR (Apple, Android et autres téléphones)
-- RISC-V (Open source)
+2. Grande famille et marques des CPUs
+Quand on compile du code, on ne le traduit pas dans un binaire universel, 
+mais dans un « dialecte » propre à une famille de puces : l'ISA (Instruction Set Architecture), 
+le contrat entre le logiciel et le matériel. Trois grandes familles dominent aujourd'hui :
 
-4. Composantes d'un CPU et leurs liens
-- Control unit ->  MMU
-- ALU
-- Cache L2
-- Register File -> LSU -> Cache L1
-- Memory Controller -> PPL
+x86-64 : Intel et AMD
+Née en 1978 avec l'Intel 8086, l'architecture x86 repose sur une approche CISC : 
+des instructions de taille variable qui font beaucoup de travail d'un coup. 
+Aujourd'hui, cette complexité oblige les puces modernes à traduire les instructions 
+en opérations internes plus simples. Intel (gammes Core, Xeon) 
+et AMD (Ryzen, EPYC) se partagent ce marché dominant sur PC et serveurs. 
+Après l'échec d'Itanium (non rétrocompatible), AMD a résolu la limite des 8 registres d'origine en 2003 avec AMD64, 
+passant à 16 registres polyvalents tout en gardant la compatibilité avec les vieux logiciels.
 
-5. Explications détaillées sur la gestion de la mémoire dans un CPU
+ARM : 
+Apparue dans les années 1980 chez Acorn, ARM suit la philosophie RISC : 
+des instructions simples et régulières, faciles à décoder et à exécuter en pipeline. 
+Ce design réduit le nombre de transistors et la chaleur dégagée, offrant une efficacité 
+énergétique idéale pour le mobile. ARM vend des licences à des fabricants comme Apple (puces M1 à M4), 
+Qualcomm (Snapdragon/Android) ou Samsung. Propulsée par l'iPhone, l'approche hybride big.LITTLE et la puce M1, 
+elle équipe aujourd'hui téléphones, tablettes, portables et serveurs infonuagiques.
+
+RISC-V :
+Développée en 2010 à Berkeley, RISC-V est une architecture RISC open source et gratuite, 
+sans redevance de licence. Elle fonctionne comme des Lego : un petit noyau d'instructions de base auquel 
+on ajoute uniquement les extensions nécessaires, du simple capteur au processeur de serveur. 
+Déjà adoptée par des géants comme Google (puce de sécurité OpenTitan), Qualcomm et Nvidia (GPU Blackwell), 
+elle gagne vite du terrain en recherche et en éducation, c'est d'ailleurs sur RISC-V que nous travaillerons dans l'aetlier Ripes.
+
+3. Composantes d'un CPU et leurs liens
+
+
+4. Explications détaillées sur la gestion de la mémoire dans un CPU
 - Hiérarchie mémoire et principe de localité
 - Fonctionnement des caches et politiques d'écriture
 - Cohérence des caches et accès mémoire en multiprocesseur (facultatif)
 
-6. Conclusion
+5. Conclusion
 

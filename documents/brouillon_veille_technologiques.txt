@@ -2,10 +2,10 @@ Veille technologiques
 LLM utilisé: Gemini avec modèle Hydrogen
 Sources:
 - Simulateur RISC-V: https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51
-- Architecture CPU: https://youtu.be/GtVDTp826DE?si=Vw5M_fxJIhLpYhKp
 - Fonctionnement CPU: https://youtu.be/Fs9WVyb2Ols?si=dlzDR-OrXCfXinca
 - Fonctionnement mémoire (registres): https://youtu.be/N_42ZemuYyk?si=EkR4aBFw45x3H9Pg
 - Fonctionnement mémoire (cache): https://youtu.be/yi0FhRqDJfo?si=t3Kk1TPi1NxIlXpk et https://youtu.be/trbdlM2UO8Y?si=Hc4-8pIlVyyCpUNW
 - Coeurs et threads CPU: https://youtu.be/z80inke28CM?si=uitxdkVaLXlZa0U2
 - Comment utiliser Ripes RISC-V Simulator: https://www.youtube.com/watch?v=rlB8aeXDpc0
 - Histoire des CPU : https://www.youtube.com/watch?v=rALIaNYejHc
+- Grandess familles des CPUs : https://www.youtube.com/watch?v=7xWaijDmKDY
