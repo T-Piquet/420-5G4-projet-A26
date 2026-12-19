@@ -256,9 +256,27 @@ Dans cet écran, c'est la même chose que si tu étais dans la bibliothèque ass
 
 </br>
 
-## Références ou commandes utiles à savoir
-(Shortcuts)
+## Commandes utiles à savoir
 
+| Action                 | Commandes Windows     | Commandes macOS      |
+| :---:                  | :---:                 | :---:                |
+|  Ouvrir éditeur 2D     | Ctrl + F1             | Cmd + Ctrl + 1       |
+|  Ouvrir éditeur 3D     | Ctrl + F2             | Cmd + Ctrl + 2       |
+|  Ouvrir éditeur script | Ctrl + F3             | Cmd + Ctrl + 3       |
+|  Rechercher            | F1                    | Alt + Space          |
+|  Ouvrir une scène      | Ctrl + O              | Cmd + O              |
+|  Fermer la scène       | Ctrl + Shift + W      | Cmd + W              |
+|  Sauvegarder la scène  | Ctrl + S              | Cmd + S              |
+|  Retourner en arrière  | Ctrl + Z              | Cmd + Z              |
+|  Jouer                 | F5                    | Cmd + B              |
+|  Lancer la scène       | F6                    | Cmd + R              |
+|  Scène en pause        | F7                    | Cmd + Ctrl + Y       |
+|  Arrêter               | F8                    | Cmd + .              |
+|  Zoom                  | Ctrl + =              | Cmd + =              |
+|  Dezoom                | Ctrl + -              | Cmd + -              |
+|  Ajouter noeud enfant  | Ctrl + A              | Cmd + A              |
+|  Appliquer collision à une tuile | F           | F                    |
+|  Annuler collision à une tuile   | C           | C                    |
 
 </br>
 
