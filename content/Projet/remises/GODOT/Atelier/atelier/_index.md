@@ -16,8 +16,8 @@ Voici le code qu'il a réalisé :
 - [**Projet_RPG**](fichier/projet-rpg-1.zip)
 
 
->[!Tip]-Solution de l'exercice
-> - [**Projet_RPG_Complèter**](fichier/projet-rpg-1_complèter.zip)
+>[!Tip]-Solution de l'atelier
+> - [**Projet_RPG_Complèter**](fichier/projet-rpg-1-complèter.zip)
 
 ### Importer le projet
 
@@ -416,8 +416,128 @@ func vers_le_heal():
 >   Global.update_hp.emit()
 >```
 
-### Bonus generation procédural
+### Bonus : génération procédurale
 
 > [!info]
-> lien video pour savoir comment faire de la generation procedural
-> 
+> Lien vers une vidéo expliquant comment réaliser une génération procédurale :
+> https://youtu.be/pCsnxWDx3rM?si=yBbPIakczqxGd8nI
+>
+Après avoir regardé la vidéo, créez une nouvelle scène appelée `CaveGenerator`, puis ajoutez-y un nœud auquel vous associerez le script.
+
+Copiez le script présenté dans la vidéo dans le script `CaveGenerator` :
+
+```gdscript
+extends Node2D
+
+# Constants for cave dimensions and cell size
+const WIDTH = 80
+const HEIGHT = 60
+const CELL_SIZE = 10
+
+var grid = []
+
+func _ready():
+    randomize()
+    initialize_grid()
+    generate_cave()
+    draw_cave()
+
+func initialize_grid():
+    for x in range(WIDTH):
+        grid.append([])
+        for y in range(HEIGHT):
+            grid[x].append(randf() < 0.45)
+
+func generate_cave():
+    for i in range(4):
+        var new_grid = grid.duplicate(true)
+        for x in range(WIDTH):
+            for y in range(HEIGHT):
+                var wall_count = count_neighboring_walls(x, y)
+                if grid[x][y]:
+                    new_grid[x][y] = wall_count > 3
+                else:
+                    new_grid[x][y] = wall_count > 4
+        grid = new_grid
+
+func count_neighboring_walls(x, y):
+    var count = 0
+    for i in range(-1, 2):
+        for j in range(-1, 2):
+            if i == 0 and j == 0:
+                continue
+            var nx = x + i
+            var ny = y + j
+            if nx < 0 or nx >= WIDTH or ny < 0 or ny >= HEIGHT:
+                count += 1
+            elif grid[nx][ny]:
+                count += 1
+    return count
+
+func draw_cave():
+    for x in range(WIDTH):
+        for y in range(HEIGHT):
+            var cell = ColorRect.new()
+            cell.size = Vector2(CELL_SIZE, CELL_SIZE)
+            cell.position = Vector2(x * CELL_SIZE, y * CELL_SIZE)
+            cell.color = Color.BLACK if grid[x][y] else Color.WHITE
+            add_child(cell)
+```
+
+Ajoutez l'architecture suivante :
+
+![alt text](gene1.png)
+
+Configurez un `Sprite2D` :
+
+![alt text](gene3.png)
+![alt text](gene7.png)
+
+Modifiez la fonction `draw_cave()` afin qu'elle fonctionne avec une `TileMap`. Pour cela, chaque case doit être placée à une nouvelle position et utiliser les identifiants du TileSet pour définir les différents types de tuiles.
+
+```gdscript
+func draw_cave():
+    tilemap.clear()
+
+    for x in range(WIDTH):
+        for y in range(HEIGHT):
+            var position = Vector2i(x, y)
+
+            if grid[x][y]:
+                # Mur
+                tilemap.set_cell(
+                    position,
+                    1,
+                    Vector2i(0, 0)
+                )
+            else:
+                # Sol
+                tilemap.set_cell(
+                    position,
+                    2,
+                    Vector2i(0, 0)
+                )
+```
+
+Ajoutez également les lignes suivantes à la méthode `_ready()` :
+
+```gdscript
+func _ready():
+    $player/Camera2D.zoom.x = 1
+    $player/Camera2D.zoom.y = 1
+```
+
+> [!warning]
+> Assurez-vous que le joueur et l'`Area2D` ne soient pas collés l'un à l'autre.
+>
+> ![alt text](gene4.png)
+
+Connectez le `World` et le générateur procédural comme vous l'avez fait lors des exercices précédents.
+
+![alt text](gene5.png)
+
+**Exemple de résultat :**
+
+![alt text](gene6.png)
+
+Voilà qui conclut ce bonus sur la génération aléatoire ! Vous devriez maintenant mieux comprendre le principe de la génération procédurale.
