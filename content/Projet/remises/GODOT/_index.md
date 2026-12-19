@@ -2,10 +2,10 @@
 title = "GODOT"
 weight = 1
 [params]
-  author = 'Étienne Lapointe Raphael Maceno'
+  author = 'Étienne Lapointe @ Raphael Maceno'
 +++
 
-## L'utilisation du moteur de jeu GODOT pour un jeu 2D & 3D
+## L'utilisation du moteur de jeu GODOT pour un jeu 2D
 
 Par Étienne Lapointe & Raphael Maceno.
 

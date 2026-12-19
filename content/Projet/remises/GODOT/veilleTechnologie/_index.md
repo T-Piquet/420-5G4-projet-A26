@@ -1,6 +1,8 @@
 +++
 title = "Veille technologique"
 weight = 1
+[params]
+  author = 'Raphael Maceno'
 +++
 
 ## Vielle technologie

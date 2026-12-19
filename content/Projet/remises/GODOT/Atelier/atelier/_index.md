@@ -2,6 +2,8 @@
 +++
 title = "Atelier 2D RPG"
 weight = 1
+[params]
+  author = 'Raphael Maceno'
 +++
 
 ## Atelier 2D RPG
