@@ -110,7 +110,11 @@ Pour voir les deux côtés en action, je peux lancer un test avec **Play** dans 
 
 ## Physique, rendu et publication
 
-<!-- Moteur physique intégré, hébergement par Roblox, publication en un clic, multijoueur inclus. -->
+Roblox Studio a dejà un moteur de physique qui s'occupe de la gravité, des collisions et des contraintes entre les objets. Si je place une `Part` dans les airs et que je lance le jeu, elle va tomber si elle n'est pas ancrée. Je dois donc activer `Anchored` sur mes plateformes pour qu'elles restent en place. Comme dans l'exercice 3 du laboratoire, je peux désactiver `CanCollide` pour que le joueur tombe à travers une plateforme. Le moteur peut aussi confier à un client le calcul de la physique de certaines pièces, ce qu'on appelle le *network ownership*. [Physique](https://create.roblox.com/docs/physics) · [Network ownership](https://create.roblox.com/docs/physics/network-ownership)
+
+Pour ce qui est du rendu, je peux changer l'apparence de mon parcours avec le service `Lighting`, qui permet entre autres de modifier l'éclairage et le ciel. Je peux aussi changer le matériau de mes plateformes, par exemple mettre du métal ou du néon. Le même jeu peut fonctionner sur PC, mobile, console et VR selon les appareils pris en charge. Je peux lancer des tests d'emulation sur d'autre appareils tel que les téléphones pour tester comment les UI sont organisés dans un écran différent par exemple. Roblox adapte la qualité graphique en fonction de l'appareil et des réglages du joueur. Pour une grosse carte, je peux utiliser `StreamingEnabled` pour charger progressivement les objets autour du joueur au lieu de charger toute la carte d'un coup. [Lighting](https://create.roblox.com/docs/environment/lighting) · [Streaming](https://create.roblox.com/docs/workspace/streaming)
+
+Une fois que j'ai terminé, je peux le publier directement à partir de Studio avec **File → Publish to Roblox**, puis le rendre public. Roblox s'occupe de l'hébergement des serveurs sans que j'aie à en louer un. La seule contrainte pour la distribution, c'est que mon jeu reste sur Roblox. Je ne peux pas l'exporter pour le vendre sur Steam. Du au derniere restrictions de roblox récemment, les jeux sont bloqué par défaut a 16+. Il faudra payer une somme pour pouvoir le débloquer a toute les ages ou faire jouer au plus 100 joueur qui sont des véritables joueurs et non des faux dans le jeu. [Publier une expérience](https://create.roblox.com/docs/production/publishing/publish-experiences-and-places)
 
 ## Comparaison avec Unity et Unreal Engine
 
