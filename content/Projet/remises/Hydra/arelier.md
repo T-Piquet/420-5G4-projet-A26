@@ -3,4 +3,9 @@ title = "Atelier"
 weight = 3
 +++
 
-Votre atelier, avec un éventuelle lien vers un repos git.
+Les exercices suivants permettent de mettre en pratique les pipelines de synthèse d'Hydra directement dans l'éditeur. Ils se réalisent en JavaScript.
+
+### Prérequis
+
+* VsCode
+* L'extension **Hydra Live Code** (par `jdomizz`)
