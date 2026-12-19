@@ -14,6 +14,8 @@ Roblox est une plateforme où on peut jouer à des jeux créés par la communaut
 
 Roblox Studio, c'est l'application gratuite qu'on utilise pour créer ces expériences. On peut monter une scène en 3D, ajouter une interface et écrire des scripts en Luau, un langage qui vient directement de Lua. Par exemple, si je veux faire un parcours d'obstacles, je peux placer mes plateformes dans l'éditeur, puis ajouter un script pour garder en mémoire le dernier point de contrôle atteint par le joueur. Je peux ensuite tester mon jeu dans Studio et le publier sur Roblox. [Documentation de Roblox Studio](https://create.roblox.com/docs/studio) · [Documentation sur les scripts](https://create.roblox.com/docs/scripting)
 
+![Interface de Roblox Studio : Toolbox à gauche, vue 3D au centre, Explorer et Properties à droite, Output en bas](../images/studio-interface.png)
+
 Ça fait quelques années que j'utilise Studio pour faire des jeux, et j'ai vu l'outil évoluer avec le temps. Un des changements qui m'intéresse, c'est l'arrivée d'outils comme le mcp serveur de roblox, qui peut aider à préparer un plan avant de modifier un projet. Dans ces notes, je vais expliquer comment les objets d'un jeu sont organisés, comment on leur donne un comportement avec Luau et comment le client et le serveur travaillent ensemble quand plusieurs joueurs rejoignent la même partie. [Présentation de Roblox Assistant](https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic)
 
 ## Architecture de Roblox Studio
@@ -21,6 +23,10 @@ Roblox Studio, c'est l'application gratuite qu'on utilise pour créer ces expér
 Dans Roblox Studio, tous les objets d'un jeu sont organisés dans une structure qu'on appelle le *data model*. Un part (platorme), un script, un dossier ou même un bouton dans un menu, ce sont tous des objets que Roblox appelle des instances. Chaque instance a une classe qui détermine les propriétés qu'elle peut avoir. Par exemple, une `Part` a une taille, une couleur et une position. On peut aussi activer sa propriété `Anchored` pour qu'elle reste en place quand on lance le jeu. [Documentation sur le data model](https://create.roblox.com/docs/projects/data-model)
 
 Dans la fenêtre **Explorer**, on voit comment ces objets sont placés les uns dans les autres. Si je reprends mon exemple de parcours d'obstacles, je peux mettre mes points de contrôle dans un dossier nommé `Checkpoints`, lui-même dans `Workspace`. Le dossier est le parent des points de contrôle et chaque point de contrôle est un de ses enfants. Quand je sélectionne une plateforme dans **Explorer**, je peux aller dans **Properties** pour changer ses propriétés. Si je veux rendre mon premier point de contrôle plus facile à repérer, je peux par exemple lui donner un nom et une couleur différente directement dans cette fenêtre. [Explorer](https://create.roblox.com/docs/studio/explorer) · [Properties](https://create.roblox.com/docs/studio/properties)
+
+![Fenêtre Explorer : les services du data model](../images/explorer.png)
+
+![Fenêtre Properties d'une SpawnLocation sélectionnée](../images/properties.png)
 
 Quand j'ajoute un objet, il faut aussi savoir dans quel service le placer. Voici ceux que j'utiliserais pour organiser le parcours. [Documentation sur les services du data model](https://create.roblox.com/docs/projects/data-model)
 
@@ -76,6 +82,8 @@ end)
 
 Le `:Connect()` relie la fonction à l'événement `Touched`. Le contact peut déclencher l'événement plusieurs fois, par exemple si les deux pieds du personnage touchent la plateforme. La variable `isActive` évite de repartir une deuxième fois pendant que la plateforme est déjà verte. J'utilise `task.wait(1)` pour mettre cette fonction en pause environ une seconde. C'est la version à utiliser à la place de l'ancien `wait()`. [Documentation de la bibliothèque task](https://create.roblox.com/docs/reference/engine/libraries/task)
 
+![Éditeur de script de Roblox Studio avec un Script Luau dans ServerScriptService](../images/script-luau.png)
+
 ## Modèle client-serveur
 
 Quand deux joueurs rejoignent le même parcours, chacun joue sur son propre **client**. Le client affiche le monde et l'interface du joueur, puis capte ses actions, comme un clic ou un saut. Le **serveur** est responsable de l'état du jeu. Par exemple, si le serveur ouvre la porte à la fin du parcours, Roblox transmet ce changement aux clients pour que les joueurs puissent voir la porte s'ouvrir. C'est ce qu'on appelle la *réplication*. En général, un changement fait seulement sur un client n'est pas transmis au serveur. Il y a des exceptions, par exemple certains mouvements liés à la physique d'un personnage quand son client en gère la simulation. [Documentation sur le modèle client-serveur](https://create.roblox.com/docs/projects/client-server) · [Guide pour les développeurs](https://create.roblox.com/docs/onboarding/developers)
@@ -92,9 +100,13 @@ Quand deux joueurs rejoignent le même parcours, chacun joue sur son propre **cl
 
 Si je veux vendre un objet dans mon jeu. Quand le joueur clique sur *Acheter*, son `LocalScript` peut utiliser un `RemoteEvent` dans `ReplicatedStorage` pour envoyer au serveur l'identifiant de l'objet choisi. Le `RemoteEvent` laisse le script continuer tout de suite après l'envoi, car c'est asynchrone. Si le client doit attendre qu'une valeur lui soit retournée, comme pour demander le prix actuel d'un objet (si il a changer), il peut utiliser une `RemoteFunction`. Par contre, c'est synchrone. [Documentation sur les RemoteEvents et RemoteFunctions](https://create.roblox.com/docs/scripting/events/remote)
 
+![RemoteEvent et RemoteFunction dans ReplicatedStorage, Script côté serveur et LocalScript côté client](../images/client-serveur.png)
+
 Pour l'achat, c'est le serveur qui vérifie que l'objet existe et que le joueur a assez d'argent. Il va chercher le prix dans son propre catalogue (table ou datastore), puis il déduit le montant et donne l'objet si tout est correct. Le prix, le solde et le résultat de l'achat sont décidés par le serveur. Le client peut ensuite afficher un message de confirmation ou indiquer que le joueur n'a pas assez d'argent. [Guide pour les développeurs](https://create.roblox.com/docs/onboarding/developers)
 
 Pour voir les deux côtés en action, je peux lancer un test avec **Play** dans Studio. Même si je teste seul, Studio lance une simulation du client et une du serveur sur mon ordi. Je peux passer de la vue **Client** à la vue **Server** pour voir les objets de chaque côté. Par exemple, je peux vérifier que le bouton de la boutique apparaît dans le `PlayerGui` du client. Je peux également valider l'achat validée par le script qui se trouve dans `ServerScriptService` du côté serveur. [Documentation sur les modes de test](https://create.roblox.com/docs/studio/testing-modes)
+
+![Test en mode Play : onglets Client et Server, la SpawnLocation devient verte quand le joueur la touche](../images/test-client-serveur.png)
 
 ## Physique, rendu et publication
 
