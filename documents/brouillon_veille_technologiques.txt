@@ -1,0 +1,12 @@
+Veille technologiques
+LLM utilisé: Gemini avec modèle Hydrogen et Neon
+Sources:
+- Simulateur RISC-V: https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51
+- Fonctionnement CPU: https://youtu.be/Fs9WVyb2Ols?si=dlzDR-OrXCfXinca
+- Comment utiliser Ripes RISC-V Simulator: https://www.youtube.com/watch?v=rlB8aeXDpc0
+- Histoire des CPU : https://www.youtube.com/watch?v=rALIaNYejHc
+- Grandess familles des CPUs : https://www.youtube.com/watch?v=7xWaijDmKDY
+- Hiérarchie mémoire : https://www.youtube.com/watch?v=7yrK_9PderQ
+- Fonctionnement mémoire (cache): https://www.youtube.com/watch?v=zF4VMombo7U, https://www.redhat.com/en/blog/cpu-components-functionality et https://www.0xkato.xyz/How-CPU-Caches-Work/
+- Politique d'écriture (cache): https://www.youtube.com/watch?v=wfVy85Dqiyc
+- Inspiration atelier : https://www.youtube.com/watch?v=G3d9GVcdg0Y

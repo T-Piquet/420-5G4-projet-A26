@@ -1,0 +1,300 @@
+Explications et instructions sur l'atelier RISC-V
+
+Durée estimée : 2h00 à 2h30
+Prérequis : Notions de base en architecture des ordinateurs et assembleur RISC-V.
+Objectifs pédagogiques :
+- Mesurer l'impact des caches mémoire sur le nombre de cycles d'exécution (CPI).
+- Comparer l'efficacité des politiques d'écriture (Write-Through vs Write-Back) et des stratégies d'allocation (Write-Allocate vs No-Write-Allocate)
+
+Étapes 1 - Installation et configuration de l'environnement
+Ripes est un simulateur visuel de processeur RISC-V intégrant un simulateur de mémoire cache configurable en temps réel.
+
+1. Téléchargez la dernière version de Ripes pour Windows, macOS ou Linux depuis le dépôt officiel : [https://github.com/mortbopet/Ripes/releases]
+*image_installation_1
+2. Décompressez le fichier téléchargé, puis trouvez et exécutez l'exécutable Ripes.exe.
+*image_installation_2
+3. Vous devriez normalement voir l'image ci-dessous :
+*image_installation_3
+4. Sélectionnez le 5-Stage RISC-V Processor
+*image_installation_4
+5. Mettez le input type à Assembly et le View mode à Disassembled dans l'onglet Editor
+*image_installation_5
+
+Étapes 2 - Découverte de Ripes
+Avant de modifier la mémoire, repérez les deux zones principales dans Ripes pour l'atelier :
+
+Onglet Processor : Affiche le nombre total de Cycles, d'Instructions retired et le CPI (Cycles Per Instruction).
+Un CPI idéal sur un pipeline à 5 étages sans aléas est proche de 1.0.
+*image_decouverte_1
+
+Configuration du cache : Dans l'onglet Cache, cliquez sur L1 Data Cache pour modifier :
+Le nombre de Ways (associativité), de Lines (ensembles) et de Blocks (mots de 32 bits par ligne de cache).
+La pénalité d'accès mémoire (Miss penalty en cycles).
+Les politiques d'écriture (Write-Through / Write-Back) et d'allocation (Write-Allocate / No-Write-Allocate).
+*image_decouverte_2
+
+Un peu de test :
+.data
+a: .word 10
+
+.text
+  lw a0 a
+  li a1 5
+again:
+  addi a0 a0 -1
+  bne a0 a1 again
+end:
+  nop
+
+Copiez-collez le programme ci-dessus dans le Source code de l'onglet Editor et exécutez la simulation étape par étape,
+observez la valeur de chaque registre modifié dans la table GPR (registres généraux), des informations de l'exécution et des instructions mémoire.
+a0 continuera de diminuer jusqu'à ce que sa valeur soit égale à celle de a1, puis la boucle se terminera.
+*image_decouverte_3
+
+Étapes 3 - Exercices pratiques
+Exercice 1 : Localité spatiale, foulée mémoire (Stride) et anatomie du cache
+Objectif
+Observer comment la façon de parcourir un tableau en mémoire modifie radicalement la vitesse d'exécution.
+
+Rappel technique
+Taille d'un mot (ISA: RV32IM) : Sur ce processeur RISC-V 32 bits, un mot (word) fait 4 octets (32 bits / 8 = 4 octets). Une ligne de cache réglée avec 2^N Words per Line = 2 contient 2^2 = 4 mots, soit un paquet de 16 octets.
+La règle d'or du cache (Hit vs Miss) :
+Cache Hit : La donnée demandée est déjà dans le cache -> accès immédiat.
+Cache Miss : La donnée est absente -> le cache va la chercher en RAM et ramène toujours un paquet complet de 4 mots voisins (16 octets) d'un seul coup.
+Le Stride (foulée mémoire) : C'est la distance en octets ajoutée au pointeur mémoire entre deux lectures consécutives dans une boucle.
+
+1.1 : Code de test
+Dans l'onglet Editor, collez le code RISC-V suivant qui alloue un tableau de 64 entiers (256 octets) et effectue 64 lectures :
+.data
+tableau: .zero 256          # Réserve 256 octets mis à zéro (64 mots de 4 octets)
+
+.text
+main:
+    la s0, tableau          # s0 pointe vers le début du tableau (0x10000000)
+    li s1, 64               # Nombre total de lectures à effectuer (64 tours)
+    li s2, 0                # Compteur d'itérations (i = 0)
+    li s3, 4                # STRIDE : pas de déplacement en octets (4 octets = 1 mot)
+    li t0, 0                # Accumulateur pour la somme
+
+boucle:
+    beq s2, s1, fin         # 1. Si i == 64, quitter la boucle
+    lw t1, 0(s0)            # 2. Lit 1 mot (4 octets) en mémoire à l'adresse s0 (sollicite le cache)
+    add t0, t0, t1          # 3. Ajoute la valeur lue à l'accumulateur t0
+    add s0, s0, s3          # 4. Avance le pointeur s0 de STRIDE octets
+    addi s2, s2, 1          # 5. Incrémente le compteur (i++)
+    j boucle                # 6. Retour au début de la boucle
+
+fin:
+    nop
+
+1.2 : Manipulations
+Test A : Parcours contigu (STRIDE = 4 octets)
+Ouvrez l'onglet Cache -> L1 Data Cache et réglez :
+2^N Sets : 2 (2^2 = 4 lignes, numérotées Index 0 à 3)
+Ways : 1 (1 seule place par ligne / Direct-Mapped)
+2^N Words per Line : 2 (2^2 = 4 mots = 16 octets par ligne)
+(Capacité utile du cache : 4 lignes x 1 place x 16 octets = 64 octets, affichée à 628 bits).
+Vérifiez que la ligne 9 du code contient bien li s3, 4 (visible dans les registres sous x19 / s3 = 0x00000004).
+Cliquez sur Fast execution (>>) pour exécuter le programme instantanément.
+Relevez dans Statistics : Hits, Misses et Hit rate, ainsi que Cycles et CPI dans Processor.
+Observez le tableau interne du cache à droite (Index 0 à 3) : notez l'état des colonnes V, D, Tag et Word 0 à Word 3.
+
+Test B : Parcours espacé (STRIDE = 16 octets)
+Cliquez sur l'icône Reset (flèche circulaire blanche en haut à gauche) pour réinitialiser le processeur et vider le cache (V = 0).
+Dans l'onglet Editor, modifiez uniquement le pas de progression à la ligne 9 : remplacez li s3, 4 par li s3, 16 (x19 / s3 = 0x00000010).
+Relancez l'exécution rapide (>>) et relevez les nouvelles statistiques.
+
+Configuration               Hits    Misses  Hit rate    Cycles  CPI
+Test A (STRIDE = 4 octets)
+Test B (STRIDE = 16 octets)
+
+1.3 : Interprétation des résultats
+Pourquoi 48 Hits et 16 Misses avec STRIDE = 4 (Localité spatiale) :
+Une ligne de cache contient 4 mots (16 octets). Lorsque la 1re lecture (0x10000000) provoque un Miss, le cache rapatrie d'un seul coup le paquet complet [mot 0, mot 1, mot 2, mot 3] dans la ligne Index 0.
+Comme le programme avance de 4 octets à chaque tour, les 3 lectures suivantes (mot 1, mot 2, mot 3) trouvent leurs données déjà présentes dans ce paquet (3 Hits).
+Ce schéma (1 Miss suivi de 3 Hits) se répète 16 fois pour parcourir les 64 mots du tableau : 16 x 1 = 16 Misses et 16 x 3 = 48 Hits (48/64 = 0.75).
+
+Pourquoi 0 Hit et 64 Misses avec STRIDE = 16 :
+Avancer de 16 octets revient à sauter de 4 mots à chaque itération (on lit le mot 0, puis le mot 4, le mot 8, le mot 12, etc.).
+À chaque lecture, le cache ramène un paquet de 4 mots, mais le programme n'en lit qu'un seul, ignore les 3 autres et saute directement au paquet suivant au tour d'après.
+Le cache ne peut jamais réutiliser les données voisines chargées (0 % de localité spatiale), et transfère 64 x 16 = 1 024 octets depuis la RAM pour n'en utiliser que 256 octets.
+
+Impact sur le CPI (Localité spatiale / STRIDE) :
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur Cycles (590 dans les deux cas, soit un CPI affiché de 1.51 pour 392 instructions).
+
+Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+- Test A (STRIDE = 4 — 16 Misses) : 590 + (16 x 50) = 1 390 cycles, soit un CPI effectif de 3.55 (1 390 / 392).
+- Test B (STRIDE = 16 — 64 Misses) : 590 + (64 x 50) = 3 790 cycles, soit un CPI effectif de 9.67 (3 790 / 392).
+Gain : Le Test A économise 2 400 cycles (exécution 2,7 fois plus rapide) uniquement grâce à un parcours contigu en mémoire.
+
+Exercice 2 : Localité temporelle, conflits d'index (Sets) et associativité (Ways)
+Objectif
+Comprendre comment l'associativité (Ways) détermine le nombre de blocs pouvant cohabiter sous un même Index (Set)
+et mesurer son impact sur la réutilisation répétée des mêmes variables en mémoire (localité temporelle).
+
+Rappel technique
+Offset (4 bits de poids faible) : Choisit l'octet dans le mot (2 bits) et le mot dans la ligne (2 bits).
+Index (N bits suivants, fixés par 2^N Sets) : Indique dans quelle ligne du tableau du cache ranger le bloc.
+Tag (bits restants de poids fort) : Identifie quelle adresse mémoire exacte occupe cette ligne du cache.
+Ways : Nombre d'emplacements parallèles disponibles dans un même Index pour stocker plusieurs blocs sans qu'ils s'écrasent.
+V (Valid bit) : Indique si la ligne contient une donnée valide (1) ou si elle est vide (0). Tant que V = 0, l'accès est un Miss.
+D (Dirty bit) : Avec Write-back, indique si la donnée en cache a été modifiée (1) par rapport à la RAM (0). Si D = 1, elle devra être recopiée en RAM avant d'être remplacée.
+LRU (Least Recently Used) : Indique l'ancienneté d'utilisation dans un Index plein (0 = la plus récente, valeur max = la plus ancienne, remplacée en premier).
+
+2.1 : Code de test
+Dans l'onglet Editor, entrez le programme suivant. Le code crée deux variables (varA = 10 et varB = 20) séparées par 64 octets en mémoire,
+puis les lit à tour de rôle 50 fois de suite (varA, varB, varA, varB... = 100 lectures au total) :
+
+.data
+varA: .word 10              # Adresse 0x10000000 (4 octets, valeur 0x0000000a)
+.zero 60                    # Bourrage de 60 octets mis à zéro
+varB: .word 20              # Adresse 0x10000040 (4 octets, valeur 0x00000014)
+
+.text
+main:
+    la s0, varA             # s0 pointe vers varA (0x10000000)
+    la s1, varB             # s1 pointe vers varB (0x10000040)
+    li s2, 50               # Nombre total d'itérations (50 tours)
+    li s3, 0                # Compteur d'itérations (i = 0)
+
+boucle:
+    beq s3, s2, fin         # 1. Si i == 50, quitter la boucle
+    lw t0, 0(s0)            # 2. Lit 1 mot (4 octets) à l'adresse de varA (1er accès cache)
+    lw t1, 0(s1)            # 3. Lit 1 mot (4 octets) à l'adresse de varB (2e accès cache)
+    add t2, t0, t1          # 4. Additionne les deux valeurs lues (10 + 20 = 30)
+    addi s3, s3, 1          # 5. Incrémente le compteur (i++)
+    j boucle                # 6. Retour au début de la boucle
+
+fin:
+    nop
+
+2.2 : Manipulations
+Test A : Cache à correspondance directe (Ways = 1 / Direct-Mapped)
+Ouvrez l'onglet Cache -> L1 Data Cache et réglez :
+2^N Sets : 2 (2^2 = 4 ensembles, numérotés Index 0 à 3)
+Ways : 1 (1 seule voie par ensemble)
+2^N Words per Line : 2 (2^2 = 4 mots = 16 octets par ligne)
+Cliquez sur Fast execution (>>) pour exécuter le programme instantanément.
+Relevez dans Statistics : Hits, Misses et Hit rate, ainsi que Cycles, Instrs. retired et CPI dans Processor.
+Observez le tableau interne du cache (Index 0 à 3) : relevez les valeurs de V, D, Tag et Word 0 à Word 3 sur la ligne Index 0 ainsi que sur les lignes Index 1 à 3.
+
+Test B : Cache associatif par ensembles de 2 (Ways = 2 / 2-way Set-Associative)
+Cliquez sur l'icône Reset (flèche circulaire blanche en haut à gauche) pour réinitialiser le processeur et remettre les bits V du cache à 0.
+Changez les paramètres :
+2^N Sets : 1 (2^1 = 2 ensembles, numérotés Index 0 et 1)
+Ways : 2 (2 voies parallèles par ensemble)
+2^N Words per Line : 2 (2^2 = 4 mots = 16 octets par ligne)
+Relancez l'exécution rapide (>>) et relevez les nouvelles statistiques ainsi que le contenu des 2 voies de la ligne Index 0 dans le tableau du cache.
+
+Configuration                   2^N Sets (Ensembles)  Ways (Voies)  Hits  Misses  Hit rate  Cycles  CPI
+Test A (Direct-Mapped)          2 (4 sets)            1
+Test B (2-way Set-Associative)  1 (2 sets)            2
+
+2.3 : Interprétation des résultats
+Le problème dans le Test A (Ways = 1 -> 0 Hit, 100 Misses)
+La règle d'indexation du cache : Avec 4 lignes d'index (Index 0, 1, 2, 3) de 16 octets chacune, le cache couvre une boucle de 4 x 16 = 64 octets.
+Cela signifie que deux adresses mémoire séparées par un multiple de 64 octets tombent obligatoirement sur le même numéro de ligne (Index).
+Ce qui se passe pour varA et varB :
+varA est à 0x10000000 -> le cache l'envoie dans Index 0.
+varB est à 0x10000040 (+64 octets) -> le cache l'envoie aussi dans Index 0.
+Pourquoi tout échoue (0 Hit) :
+Comme Ways = 1, la ligne Index 0 ne peut contenir qu'une seule donnée à la fois :
+Le CPU lit varA -> Miss (1). varA est chargée dans Index 0.
+Le CPU lit varB juste après -> Miss (2). Comme Index 0 n'a qu'une seule place, varB écrase varA.
+Au tour suivant, le CPU redemande varA -> Miss (3), car elle vient d'être écrasée par varB. varA écrase varB, et ainsi de suite 100 fois.
+Même si le cache a 64 octets de capacité et que les lignes Index 1, 2 et 3 restent complètement vides (V = 0), elles sont inutilisables pour varA et varB.
+*image_ex2_resultats
+
+Dans le Test B (Ways = 2 -> 98 Hits, 2 Misses)
+Dans le Test B, on change la disposition :
+On passe à 2 ensembles (Index 0 et Index 1) avec 2 emplacements parallèles (Ways = 2) dans chaque ensemble (2 x 2 x 16 = 64 octets).
+Voici le déroulement exact des 100 lectures :
+Tour 1 — Lecture de varA : Elle n'est pas encore dans le cache -> Miss #1. Elle s'installe dans l'emplacement 1 (Way 0) de Index 0.
+Tour 1 — Lecture de varB : Elle n'est pas encore dans le cache -> Miss #2. Comme Index 0 possède maintenant 2 emplacements, varB s'installe dans l'emplacement 2 (Way 1) de Index 0 sans effacer varA.
+Tours 2 à 50 (les 98 lectures suivantes) : varA et varB sont toutes les deux présentes en même temps dans Index 0. Chaque lecture est un Hit (98/100 = 98 %).
+
+Impact sur le CPI (Localité temporelle / Ways) :
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur Cycles (466 dans les deux cas, soit un CPI affiché de 1.50 pour 310 instructions).
+Sur un vrai processeur avec une pénalité de 50 cycles par Miss :
+- Test A (Ways = 1 — 100 Misses) : 466 + (100 x 50) = 5 466 cycles, soit un CPI effectif de 17.63 (5 466 / 310).
+- Test B (Ways = 2 — 2 Misses) : 466 + (2 x 50) = 566 cycles, soit un CPI effectif de 1.83 (566 / 310).
+Gain : Le Test B économise 4 900 cycles (exécution 9,7 fois plus rapide) grâce à l'ajout d'une deuxième voie par ensemble pour éviter les conflits d'index.
+
+Exercice 3 : Politiques d'écriture
+Objectif
+Comprendre comment le cache gère les opérations d'écriture en mémoire selon la politique
+choisie lors d'un succès (Wr. hit) ou d'un défaut (Wr. miss).
+
+Rappel technique
+Wr. hit (Politique en cas de succès d'écriture — la ligne est déjà dans le cache) :
+Write-back : Modifie uniquement la donnée dans le cache et passe son bit D (Dirty bit) à 1.
+La RAM n'est mise à jour que plus tard, au moment où cette ligne doit être supprimée du cache.
+Write-through : Écrit la nouvelle valeur simultanément dans le cache et immédiatement dans la RAM. Le bit D reste toujours à 0 et Writebacks reste à 0 (chaque écriture sollicite directement le bus RAM).
+Wr. miss (Politique en cas de défaut d'écriture — la ligne est absente du cache) :
+Write allocate : Charge d'abord le bloc complet de 16 octets (4 mots) depuis la RAM dans le cache (comme lors d'une lecture), puis effectue l'écriture dans le cache.
+No write allocate : Écrit la donnée directement dans la RAM sans charger la ligne dans le cache (V reste à 0).
+D (Dirty bit) : Indique si la donnée en cache a été modifiée (1) par rapport à la RAM (0). Si D = 1, elle devra être recopiée en RAM avant d'être remplacée.
+
+3.1 : Code de test
+Dans l'onglet Editor, collez le programme suivant. Il écrit la valeur du compteur s2 (de 1 à 50) 50 fois de suite à la même adresse,
+puis effectue une lecture à +64 octets juste avant la fin pour provoquer un conflit d'index :
+.data
+compteur: .word 0           # Adresse 0x10000000 (4 octets)
+.zero 60                    # Bourrage de 60 octets
+autre:    .word 99          # Adresse 0x10000040 (même Index 0 que compteur)
+
+.text
+main:
+    la s0, compteur         # s0 pointe vers compteur (0x10000000)
+    li s1, 50               # Nombre total d'écritures à effectuer (50 tours)
+    li s2, 0                # Compteur d'itérations (i = 0)
+
+boucle:
+    beq s2, s1, eviction    # 1. Si i == 50, sortir de la boucle
+    addi s2, s2, 1          # 2. Incrémente la valeur (i++)
+    sw s2, 0(s0)            # 3. Écrit 4 octets en mémoire à l'adresse 0x10000000 (sollicite le cache)
+    j boucle                # 4. Retour au début de la boucle
+
+eviction:
+    la s3, autre            # s3 pointe vers autre (0x10000040, même Index 0)
+    lw t0, 0(s3)            # 5. Lecture à +64 octets : force l'éviction de compteur !
+
+fin:
+    nop
+
+3.2 : Manipulations
+Pour les deux tests ci-dessous, réglez les paramètres du cache dans Cache -> L1 Data Cache sur :
+2^N Sets : 2 (4 ensembles : Index 0 à 3)
+Ways : 1 (1 voie par ensemble / Direct-Mapped)
+2^N Words per Line : 2 (4 mots = 16 octets par ligne)
+
+Test A : Write-back + Write allocate
+Réglez Wr. hit = Write-back et Wr. miss = Write allocate.
+(Optionnel : placez un breakpoint sur lw t0, 0(s3) pour observer D = 1 avant l'éviction.)
+Lancez l'exécution rapide (>>) et relevez Hits, Misses, Hit rate et Writebacks.
+
+Test B : Write-back + No write allocate
+Cliquez sur Reset (flèche circulaire).
+Réglez Wr. hit = Write-back et Wr. miss = No write allocate.
+Lancez l'exécution rapide (>>) et relevez les statistiques.
+
+Scénario    Wr. hit     Wr. miss           Hits  Misses  Hit rate  Writebacks  Cycles  CPI
+Test A      Write-back  Write allocate
+Test B      Write-back  No write allocate
+
+3.3 : Interprétation des résultats
+Test A (Write-back + Write allocate — 49 Hits, 2 Misses, 1 Writeback) :
+À la 1re écriture (Miss #1), le cache charge compteur et met son bit D à 1.
+Les 49 écritures suivantes se font toutes directement dans le cache (49 Hits), sans toucher à la RAM.
+C'est seulement à la toute fin, lorsque la lecture de autre (Miss #2) écrase Index 0, que le cache recopie la valeur finale (50) en RAM (1 Writeback).
+
+Test B (Write-back + No write allocate — 0 Hit, 51 Misses, 0 Writeback) :
+Sans Write allocate, la ligne n'est jamais copiée dans le cache.
+Write-back ne peut donc rien sauvegarder : chaque écriture provoque un Miss et repart directement en RAM (0 Hit, 0 Writeback).
+
+Impact sur le CPI (Politiques d'écriture / Write-back et Write allocate) :
+Dans Ripes, le simulateur de cache est statistique et n'ajoute pas de pénalité au compteur Cycles (313 dans les deux cas, soit un CPI affiché de 1.48 pour 211 instructions).
+Sur un vrai processeur avec une pénalité de 50 cycles par accès RAM / Writeback :
+- Test A (Write-back + Write allocate — 2 Misses + 1 Writeback = 3 transferts RAM) : 313 + (3 x 50) = 463 cycles, soit un CPI effectif de 2.19 (463 / 211).
+- Test B (Write-back + No write allocate — 51 Misses = 51 transferts RAM) : 313 + (51 x 50) = 2 863 cycles, soit un CPI effectif de 13.57 (2 863 / 211).
+Gain : Le Test A économise 2 400 cycles (exécution 6,2 fois plus rapide) en regroupant les 50 écritures dans le cache avant de ne faire qu'un seul transfert vers la RAM.
