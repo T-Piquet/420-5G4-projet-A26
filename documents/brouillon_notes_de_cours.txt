@@ -234,6 +234,22 @@ Cela évite la pollution du cache, mais entraînera un miss si le programme reli
 *image_notes_10
 
 Conclusion
+Au fil de du temps, le processeur a toujours visé le même objectif : exécuter les instructions le plus vite possible tout en consommant moins d'énergie.
+Si les composantes internes du cœur assurent les calculs, c'est surtout la gestion de la 
+mémoire — grâce aux caches, aux politiques d'écriture et au principe de localité — qui détermine la vitesse réelle d'un programme.
+En pratique, le matériel et le logiciel fonctionnent main dans la main : 
+la façon dont on organise ses données et son code a un impact direct sur les performances du CPU.
+
+Aujourd'hui, les processeurs continuent d'évoluer avec des architectures ouvertes comme RISC-V et l'ajout de puces spécialisées, 
+notamment pour l'intelligence artificielle. Comprendre ces bases reste donc un atout essentiel pour créer des programmes rapides et bien adaptés au matériel de futur.
+
+Pour mettre ces notions en pratique, faites maintenant à l'atelier, où vous 
+pourrez observer concrètement l'effet de la localité mémoire, de l'associativité et des politiques d'écriture dans un simulateur RISC-V (Ripes).
 
 Sources
-
+- Fonctionnement CPU: https://youtu.be/Fs9WVyb2Ols?si=dlzDR-OrXCfXinca
+- Histoire des CPU : https://www.youtube.com/watch?v=rALIaNYejHc
+- Grandess familles des CPUs : https://www.youtube.com/watch?v=7xWaijDmKDY
+- Hiérarchie mémoire : https://www.youtube.com/watch?v=7yrK_9PderQ
+- Fonctionnement mémoire (cache): https://www.youtube.com/watch?v=zF4VMombo7U, https://www.redhat.com/en/blog/cpu-components-functionality et https://www.0xkato.xyz/How-CPU-Caches-Work/
+- Politique d'écriture (cache): https://www.youtube.com/watch?v=wfVy85Dqiyc

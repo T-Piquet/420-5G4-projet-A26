@@ -9,8 +9,8 @@ Maintenir un contenu de cours actuel sur l'architecture des processeurs (avec un
 
 ## Premiers prompts et réponse avec un LLM
 
-* **Outil, modèle et mode :** Gemini (modèle **Hydrogen**), utilisé pour cartographier les axes d'apprentissage et explorer le fonctionnement interne des processeurs.
-* **Démarche de requêtage :** Éviter les demandes vagues de type *« fais-moi un cours sur... »* au profit de requêtes ciblées sur l'anatomie du CPU, les étapes du pipeline, la gestion de la mémoire et l'écosystème RISC-V.
+* **Outil, modèle et mode :** Gemini (modèles **Hydrogen** et **Neon**), utilisé pour cartographier les axes d'apprentissage et explorer le fonctionnement interne des processeurs.
+* **Démarche de requêtage :** Éviter les demandes vagues de type *« fais-moi un cours sur... »* au profit de requêtes ciblées sur l'anatomie du CPU, les étapes du pipeline, la gestion de la mémoire (hiérarchie, cache, politiques d'écriture) et l'écosystème RISC-V.
 * **Synthèse et discussion :**
   * La réponse initiale structure bien les grands thèmes (composants, exécution, mémoire, familles de CPU), mais reste synthétique sur les cas limites matériels (aléas, cohérence, détails de spécification).
   * Par rapport à mes connaissances préalables, elle aide surtout à organiser la progression pédagogique et à identifier des outils pratiques comme le simulateur Ripes.
@@ -19,31 +19,39 @@ Maintenir un contenu de cours actuel sur l'architecture des processeurs (avec un
 
 Avant d'intégrer une information dans les notes de cours, chaque source est vérifiée pour distinguer une explication pédagogique fidèle d'une simplification ou d'une extrapolation :
 
-* **Simulateur RISC-V (Hackster.io — *Ripes RISC-V Simulator*) :** `https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51` — Utile pour visualiser le chemin de données, les registres et l'exécution d'instructions ; à croiser avec la documentation du projet ou la spécification RISC-V pour les détails d'ISA.
-* **Architecture CPU :** `https://youtu.be/GtVDTp826DE?si=Vw5M_fxJIhLpYhKp`
+* **Simulateur RISC-V (Hackster.io, *Ripes RISC-V Simulator*) :** `https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51` : utile pour visualiser le chemin de données, les registres et l'exécution d'instructions ; à croiser avec la documentation du projet ou la spécification RISC-V pour les détails d'ISA.
+* **Utilisation de Ripes :** `https://www.youtube.com/watch?v=rlB8aeXDpc0` : démonstration pas à pas du simulateur, utile pour préparer la prise en main de l'atelier.
 * **Fonctionnement CPU :** `https://youtu.be/Fs9WVyb2Ols?si=dlzDR-OrXCfXinca`
-* **Fonctionnement mémoire (registres) :** `https://youtu.be/N_42ZemuYyk?si=EkR4aBFw45x3H9Pg`
-* **Fonctionnement mémoire (cache) :** `https://youtu.be/yi0FhRqDJfo?si=t3Kk1TPi1NxIlXpk` et `https://youtu.be/trbdlM2UO8Y?si=Hc4-8pIlVyyCpUNW`
-* **Cœurs et threads CPU :** `https://youtu.be/z80inke28CM?si=uitxdkVaLXlZa0U2`
+* **Histoire des CPU :** `https://www.youtube.com/watch?v=rALIaNYejHc`
+* **Grandes familles de CPU :** `https://www.youtube.com/watch?v=7xWaijDmKDY`
+* **Hiérarchie mémoire :** `https://www.youtube.com/watch?v=7yrK_9PderQ`
+* **Fonctionnement mémoire (cache) :**
+  * `https://www.youtube.com/watch?v=zF4VMombo7U`
+  * `https://www.redhat.com/en/blog/cpu-components-functionality`
+  * `https://www.0xkato.xyz/How-CPU-Caches-Work/`
+* **Politique d'écriture (cache) :** `https://www.youtube.com/watch?v=wfVy85Dqiyc`
+* **Inspiration de l'atelier :** `https://www.youtube.com/watch?v=G3d9GVcdg0Y`
 
 ## Comparaison méthodologique
 
 * **LLM vs moteur de recherche classique :** Le LLM accélère la structuration d'un sujet large et reformule des concepts abstraits, mais peut lisser des nuances techniques ; un moteur de recherche permet d'accéder directement aux pages techniques, discussions et documents originaux.
 * **LLM vs documentation officielle et dépôts GitHub :** Les documentations officielles, manuels d'architecture et dépôts de simulateurs/noyaux font foi sur les règles exactes (registres, encodage, comportements matériels), là où le LLM fournit surtout une carte mentale et des pistes d'exploration.
-* **Comparaison inter-modèles :** Croiser un premier modèle avec un second modèle (ou un mode de recherche approfondie) aide à repérer les angles morts et à tester la stabilité des explications.
+* **Comparaison inter-modèles :** Croiser les réponses des modèles **Hydrogen** et **Neon** aide à repérer les angles morts et à tester la stabilité des explications.
 
 ## Source pivot
- **Ripes RISC-V Simulator :** Les informations founit par l'IA sur ce site corresponde à mes besoins et en vérifiants le site, toutes les informations que j'ai besoin sont là. Il est aussi possible d'installer le simulateur avec ce dépot git: `https://github.com/mortbopet/Ripes/releases`.
 
-* **Ressource pivot retenue :** La informations sur le **simulateur RISC-V Ripes** (`https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51`), complétée par les vidéos ciblées sur le CPU, les registres et le cache.
-* **Rôle dans la veille :** Sert de point d'ancrage concret pour relier la théorie (étapes d'exécution, registres, hiérarchie mémoire) à une observation visuelle et expérimentale.
+* **Ressource pivot retenue :** le **simulateur RISC-V Ripes** (`https://www.hackster.io/patrick-fitzgerald2/ripes-risc-v-simulator-9c8a51`), complété par les vidéos ciblées sur le CPU, la hiérarchie mémoire, le cache et les politiques d'écriture.
+* **Justification :** les informations fournies par l'IA sur ce site correspondent à mes besoins et, après vérification du site, toutes les informations nécessaires y figurent. Le simulateur peut aussi être installé depuis le dépôt GitHub : `https://github.com/mortbopet/Ripes/releases`.
+* **Rôle dans la veille :** sert de point d'ancrage concret pour relier la théorie (étapes d'exécution, registres, hiérarchie mémoire) à une observation visuelle et expérimentale.
 
 ## Corpus pour les notes de cours
 
-* **Sources primaires et techniques visées :** Spécifications officielles d'architecture (notamment RISC-V), documentations de simulateurs et notes de cours académiques sur l'architecture des ordinateurs et la mémoire.
-* **Justification du choix :** Privilégier des sources stables, vérifiables et techniquement précises pour éviter les approximations des résumés automatiques ou des contenus purement promotionnels.
+* **Sources primaires et techniques visées :** spécifications officielles d'architecture (notamment RISC-V), documentations de simulateurs et notes de cours académiques sur l'architecture des ordinateurs et la mémoire.
+* **Justification du choix :** privilégier des sources stables, vérifiables et techniquement précises pour éviter les approximations des résumés automatiques ou des contenus purement promotionnels.
 
 ## Réseaux sociaux, chaînes YouTube et suivi de la communauté
 
-* **Chaînes YouTube de vulgarisation et d'architecture matérielle :** Utilisées pour suivre les explications visuelles sur le CPU, les registres, le cache et le parallélisme (`GtVDTp826DE`, `Fs9WVyb2Ols`, `N_42ZemuYyk`, `yi0FhRqDJfo`, `trbdlM2UO8Y`, `z80inke28CM`).
-* **Veille communautaire (hors annonces marketing) :** Forum pour les CPUs globales`https://www.reddit.com/r/computerarchitecture/` - Forum pour les CPUs globales `https://www.reddit.com/r/RISCV/`
+* **Chaînes YouTube de vulgarisation et d'architecture matérielle :** utilisées pour suivre les explications visuelles sur le CPU, son histoire et ses familles, la hiérarchie mémoire, le cache et ses politiques d'écriture (`Fs9WVyb2Ols`, `rALIaNYejHc`, `7xWaijDmKDY`, `7yrK_9PderQ`, `zF4VMombo7U`, `wfVy85Dqiyc`), ainsi que la prise en main de Ripes (`rlB8aeXDpc0`) et l'inspiration de l'atelier (`G3d9GVcdg0Y`).
+* **Veille communautaire (hors annonces marketing) :**
+  * Forum d'architecture des ordinateurs : `https://www.reddit.com/r/computerarchitecture/`
+  * Forum RISC-V : `https://www.reddit.com/r/RISCV/`
