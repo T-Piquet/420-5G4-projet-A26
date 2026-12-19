@@ -26,4 +26,16 @@ ___
 
 Afficher `osc( frequency, sync, offset )` sur `o0` avec un mouvement lent et un affichage coloré.
 
-![atelier 1](../../../../images/at1.png)
+Exemple d'affichage :
+
+![atelier 1](../../../../images/atelier1.gif)
+
+___
+
+### Atelier 2 — Exploration de texture et couleur
+
+Afficher `noise(scale, speed)` sur `o0` dans une couleur de votre choix *autre que le rouge, le vert ou le bleu* avec la fonction `.color(red, green, blue)`.
+
+Exemple d'affichage : 
+
+![atelier 2](../../../../images/atelier2.gif)
