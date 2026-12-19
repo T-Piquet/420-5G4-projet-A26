@@ -477,16 +477,23 @@ Puisque le fichier téléchargé de Godot est un conteneur, il n'y a pas d'insta
 
 </br>
 
-## 10. Solution
+## 10. Vérifier l'atelier avec la solution
 Comparez avec la solution de l'atelier, voici le repo GitHub :
 </br>
 https://github.com/mayuSolar/atelier_debut_godot
 
+
+Voici le [résultat final en vidéo](https://cmontmorency365-my.sharepoint.com/:v:/r/personal/1036969_cmontmorency_qc_ca/Documents/A26%20-%20Technologies%20%C3%A9mergentes/video_resultat_atelier_godot.mp4?d=w080dd3ee2db944958b8def83a540f453&csf=1&web=1&e=i7lsvj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D).
 </br>
 
+</br>
+</br>
+
+## 👍 Bravo! Vous avez terminé l'atelier! 🎉
 
 
-
+</br>
+</br>
 </br>
 
 ##### Références
