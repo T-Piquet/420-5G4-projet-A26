@@ -3,7 +3,7 @@ title = "Atelier"
 weight = 3
 +++
 
-## Une introduction pratique au Reverse Engineering logiciel
+## Le Reverse Engineering Logiciel en Pratique
 
 > **Avertissement.** Ce guide est écrit pour **Linux**. Les commandes (`gcc`, `file`, `strings`) et le format du programme (ELF) sont propres à ce système. Sur Windows ou macOS, il faudra adapter ces étapes (ou utiliser une machine virtuelle Linux).
 
@@ -290,3 +290,53 @@ Contrairement à un nombre décimal, `0x1092` est écrit en **hexadécimal** (pr
 > ```
 
 Le code secret est donc **4242**.
+
+___
+
+## Étape 5 - Faire craquer le menu
+Suivant notre analyse, nous savons que le code `4242` active le mode administrateur **seulement** si il est entré en premier, avant toute option. C'est du bon travail mais maintenant on doit s'en assurer en éxecutant le programme.
+
+### 1. Le bon scénario
+Lancez le programme, puis entrez `4242` en tout premier choix, suivi de `3` (l'option cachée) et de `0` pour quitter :
+```bash
+./menu
+```
+![Exécuter le programme en administrateur](execution_crack.png)
+
+Le mode administrateur est activé et le panneau admin est accessible. Notre code secret est le bon!
+
+### 2. Le contre-test
+Pour confirmer que le secret ne fonctionne qu'au **tout premier choix**, relancez le programme et entrez une autre option avant `4242` :
+```bash
+./menu
+```
+![Exécuter le programme en administrateur](execution_crack_verif.png)
+
+Le programme traite `4242` comme n'importe quelle option invalide, et le panneau admin reste inaccessible. C'est exactement ce que la variable `premier` laissait prévoir dans le pseudo-code.
+
+___
+
+## Conclusion
+Sans jamais avoir lu le code source, nous avons retrouvé le code secret du programme. Maintenant, comparez le pseudo-code avec le vrai programme [`menu.c`](#le-programme-à-analyser):
+
+| Statut | Élément | Détail |
+|--------|---------|--------|
+| **Retrouvé** | Structure, chaînes et secret | La boucle, les `if`/`else`, les chaînes de caractères et la valeur du secret. |
+| **Perdu** | Noms de fonctions et de variables | C'est nous qui les avons déduits. |
+| **Reformulé** | La condition du premier choix | `if (premier) { premier = 0; if (choix == 4242) ... }` a été réécrite par le compilateur et Ghidra en `(premier == 0) \|\| (premier = 0, choix != 0x1092)`. |
+| **Ajouté** | Le *stack canary* | `in_FS_OFFSET` et `__stack_chk_fail` n'existent pas dans le code source. |
+
+La décompilation ne redonne donc jamais le code d'origine, mais une version **équivalente en comportement**. C'est notre travail en tant que Reverse Engineer de savoir l'interpréter.
+
+### Ce qu'il faut retenir
+1. **Commencer simple** : `file` et `strings` donnent des indices en quelques secondes.
+2. **Partir de ce qu'on connaît** : une chaîne de caractères et ses références croisées mènent directement au code intéressant.
+3. **Renommer pour comprendre** : donner des noms parlants aux variables transforme un pseudo-code illisible en logique claire.
+4. **Toujours vérifier** : une hypothèse n'est valide qu'une fois testée sur le programme réel.
+
+___
+
+## Mémo - l'IA en Reverse Engineering
+Ce que nous avons fait à la main dans cet atelier est exactement le genre de travail intéressant pour l'intelligence artificelle.
+
+Là où une personne passe quelques minutes sur notre petit `menu`, l'IA peut traiter un programme de plusieurs millions d'instructions en parallèle. La rapidité, l'échelle et la mémorisation du contexte sont son véritable avantage.
