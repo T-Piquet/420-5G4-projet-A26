@@ -169,7 +169,45 @@ dans une hiérarchie inclusive, tout ce qui se trouve en L1 est aussi présent e
 dans une hiérarchie exclusive, un bloc n'existe que dans un seul niveau à la fois ; 
 et dans une approche hybride (NINE, Non-Inclusive Non-Exclusive), aucune règle stricte est imposée.
 
+4.2 Principe de localité : temporelle et spatiale
+Un cache ne représente qu'une minuscule fraction de la taille de la RAM. S'il réussit quand même à répondre 
+la majorité des requêtes du processeur, c'est parce que les programmes n'accèdent pas 
+à la mémoire de façon aléatoire : ils respectent le principe de localité, qui se sépare en branches clés.
 
+Localité temporelle
+La localité temporelle (localité dans le temps) signifie qu'une donnée consultée à un instant donné a de
+très fortes chances d'être réutilisée peu de temps après. C'est le cas d'un compteur de boucle, 
+d'une variable de cumululation ou, dans un jeu vidéo, de la position d'un personnage recalculée 60 fois par seconde. 
+En conservant ces données stocké dans le cache, le CPU évite des allers-retours répétés et coûteux vers la RAM.
+
+image_notes_6
+
+Localité spatiale
+La localité spatiale (localité dans l'espace) signifie que si un programme lit une adresse mémoire, 
+il va probablement lire les adresses voisines dans les cycles suivants, comme les éléments consécutifs d'un tableau. 
+Pour tirer parti de cette habitude, le cache ne transfère jamais un octet isolé depuis la RAM : 
+il déplace des blocs contigus complets appelés lignes de cache (cache lines), généralement de 64 octets. 
+De cette façon, dès le premier accès au début d'un tableau, les éléments adjacents sont déjà chargés dans le cache.
+
+image_notes_7
+
+Impact concret sur la performance du code
+Ces deux principes expliquent pourquoi deux algorithmes effectuant exactement le même calcul peuvent afficher des performances très différentes :
+Parcours de matrice (lignes vs colonnes) : par exemple, en C ou C++, une matrice est stockée en mémoire 
+ligne par ligne (row-major). Une ligne de cache de 64 octets peut contenir 8 nombres double. 
+Une boucle qui parcourt la matrice par ligne subit 1 miss sur le premier élément, puis enchaîne 7 hits rapides, 
+atteignant 87,5 % de hit rate sans effort trop d'effort. À l'inverse, une boucle qui parcourt par colonne saute d'une ligne mémoire à l'autre à chaque itération : 
+chaque lecture touche une nouvelle ligne de cache, ce qui peut provoquer un miss presque systématique 
+et rendre l'exécution jusqu'à 10 fois plus lente. Inverser l'ordre des boucles suffit souvent à corriger le problème dans un code.
+
+image_notes_8
+
+Organisation des données en mémoire : les tableaux contigus exploitent idéalement la localité spatiale, 
+contrairement aux listes chaînées ou aux objets éparpillés sur le tas (heap). C'est pourquoi les moteurs de 
+jeux modernes privilégient une conception orientée données (Data-Oriented Design, comme les systèmes ECS - Entity Component System), 
+regroupant par exemple toutes les positions dans un même bloc continu afin de maximiser les cache hits.
+
+image_notes_9
 
 
 Conclusion
