@@ -105,6 +105,10 @@ Activez votre webcam avec `s0.initCam()`, puis affichez-la avec `src(s0)` en y a
 > * Utilisez la version web de Hydra ([hydra.ojack.xyz](https://hydra.ojack.xyz/?sketch_id=example_11)) pour utiliser la webcam.
 > * Autorisez l'accès à la caméra lorsque votre navigateur vous le demande.
 
+
+> [!warning]
+> Si l'audio ne marche pas et que vous avez donné accès à la caméra, rafraîchissez la page.
+
 {{% expand title="Exemple d'affichage : " %}} 
 
 ![atelier 6](../../../../images/atelier6.png)
@@ -115,11 +119,33 @@ ___
 
 ### Atelier 7 - Intéraction avec la souris
 
-Créez une composition Hydra qui réagit aux déplacements de la souris en utilisant `mouse.x` et `mouse.y` dans au moins deux transformations.
+Créez une composition Hydra qui réagit aux déplacements de la souris en utilisant `()=> mouse.x *` et `() => mouse.y *` dans au moins deux transformations.
 
 {{% expand title="Exemple d'affichage : " %}} 
 
 ![atelier 7](../../../../images/atelier7.gif)
+
+{{% /expand %}}
+
+___
+
+### Atelier 8 - Audio
+
+Faites réagir un oscillateur (`osc()`) à votre microphone en modulant sa forme avec `noise()` et `a.fft[0]`, puis envoyez le résultat vers `o0`.
+
+> [!info]
+> * Utilisez la version web de Hydra ([hydra.ojack.xyz](https://hydra.ojack.xyz/?sketch_id=example_11)) pour utiliser la webcam.
+> * Autorisez l'accès au micropphone lorsque votre navigateur vous le demande.
+> Pistes :
+> * Enveloppez `a.fft[0]` dans une focntion fléchée.
+> * Utilisez `a.show()` pendant vos tests pour vérifier que le son est bien capté.
+
+> [!warning]
+> Si l'audio ne marche pas et que vous avez donné accès au microphone, rafraîchissez la page.
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+![atelier 8](../../../../images/atelier8.gif)
 
 {{% /expand %}}
 
