@@ -150,3 +150,9 @@ Faites réagir un oscillateur (`osc()`) à votre microphone en modulant sa forme
 {{% /expand %}}
 
 ___
+
+## Corrections
+
+Voici le liens de corrections pour les ateliers : 
+
+https://github.com/thienkim26/420-5G4-projet-hydra-atelier.git
