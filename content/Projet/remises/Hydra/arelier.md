@@ -55,6 +55,8 @@ En utilisant les ateliers précédents ou d'autres réglages, affichez deux `osc
 
 {{% expand title="Exemple d'affichage : " %}} 
 
+L'exemple utilise `osc(o0)`et `osc(o2)`.
+
 ![atelier 3](../../../../images/atelier3.gif)
 
 {{% /expand %}}
@@ -73,8 +75,6 @@ En utilisant l'atelier 1 et l'atelier 2, combinez-les directement dans la même 
 
 
 {{% expand title="Exemple d'affichage : " %}} 
-
-L'exemple utilise `osc(o0)`et `osc(o2)`.
 
 ![atelier 4](../../../../images/atelier4.gif)
 
@@ -97,4 +97,21 @@ Dans ce exemple, j'utilise `.modulateRotate() `, `.pixelate()` et `.colorama()`.
 
 ___
 
-Atelier 6 - 
+### Atelier 6 - Caméra
+
+Activez votre webcam avec `s0.initCam()`, puis affichez-la avec `src(s0)` en y appliquant deux transformations visuelles.
+
+> [!info]
+> * Utilisez la version web de Hydra ([hydra.ojack.xyz](https://hydra.ojack.xyz/?sketch_id=example_11)) pour utiliser la webcam.
+> * Autorisez l'accès à la caméra lorsque votre navigateur vous le demande.
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+![atelier 6](../../../../images/atelier6.png)
+
+{{% /expand %}}
+
+___
+
+### Atelier 7 - Intéraction avec la souris
+
