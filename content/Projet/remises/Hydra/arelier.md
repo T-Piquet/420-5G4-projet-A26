@@ -115,3 +115,12 @@ ___
 
 ### Atelier 7 - Intéraction avec la souris
 
+Créez une composition Hydra qui réagit aux déplacements de la souris en utilisant `mouse.x` et `mouse.y` dans au moins deux transformations.
+
+{{% expand title="Exemple d'affichage : " %}} 
+
+![atelier 7](../../../../images/atelier7.gif)
+
+{{% /expand %}}
+
+___
